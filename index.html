@@ -1666,7 +1666,7 @@ body{color:var(--ink)}
             <source src="video/intro.m4a" type="video/mp4">
             이 브라우저에서는 인트로 영상을 재생할 수 없어요.
           </video>
-          <button class="intro-sound-toggle" id="introSoundToggle" type="button" data-no-sfx aria-pressed="true" aria-label="인트로 영상 소리 끄기">
+          <button class="intro-sound-toggle" id="introSoundToggle" type="button" aria-pressed="true" aria-label="인트로 영상 소리 끄기">
             <svg class="ist-ico ist-ico-on" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 9.5h3.3L12 5.7v12.6L7.3 14.5H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
               <path d="M15.4 9.3a3.9 3.9 0 0 1 0 5.4M17.9 6.9a7.3 7.3 0 0 1 0 10.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
@@ -1681,7 +1681,7 @@ body{color:var(--ink)}
         <p class="intro-caption">혼자 사는 내가 <b>갑자기 사라진다면?</b><br>내 재산은, 내 가족은, 내 강아지는 어떡하지</p>
       </figure>
       <section class="cover-promise" aria-label="다온노트의 핵심 약속">
-        <p class="cover-promise-text">갑작스럽게 <em>죽음을 맞이했을 때</em>,<br>다온노트 <em>도깨비 팀</em>이<br>지정하신 분께 <em>재산·물품·영업 비밀·못다 한 이야기</em>까지<br>모든 사항을 안전하게 전달해 드립니다</p>
+        <p class="cover-promise-text">갑작스럽게 <em>죽음을 맞이했을 때</em>,<br>다온노트 <em>도깨비 팀</em>이<br>미리 지정하신 분께 <em>재산·물품·영업 비밀·못다 한 이야기</em>까지<br>모든 사항을 안전하게 전달해 드립니다</p>
       </section>
       <p class="cover-core">갑작스러운 <em>사망·치매·사고·의식 불명</em>에 대비해, 미리 지정해 둔 사람에게 <em>내가 원하는 모든 것</em>이 정확히 전달되도록 4단계로 지킵니다</p>
       <p class="cover-desc">1인 가구 안전 전달 노트 · 지정인 등록이 서비스의 중심입니다</p>
@@ -1815,7 +1815,7 @@ body{color:var(--ink)}
         </div>
       </header>
 
-      <p class="cta-promise"><em>갑작스럽게 죽음을 맞이했을 때</em>, 다온노트 <b>도깨비 팀</b>이 지정하신 분께 <b>모든 사항</b>을 안전하게 전달해 드립니다</p>
+      <p class="cta-promise"><em>갑작스럽게 죽음을 맞이했을 때</em>, 다온노트 <b>도깨비 팀</b>이 미리 지정하신 분께 <b>모든 사항</b>을 안전하게 전달해 드립니다</p>
 
       <!-- 인덱스 탭 -->
       <div class="tabs" role="tablist" aria-label="정리 노트 목차">
@@ -5293,31 +5293,107 @@ body{color:var(--ink)}
     else { cancelFade(); done(); }
   }
 
-  /* 효과음: 빠르게 연달아 눌러도 겹쳐 울리도록 작은 풀을 돌려 쓴다 */
+  /* 효과음 — 일반 버튼·탭은 chime.mp3, 체크인 도장은 stamp.mp3
+     · 인트로 영상·배경음 상태와 무관하게, 상단 소리가 켜져 있으면 항상 울린다.
+     · 페이지를 열 때 미리 받아 두고(preload), 첫 사용자 터치에서 모든 요소를 조용히 한 번 깨워 둔다(unlock).
+       모바일 브라우저·앱 웹뷰의 자동재생 제한 속에서도 첫 클릭부터 바로 재생되게 하기 위해서다.
+     · 재생이 거부되면(NotAllowedError 등) 잠시 뒤 한 번 더, 그래도 막히면 다음 터치·클릭에서 곧바로 다시 시도한다. */
   var sfx = {
-    chime: { src: "audio/chime.mp3", vol: 0.55, pool: [], idx: 0 },
+    chime: { src: "audio/chime.mp3", vol: 0.46, pool: [], idx: 0 },
     stamp: { src: "audio/stamp.mp3", vol: 0.72, pool: [], idx: 0 }
   };
-  function playSfx(name){
+  var SFX_POOL_N = 3;
+  function buildSfxPool(name){
+    var s = sfx[name];
+    while (s.pool.length < SFX_POOL_N){
+      var a = new Audio(s.src);
+      a.preload = "auto";
+      try { a.setAttribute("playsinline", ""); } catch (e) {}
+      try { a.volume = s.vol; } catch (e) {}
+      try { a.load(); } catch (e) {}
+      s.pool.push(a);
+    }
+  }
+  for (var sfxKey in sfx) buildSfxPool(sfxKey);
+
+  function warmSfxElement(el){
+    if (el.__used || el.__warming) return;
+    el.__warming = true;
+    try {
+      el.muted = true;
+      var wp = el.play();
+      if (wp && typeof wp.then === "function"){
+        wp.then(function(){
+          if (!el.__warming) return;        /* 그사이 진짜 효과음으로 재생됐으면 그대로 둔다 */
+          el.__warming = false;
+          try { el.pause(); } catch (e) {}
+          try { el.currentTime = 0; } catch (e) {}
+          try { el.muted = false; } catch (e) {}
+        }).catch(function(){ el.__warming = false; try { el.muted = false; } catch (e) {} });
+      } else {
+        el.__warming = false;
+        try { el.pause(); el.currentTime = 0; el.muted = false; } catch (e) {}
+      }
+    } catch (e) { el.__warming = false; try { el.muted = false; } catch (e2) {} }
+  }
+  var sfxWarmed = false;
+  function warmSfx(){
+    if (sfxWarmed) return;
+    sfxWarmed = true;
+    for (var name in sfx){
+      var pool = sfx[name].pool;
+      for (var i = 0; i < pool.length; i++) warmSfxElement(pool[i]);
+    }
+  }
+
+  var sfxPending = null, sfxPendingAt = 0, sfxRetryTimer = 0;
+  function playSfx(name, isRetry){
     if (soundPref() !== "on") return;
     var s = sfx[name];
     if (!s) return;
-    if (!s.pool.length){
-      for (var i = 0; i < 2; i++){
-        var a = new Audio(s.src);
-        a.preload = "auto";
-        a.volume = s.vol;
-        s.pool.push(a);
-      }
-    }
+    buildSfxPool(name);
     var el = s.pool[s.idx % s.pool.length];
     s.idx++;
+    el.__used = true;
+    el.__warming = false;
+    if (sfxPending === name) sfxPending = null;
+    try { el.muted = false; } catch (e) {}
+    try { el.volume = s.vol; } catch (e) {}
+    if (el.error){ try { el.load(); } catch (e) {} }
     try { el.currentTime = 0; } catch (e) {}
-    try {
-      var p = el.play();
-      if (p && typeof p.catch === "function") p.catch(function(){});
-    } catch (e) {}
+    function failed(){
+      sfxPending = name;
+      sfxPendingAt = Date.now();
+      if (isRetry || sfxRetryTimer) return;
+      /* 거부된 직후에는 재생이 열리는 기기·정책도 있어 잠시 뒤 한 번 더 시도한다 */
+      sfxRetryTimer = setTimeout(function(){
+        sfxRetryTimer = 0;
+        if (sfxPending !== name) return;
+        if (Date.now() - sfxPendingAt > 4000){ sfxPending = null; return; }
+        sfxPending = null;
+        playSfx(name, true);
+      }, 110);
+    }
+    var p = null;
+    try { p = el.play(); } catch (e) { failed(); return; }
+    if (p && typeof p.then === "function"){
+      p.then(function(){ if (sfxPending === name) sfxPending = null; })
+       .catch(function(err){
+          if (err && err.name === "AbortError") return;   /* currentTime 조정 등으로 끊긴 경우는 무시 */
+          failed();
+       });
+    }
   }
+  /* 막혀서 대기 중인 효과음은 다음 사용자 터치에서 바로 재생한다 */
+  function flushSfxPending(){
+    if (!sfxPending) return;
+    var name = sfxPending;
+    sfxPending = null;
+    if (Date.now() - sfxPendingAt < 5000) playSfx(name, true);
+  }
+  ["pointerdown", "touchstart", "keydown"].forEach(function(ev){
+    document.addEventListener(ev, function(){ warmSfx(); flushSfxPending(); }, { capture: true, passive: true });
+  });
 
   /* 다른 스크립트(퀴즈 정답/오답)에서 효과음을 부를 수 있게 열어 둔다 */
   /* 인트로 영상 — 소리 켜진 상태로 자동 재생을 먼저 시도한다.
@@ -5421,10 +5497,17 @@ body{color:var(--ink)}
   if (toggleBtn){
     toggleBtn.addEventListener("click", function(){
       var next = soundPref() === "on" ? "off" : "on";
-      saveSoundPref(next);
-      renderToggle();
-      if (next === "on"){ startBgm(); playSfx("chime"); }
-      else { pauseBgm(220); }
+      if (next === "on"){
+        saveSoundPref(next);
+        renderToggle();
+        startBgm();
+        playSfx("chime");
+      } else {
+        playSfx("chime");        /* 끄는 순간에도 눌림 확인음이 들리도록 소리를 끄기 전에 재생 */
+        saveSoundPref(next);
+        renderToggle();
+        pauseBgm(220);
+      }
     });
   }
 
@@ -5442,7 +5525,7 @@ body{color:var(--ink)}
   document.addEventListener("click", function(e){
     var t = e.target;
     if (!t || !t.closest) return;
-    if (t.closest("#soundToggle") || t.closest("#introSoundToggle")) return;
+    if (t.closest("#soundToggle")) return;   /* 상단 소리 토글은 자기 핸들러에서 확인음을 낸다 */
     var hit = t.closest(SFX_SEL);
     if (!hit) return;
     /* 퀴즈 보기는 정답이면 stamp, 오답이면 chime을 퀴즈 스크립트가 직접 재생한다 */
