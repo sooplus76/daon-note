@@ -1387,7 +1387,7 @@ body{color:var(--ink)}
 /* ---------- 첫 화면 인트로 영상 ---------- */
 .intro-film{
   margin:14px 4px 0;padding:11px 10px 12px;border-radius:18px;
-  background:#090B10;border:1px solid rgba(235,211,153,.52);
+  background:rgba(15, 18, 25, 0.72);border:1px solid rgba(235,211,153,.52);
   box-shadow:0 14px 28px rgba(0,0,0,.45);text-align:center;
 }
 .intro-film-kicker{
@@ -4764,10 +4764,10 @@ body{color:var(--ink)}
   var meteors = [];
   var sparks = [];
   var t = 0;
-  var nextSpawn = 6.5;             /* 로드 후 첫 별똥별 1개가 이른 시간 안에 은은하게 지나갑니다 */
+  var nextSpawn = 0.12;            /* 로드 직후 1.2초 안에 첫 별똥별 무리가 떨어지기 시작 */
   var rafId = 0, lastTs = 0;
   var running = false, onScreen = true;
-  var MAX_SPARKS = 44;
+  var MAX_SPARKS = 56;
 
   var RGB_WHITE = "244,241,234";
   var RGB_GOLD = "235,211,153";     /* #EBD399 샴페인 골드 */
@@ -4846,30 +4846,39 @@ body{color:var(--ink)}
     sparkWhite: makeSparkSprite(RGB_WHITE)
   };
 
+  var TOP_ZONE = 280;              /* 로고~인트로 영상 상단(y 0~280px) 밤하늘 별빛 집중 구간 */
+
   function buildStars(){
     stars = [];
     band = Math.min(H * 0.62, 560);
-    /* 차분하게: 별 개수를 크게 줄이고 밝은 별·광채 별·깊은 명멸을 드물게 */
-    var count = Math.round(Math.max(16, Math.min(40, W * 0.09)));
+    var topBand = Math.min(TOP_ZONE, band);
+    /* 상단 밤하늘 보강: 별을 75~100개 수준으로 늘려 약 72%를 상단(y 0~280px)에 집중 배치 */
+    var count = Math.round(Math.max(75, Math.min(100, 76 + W * 0.045)));
+    var topCount = Math.round(count * 0.72);
     for (var i = 0; i < count; i++){
-      var y = Math.pow(Math.random(), 1.35) * band;
-      var edge = 1 - Math.pow(y / band, 1.6);       /* 위는 또렷, 아래로 갈수록 옅게 */
-      var r = 0.42 + Math.pow(Math.random(), 2.1) * 1.5;
-      var isGold = Math.random() < 0.38;
-      var bright = Math.random() < 0.08;
-      var cross = Math.random() < (bright ? 0.45 : 0.07);   /* 밝은 별은 높은 비율로 광채 별 */
-      var deep = Math.random() < 0.22;               /* 깊게 명멸하는 별은 드물게 */
+      var inTop = i < topCount;
+      var y = inTop
+        ? Math.pow(Math.random(), 1.12) * topBand
+        : topBand + Math.random() * Math.max(1, band - topBand);
+      var edge = inTop
+        ? 0.80 + 0.20 * (1 - y / Math.max(1, topBand))
+        : 0.18 + 0.42 * (1 - (y - topBand) / Math.max(1, band - topBand));
+      var r = 0.46 + Math.pow(Math.random(), 2.0) * 1.65;
+      var isGold = Math.random() < 0.40;
+      var bright = Math.random() < (inTop ? 0.18 : 0.07);
+      var cross = Math.random() < (bright ? 0.85 : (inTop ? 0.30 : 0.14));   /* 4각·8각 광채 별 비중 상향 */
+      var deep = Math.random() < (inTop ? 0.48 : 0.28);                    /* 깊게 명멸하는 별 비중 상향 */
       stars.push({
         x: Math.random() * W,
         y: y,
         r: r,
         color: isGold ? "gold" : "white",
-        base: (0.30 + Math.random() * 0.30) * (0.55 + 0.45 * edge),
-        fade: 0.40 + 0.60 * edge,
-        amp: deep ? 0.34 + Math.random() * 0.08 : 0.18 + Math.random() * 0.16,
-        spd: (0.6 + Math.random() * 1.9) * (deep ? 1.15 : 1),
+        base: (0.42 + Math.random() * 0.34) * (inTop ? 1 : 0.72),
+        fade: edge,
+        amp: deep ? 0.60 + Math.random() * 0.14 : 0.32 + Math.random() * 0.20,
+        spd: (0.85 + Math.random() * 2.1) * (deep ? 1.25 : 1),
         ph: Math.random() * 6.2832,
-        sharp: deep ? 1.35 + Math.random() * 0.45 : 1.1 + Math.random() * 0.3,
+        sharp: deep ? 1.55 + Math.random() * 0.55 : 1.12 + Math.random() * 0.35,
         bright: bright,
         cross: cross,
         halo: bright || cross
@@ -4889,26 +4898,26 @@ body{color:var(--ink)}
       /* 밝은 별 주위의 샴페인 골드·웜 화이트 빛무리: 반짝임에 맞춰 숨쉬듯 커졌다 작아짐 */
       if (s.halo && s.bright){
         var hs = size * (1.15 + 0.65 * tw) * (s.bright ? 1.1 : 0.9);
-        ctx.globalAlpha = Math.min(1, a * (0.08 + 0.22 * tw));
+        ctx.globalAlpha = Math.min(1, a * (0.12 + 0.28 * tw));
         ctx.drawImage(SPR[s.color], s.x - hs * 0.5, s.y - hs * 0.5, hs, hs);
       }
       if (s.cross){
-        /* 십자·다이아 광채 별: 반짝임에 맞춰 광채가 조금 커지고 밝아짐 */
-        var cs = s.r * (8.5 + 3.5 * tw);
-        ctx.globalAlpha = Math.min(1, a * (0.44 + 0.26 * tw));
+        /* 십자·다이아 광채 별: 반짝임에 맞춰 광채가 또렷하게 커지고 밝아짐 */
+        var cs = s.r * (10.5 + 6.0 * tw);
+        ctx.globalAlpha = Math.min(1, a * (0.58 + 0.38 * tw));
         ctx.drawImage(s.color === "gold" ? SPR.sparkGold : SPR.sparkWhite, s.x - cs * 0.5, s.y - cs * 0.5, cs, cs);
       }
-      ctx.globalAlpha = Math.min(1, a);
+      ctx.globalAlpha = Math.min(1, a * (0.9 + 0.18 * tw));
       ctx.drawImage(SPR[s.color], s.x - size * 0.5, s.y - size * 0.5, size, size);
     }
   }
 
-  function spawnMeteor(small, angDeg, bx, by, delay){
+  function spawnMeteor(small, angDeg, bx, y, delay){
     var ang = angDeg * Math.PI / 180;
     var w = small ? 1.08 + Math.random() * 0.68 : 1.16 + Math.random() * 0.74;
     meteors.push({
       x: W * bx,
-      y: band * by,
+      y: y,
       vx: -Math.cos(ang),
       vy: Math.sin(ang),
       dist: small ? 235 + Math.random() * 135 : 350 + Math.random() * 240,
@@ -4922,17 +4931,19 @@ body{color:var(--ink)}
     });
   }
 
-  /* 가끔 1개씩 고요하게 떨어지는 단발 별똥별 (아주 드물게 2개) */
-  function spawnSingleMeteor(){
+  /* 상단 밤하늘(y 10~240px)을 지나는 별똥별을 한 번에 2~3개, 짧은 간격으로 연달아 떨어뜨립니다 */
+  function spawnMeteorBurst(){
     var small = W < 640;
-    var ang = 26 + Math.random() * 9;
-    var bx = 0.34 + Math.random() * 0.62;
-    var by = 0.05 + Math.random() * 0.30;
-    spawnMeteor(small, ang, bx, by, 0);
-    if (Math.random() < 0.05){
-      var bx2 = Math.min(1, Math.max(0.3, bx + (Math.random() - 0.5) * 0.22));
-      var by2 = Math.min(0.44, Math.max(0.02, by + (Math.random() - 0.5) * 0.18));
-      spawnMeteor(small, ang + (Math.random() - 0.5) * 6, bx2, by2, 0.32 + Math.random() * 0.42);
+    var count = Math.random() < 0.45 ? 3 : 2;
+    var baseAng = 24 + Math.random() * 10;
+    var baseX = 0.58 + Math.random() * 0.46;
+    for (var i = 0; i < count; i++){
+      var spread = (i - (count - 1) / 2) * (0.17 + Math.random() * 0.06);
+      var bx = Math.max(0.36, Math.min(1.08, baseX + spread + (Math.random() - 0.5) * 0.08));
+      var y = 2 + Math.random() * 94;               /* 상단 0~96px에서 출발해 y 10~240px 구간을 가로지름 */
+      var ang = baseAng + (Math.random() - 0.5) * 7;
+      var delay = i === 0 ? 0 : i * 0.18 + Math.random() * 0.22;
+      spawnMeteor(small, ang, bx, y, delay);
     }
   }
 
@@ -5081,8 +5092,8 @@ body{color:var(--ink)}
     t += dt;
 
     if (t >= nextSpawn){
-      spawnSingleMeteor();
-      nextSpawn = t + 8 + Math.random() * 6;       /* 8~14초 간격으로 단발 1개 — 기존 16~30초에서 더 자주 */
+      spawnMeteorBurst();
+      nextSpawn = t + 3 + Math.random() * 2.5;     /* 3~5.5초마다 2~3개씩 — 상단 밤하늘에 별똥별이 연이어 흐름 */
     }
 
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
