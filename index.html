@@ -1583,9 +1583,9 @@ body{color:var(--ink)}
       <figure class="intro-film" aria-label="다온노트 도깨비 팀 인트로 영상">
         <div class="intro-film-kicker">다온노트 · 도깨비 팀 인트로</div>
         <video id="introVideo" class="intro-video" poster="img/intro-poster.jpg" playsinline controls preload="metadata" aria-label="혼자 사는 내가 사라진다면? — 다온노트 도깨비 팀 인트로 영상">
-          <!-- 미니앱 폴더는 mp4를 포함하지 않으므로 GitHub Pages 영상 주소를 먼저 두고, 같은 사이트에서는 상대 경로로도 한 번 더 받는다 -->
-          <source src="https://sooplus76.github.io/daon-note/video/intro.mp4" type="video/mp4">
+          <!-- 웹(GitHub Pages)은 intro.mp4, 미니앱 폴더는 mp4를 싣지 않으므로 같은 영상을 담은 intro.m4a를 이어서 쓴다 -->
           <source src="video/intro.mp4" type="video/mp4">
+          <source src="video/intro.m4a" type="video/mp4">
           이 브라우저에서는 인트로 영상을 재생할 수 없어요.
         </video>
         <p class="intro-caption">혼자 사는 내가 <b>갑자기 사라진다면?</b><br>내 재산은, 내 가족은, 내 강아지는 어떡하지</p>
