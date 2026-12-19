@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>다온노트 | 안부 체크인 & 사후 정리 노트</title>
-<meta name="description" content="혼자 살아도, 내 마음과 기록은 밤하늘 별처럼 온전히 남습니다 — 1인 가구 안부 체크인과 사후 정리 노트, 다온노트.">
+<title>다온노트 | 지정인 등록 · 1인 가구 위기 대비 노트</title>
+<meta name="description" content="혼자 사는 내가 갑작스러운 사망·치매·사고·의식 불명 등 큰 위험에 처했을 때, 미리 지정해 둔 사람에게 내 재산·영업 비밀·못 다한 나만의 이야기를 안전하게 전합니다 — 다온노트.">
 <meta name="theme-color" content="#0E1014">
 <style>
 /* ============================================================
@@ -154,6 +154,38 @@ h1,h2,h3,h4,p,ul,ol,dl,dd,dt,figure{margin:0}
   color:var(--ivory);margin:10px 0 0;padding:0 4px;
 }
 .cover-tag em{font-style:normal;color:var(--gold-2);text-shadow:0 0 18px rgba(235,211,153,.30)}
+/* 첫 화면 핵심 가치 멘트 — 위기 시 지정인에게 재산·영업 비밀·나만의 이야기를 전달 */
+.cover-core{
+  font-family:var(--serif);
+  font-weight:700;font-size:clamp(17.5px, 5vw, 21px);line-height:1.56;letter-spacing:-.006em;
+  color:var(--ivory);margin:12px 0 0;padding:0 4px;
+  text-shadow:0 0 22px rgba(214,179,106,.18);
+}
+.cover-core em{font-style:normal;color:var(--gold-2);text-shadow:0 0 18px rgba(235,211,153,.32)}
+.cover-desc{font-size:12.5px;color:var(--gold);margin:8px 0 0;padding:0 4px;letter-spacing:.04em;opacity:.92}
+/* 지정인 등록 상태 배지 */
+.recipient-badge{
+  display:flex;align-items:center;gap:9px;width:calc(100% - 8px);min-height:50px;
+  margin:12px 4px 0;padding:10px 14px;border-radius:14px;
+  border:1px solid var(--gold-dim);background:rgba(214,179,106,.07);color:var(--gold-2);
+  font-family:var(--sans);font-size:13.5px;font-weight:600;line-height:1.42;text-align:left;cursor:pointer;
+  transition:background .15s ease, border-color .15s ease, transform .1s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.recipient-badge:hover{background:rgba(214,179,106,.15);border-color:var(--gold)}
+.recipient-badge:active{transform:translateY(1px)}
+.recipient-badge .rb-dot{
+  width:10px;height:10px;border-radius:50%;flex:none;background:var(--gold-2);
+  box-shadow:0 0 0 4px rgba(235,211,153,.14);
+}
+.recipient-badge.is-empty{
+  border-color:var(--gold-2);color:var(--ivory);
+  background:linear-gradient(135deg, rgba(235,211,153,.22), rgba(214,179,106,.07));
+  box-shadow:0 0 24px rgba(214,179,106,.14);
+}
+.recipient-badge.is-empty .rb-dot{animation:breathe 2.4s ease-in-out infinite}
+.recipient-badge .rb-text{min-width:0;flex:1;overflow-wrap:anywhere}
+.recipient-badge .rb-arrow{flex:none;font-size:14px;opacity:.85}
 .cover-desc{font-size:12.5px;color:var(--gold);margin:6px 0 0;padding:0 4px;letter-spacing:.04em;opacity:.9}
 .plan-badge{
   position:relative;display:inline-flex;align-items:center;gap:6px;
@@ -366,7 +398,6 @@ h1,h2,h3,h4,p,ul,ol,dl,dd,dt,figure{margin:0}
 
 /* ---------- 인덱스 탭 ---------- */
 .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:18px 0 16px}
-@media (min-width:620px){ .tabs{grid-template-columns:repeat(4,minmax(0,1fr))} }
 .tab{
   position:relative;min-height:64px;padding:9px 4px 8px;border-radius:13px;border:1px solid var(--hair-2);
   background:rgba(255,255,255,.025);color:var(--ink-2);
@@ -390,6 +421,18 @@ h1,h2,h3,h4,p,ul,ol,dl,dd,dt,figure{margin:0}
 }
 .tab[aria-selected="true"] svg{opacity:1}
 .tab[aria-selected="true"] .tab-count{background:rgba(235,211,153,.16);border-color:var(--gold-dim);color:var(--gold-2)}
+.tab.tab-primary{grid-column:1/-1;min-height:56px;flex-direction:row;gap:8px}
+.tab.tab-primary svg{width:21px;height:21px}
+.tab.tab-primary .tab-label{font-size:clamp(14px, 4.1vw, 15.5px);font-weight:700;white-space:nowrap}
+@media (min-width:620px){
+  .tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .tab.tab-primary{grid-column:auto;min-height:64px;flex-direction:column;gap:4px}
+  .tab .tab-label{font-size:clamp(11.5px, 1.9vw, 14px)}
+}
+@media (min-width:920px) and (max-width:1120px){
+  .tab{min-height:72px;padding:9px 2px 8px}
+  .tab .tab-label{white-space:normal;line-height:1.18;word-break:keep-all;text-align:center}
+}
 
 .panel{animation:panelIn .28s ease}
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 10px}
@@ -942,6 +985,64 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
 .pm-test{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .pm-test .hint{margin:0}
 
+/* ---------- 지정인 등록 절차 (4단계) ---------- */
+.seg.seg-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rcard{
+  background:linear-gradient(180deg,#151922,#11141B);border:1px solid var(--hair-2);border-radius:16px;
+  padding:12px 12px 13px 14px;
+}
+.rcard.is-primary{border-color:var(--gold-dim);background:linear-gradient(180deg, rgba(235,211,153,.08), rgba(214,179,106,.02)),#11141B}
+.rcard.is-legacy{border-style:dashed}
+.rcard-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px}
+.rcard-name{font-family:var(--serif);font-weight:700;font-size:18.5px;line-height:1.35;color:var(--ivory);margin:2px 0 2px;overflow-wrap:anywhere}
+.rcard-line{font-size:14px;color:var(--ink-2);line-height:1.5;overflow-wrap:anywhere;margin:0 0 8px}
+.rcard-meta{display:grid;gap:5px;margin:0;padding-top:8px;border-top:1px solid rgba(255,255,255,.06)}
+.rcard-meta>div{display:flex;gap:8px;align-items:baseline}
+.rcard-meta dt{flex:none;font-size:12px;font-weight:600;color:var(--ink-3);min-width:54px;line-height:1.5}
+.rcard-meta dd{font-size:13px;color:var(--ink-2);line-height:1.5;overflow-wrap:anywhere;margin:0}
+.rprio{
+  display:inline-flex;align-items:center;font-size:12px;font-weight:700;line-height:1.4;
+  padding:3px 10px;border-radius:999px;white-space:nowrap;
+  background:linear-gradient(135deg,#EBD399,#D6B36A);color:#0E1014;
+}
+.rprio.is-second{background:transparent;border:1px solid var(--gold-dim);color:var(--gold-2)}
+.rstep{
+  margin-top:16px;padding:16px 14px 14px;border-radius:18px;
+  border:1px solid var(--gold-dim);
+  background:radial-gradient(120% 100% at 100% 0%, rgba(214,179,106,.10), transparent 60%), #0F1218;
+  box-shadow:0 12px 28px rgba(0,0,0,.30);
+}
+.rstep-kicker{font-size:12px;font-weight:600;color:var(--gold);letter-spacing:.06em;line-height:1.4;margin:0}
+.rstep-title{font-family:var(--serif);font-weight:700;font-size:19.5px;line-height:1.35;color:var(--ivory);margin:3px 0 9px}
+.rstep-dots{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 14px;padding:0}
+.rstep-dots li{
+  display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 2px 6px;border-radius:10px;
+  border:1px solid var(--hair-2);background:rgba(255,255,255,.02);
+  font-size:11.5px;font-weight:600;color:var(--ink-3);line-height:1.25;text-align:center;
+}
+.rstep-dots li span{
+  width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--hair);font-family:var(--num);font-size:12.5px;color:var(--ink-2);line-height:1;
+}
+.rstep-dots li.is-current{border-color:var(--gold);background:rgba(214,179,106,.12);color:var(--gold-2)}
+.rstep-dots li.is-current span{background:linear-gradient(135deg,#EBD399,#D6B36A);border-color:#EBD399;color:#0E1014;font-weight:700}
+.rstep-dots li.is-done{color:var(--ink-2);border-color:var(--gold-dim)}
+.rstep-dots li.is-done span{background:rgba(214,179,106,.16);border-color:var(--gold-dim);color:var(--gold-2)}
+.rstep-pane .sub-desc{margin-bottom:10px}
+.rstep-pane .will-checklist{margin-bottom:4px}
+.rs-summary{margin:0}
+.rconfirm{
+  margin-top:16px;padding:18px 15px 16px;border-radius:18px;text-align:center;
+  border:1px solid var(--gold);background:
+    radial-gradient(120% 100% at 50% 0%, rgba(235,211,153,.16), transparent 62%), linear-gradient(180deg,#161A23,#0E1014);
+  box-shadow:0 14px 32px rgba(0,0,0,.36);
+  animation:popIn .32s ease;
+}
+.rconfirm .success-seal{margin:0 auto 10px}
+.rconfirm-title{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.35;color:var(--ivory);margin:0 0 5px}
+.rconfirm-sub{font-size:13.5px;color:var(--ink-2);line-height:1.6;margin:0 0 12px}
+.rconfirm .success-summary{margin-bottom:0;text-align:left}
+
 /* ---------- 토스트 ---------- */
 .toast{
   position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:90;
@@ -1019,9 +1120,14 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
           <span class="st-label">소리 켜짐</span>
         </button>
       </header>
-      <p class="cover-tag">혼자 살아도, 내 마음과 기록은<br><em>밤하늘 별처럼</em> 온전히 남습니다</p>
-      <p class="cover-desc">1인 가구 안부 체크인 · 사후 정리 노트</p>
+      <p class="cover-core">혼자 사는 내가 <em>갑작스러운 사망·치매·사고·의식 불명</em> 등 큰 위험에 처했을 때,<br>미리 지정해 둔 사람에게 <em>내 재산·영업 비밀·못 다한 나만의 이야기</em>를 안전하게 전합니다</p>
+      <p class="cover-desc">1인 가구 안전 전달 노트 · 지정인 등록이 서비스의 중심입니다</p>
       <button class="plan-badge" id="planBadge" type="button" aria-label="현재 플랜 — 요금제 보기">무료 플랜</button>
+      <button class="recipient-badge is-empty" id="recipientBadge" type="button" aria-label="지정인 등록 상태 — 지정인 등록 탭으로 이동">
+        <span class="rb-dot" aria-hidden="true"></span>
+        <span class="rb-text" id="recipientBadgeText">지정인 미등록 — 지금 1순위 지정인을 등록해 주세요</span>
+        <span class="rb-arrow" aria-hidden="true">→</span>
+      </button>
 
       <section class="checkin-card" aria-labelledby="checkinTitle">
         <div class="checkin-top">
@@ -1111,29 +1217,6 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
       <div class="field-block">
         <p class="field-label">비상 연락처(지정인)</p>
         <div id="contactBox"></div>
-        <form class="inline-form" id="contactForm" hidden novalidate>
-          <p class="form-title" id="contactFormTitle">지정인 등록</p>
-          <label class="field">
-            <span class="field-label">이름 <em class="req">필수</em></span>
-            <input class="input" id="cfName" name="cfName" type="text" maxlength="30" autocomplete="off" placeholder="예: 김다온">
-          </label>
-          <div class="field-row-2">
-            <label class="field">
-              <span class="field-label">관계</span>
-              <input class="input" id="cfRel" name="cfRel" type="text" maxlength="20" autocomplete="off" placeholder="예: 조카·친구·이웃">
-            </label>
-            <label class="field">
-              <span class="field-label">연락처 <em class="req">필수</em></span>
-              <input class="input" id="cfPhone" name="cfPhone" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="010-0000-0000">
-            </label>
-          </div>
-          <p class="form-error" id="cfError" role="alert" hidden></p>
-          <div class="form-actions">
-            <button class="btn btn-primary btn-sm" type="submit">저장</button>
-            <button class="btn btn-ghost btn-sm" type="button" id="cfCancel">취소</button>
-            <button class="btn-text-danger" type="button" id="cfDelete" hidden>지정인 삭제</button>
-          </div>
-        </form>
       </div>
 
       <p class="demo-note">체험용 시안이에요. 알림 발송과 결제는 실제로 이뤄지지 않아요.</p>
@@ -1151,15 +1234,20 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
           <p class="note-sub">언젠가 누군가가 펼쳐 볼 나의 기록.<br>오늘 한 줄 적어 두면 마음이 한결 가벼워집니다.</p>
         </div>
         <div class="prep">
-          <p class="prep-head"><span>준비한 항목</span> <span><b id="prepCount">0</b> / <span id="prepTotal">7</span></span></p>
-          <div class="prep-bar" id="prepBar" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" aria-label="준비한 항목"></div>
+          <p class="prep-head"><span>준비한 항목</span> <span><b id="prepCount">0</b> / <span id="prepTotal">8</span></span></p>
+          <div class="prep-bar" id="prepBar" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" aria-label="준비한 항목"></div>
           <p class="prep-next" id="prepNext">첫 항목을 채워 보세요.</p>
         </div>
       </header>
 
       <!-- 인덱스 탭 -->
       <div class="tabs" role="tablist" aria-label="정리 노트 목차">
-        <button class="tab" type="button" role="tab" id="tab-asset" data-tab="asset" aria-controls="panel-asset" aria-selected="true" tabindex="0">
+        <button class="tab tab-primary" type="button" role="tab" id="tab-recipient" data-tab="recipient" aria-controls="panel-recipient" aria-selected="true" tabindex="0">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>
+          <span class="tab-label">지정인 등록</span>
+          <span class="tab-count" hidden></span>
+        </button>
+        <button class="tab" type="button" role="tab" id="tab-asset" data-tab="asset" aria-controls="panel-asset" aria-selected="false" tabindex="-1">
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wallet"/></svg>
           <span class="tab-label">자산·보험</span>
           <span class="tab-count" hidden></span>
@@ -1171,18 +1259,189 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
         </button>
         <button class="tab" type="button" role="tab" id="tab-life" data-tab="life" aria-controls="panel-life" aria-selected="false" tabindex="-1">
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-candle"/></svg>
-          <span class="tab-label">장례·유품·디지털</span>
+          <span class="tab-label">장례·유품·이야기</span>
           <span class="tab-count" hidden></span>
         </button>
         <button class="tab" type="button" role="tab" id="tab-legal" data-tab="legal" aria-controls="panel-legal" aria-selected="false" tabindex="-1">
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seal"/></svg>
-          <span class="tab-label">법적 연결·멤버십</span>
+          <span class="tab-label">법률·멤버십</span>
           <span class="tab-count" hidden></span>
         </button>
       </div>
 
-      <!-- ============ 탭 1: 자산·보험 ============ -->
-      <section class="panel" id="panel-asset" role="tabpanel" aria-labelledby="tab-asset">
+      <!-- ============ 탭 1: 지정인 등록 (서비스의 핵심) ============ -->
+      <section class="panel" id="panel-recipient" role="tabpanel" aria-labelledby="tab-recipient">
+        <div class="notice">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>
+          <div>
+            <p class="notice-title">다온노트의 중심은 「지정인 등록」입니다</p>
+            <p class="notice-body">혼자 사는 내가 갑작스러운 <b>사망·치매·사고·의식 불명</b> 등 큰 위험에 처했을 때, 미리 지정해 둔 사람에게 내 <b>재산·영업 비밀·못 다한 나만의 이야기</b>를 안전하게 전합니다. 누구에게 · 어떤 위기에서 · 무엇을 전달할지 4단계로 등록해 두세요.</p>
+          </div>
+        </div>
+
+        <div class="panel-head">
+          <h3>등록된 지정인</h3>
+          <button class="btn btn-primary btn-sm" type="button" data-act="add-recipient">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg>지정인 등록
+          </button>
+        </div>
+        <p class="panel-desc">1순위·2순위를 각각 따로 등록할 수 있어요. 등록한 지정인에게는 정해 둔 위기 조건이 되었을 때, 정해 둔 범위의 내용만 전달됩니다.</p>
+
+        <div class="items" id="recipientList"></div>
+        <div class="empty" id="recipientEmpty">
+          <svg class="empty-art" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>
+          <p class="empty-title">아직 등록한 지정인이 없어요</p>
+          <p class="empty-desc">갑작스러운 사망·치매·사고·의식 불명에 대비해, 내 재산과 영업 비밀, 못 다한 이야기를 전해 줄 1순위 지정인을 지금 등록해 주세요.</p>
+          <div class="empty-actions">
+            <button class="btn btn-primary" type="button" data-act="add-recipient">1순위 지정인 등록 절차 시작</button>
+          </div>
+        </div>
+
+        <!-- 지정인 등록 절차 (4단계) -->
+        <form class="rstep" id="recipientWizard" hidden novalidate>
+          <div class="rstep-head">
+            <p class="rstep-kicker" id="rwKicker">지정인 등록 절차</p>
+            <p class="rstep-title" id="rwTitle">1단계 · 지정인 정보 등록</p>
+            <ol class="rstep-dots" id="rwDots" aria-label="지정인 등록 4단계">
+              <li data-dot="1"><span>1</span>정보</li>
+              <li data-dot="2"><span>2</span>발동 조건</li>
+              <li data-dot="3"><span>3</span>전달 범위</li>
+              <li data-dot="4"><span>4</span>완료·저장</li>
+            </ol>
+          </div>
+
+          <!-- 1단계: 지정인 정보 등록 -->
+          <div class="rstep-pane" data-step="1">
+            <p class="field-label" id="rwPrioLabel">우선순위</p>
+            <div class="seg seg-2" role="group" aria-labelledby="rwPrioLabel">
+              <button class="seg-btn" type="button" data-priority="1" aria-pressed="true">1순위</button>
+              <button class="seg-btn" type="button" data-priority="2" aria-pressed="false">2순위</button>
+            </div>
+            <p class="hint">1순위·2순위를 각각 따로 등록해 둘 수 있어요. 1순위에게 연락이 닿지 않을 때 2순위까지 이어집니다.</p>
+            <label class="field" style="margin-top:12px">
+              <span class="field-label">성함 <em class="req">필수</em></span>
+              <input class="input" id="rwName" type="text" maxlength="30" autocomplete="off" placeholder="예: 김다온">
+            </label>
+            <div class="field-row-2">
+              <label class="field">
+                <span class="field-label">관계</span>
+                <input class="input" id="rwRel" type="text" maxlength="20" autocomplete="off" placeholder="예: 배우자·조카·친구">
+              </label>
+              <label class="field">
+                <span class="field-label">휴대폰 번호 <em class="req">필수</em></span>
+                <input class="input" id="rwPhone" type="tel" inputmode="tel" maxlength="20" autocomplete="off" placeholder="010-0000-0000">
+              </label>
+            </div>
+            <label class="field">
+              <span class="field-label">이메일 <span class="opt">선택</span></span>
+              <input class="input" id="rwEmail" type="email" inputmode="email" maxlength="60" autocomplete="off" placeholder="name@example.com">
+            </label>
+          </div>
+
+          <!-- 2단계: 전달 발동(위기) 조건 설정 -->
+          <div class="rstep-pane" data-step="2" hidden>
+            <p class="sub-desc">이 지정인에게 <b>전달이 발동되는 위기 조건</b>을 하나 이상 골라 주세요.</p>
+            <ul class="will-checklist">
+              <li>
+                <label class="will-check">
+                  <input type="checkbox" data-rw-trigger="inactive">
+                  <span class="will-check-box" aria-hidden="true"></span>
+                  <span class="will-check-body">
+                    <span class="will-check-title">① 일정 기간 안부 체크 미응답 시</span>
+                    <span class="will-check-desc">현재 <b id="rwAlertDays">7</b>일 동안 '오늘도 무사해요' 도장이 없으면 위기로 판단해요. (안부 지킴 설정에서 3·7·14일로 바꿀 수 있어요.)</span>
+                  </span>
+                </label>
+              </li>
+              <li>
+                <label class="will-check">
+                  <input type="checkbox" data-rw-trigger="dementia">
+                  <span class="will-check-box" aria-hidden="true"></span>
+                  <span class="will-check-body">
+                    <span class="will-check-title">② 치매·인지저하 등 의사결정 불가 상황</span>
+                    <span class="will-check-desc">치매 진단이나 인지저하로 스스로 의사를 밝히기 어려울 때를 대비해요.</span>
+                  </span>
+                </label>
+              </li>
+              <li>
+                <label class="will-check">
+                  <input type="checkbox" data-rw-trigger="emergency">
+                  <span class="will-check-box" aria-hidden="true"></span>
+                  <span class="will-check-body">
+                    <span class="will-check-title">③ 사고·의식 불명 등 긴급 위기 시</span>
+                    <span class="will-check-desc">갑작스러운 사고·중증 질환으로 의식을 잃는 등 긴급한 위기 상황일 때를 대비해요.</span>
+                  </span>
+                </label>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 3단계: 전달할 내용 범위 지정 -->
+          <div class="rstep-pane" data-step="3" hidden>
+            <p class="sub-desc">이 지정인에게 전달할 <b>내용의 범위</b>를 하나 이상 골라 주세요. 고른 범위의 내용만 지정인에게 전달됩니다.</p>
+            <ul class="will-checklist">
+              <li>
+                <label class="will-check">
+                  <input type="checkbox" data-rw-scope="assets">
+                  <span class="will-check-box" aria-hidden="true"></span>
+                  <span class="will-check-body">
+                    <span class="will-check-title">① 재산·계좌·보험·부동산 목록</span>
+                    <span class="will-check-desc">'자산·보험' 탭에 기록한 기관명·전달 대상·메모를 전달해요.</span>
+                  </span>
+                </label>
+              </li>
+              <li>
+                <label class="will-check">
+                  <input type="checkbox" data-rw-scope="story">
+                  <span class="will-check-box" aria-hidden="true"></span>
+                  <span class="will-check-body">
+                    <span class="will-check-title">② 못 다한 나만의 이야기·편지</span>
+                    <span class="will-check-desc">'장례·유품·이야기' 탭에 남긴 못 다한 이야기와 편지를 전달해요.</span>
+                  </span>
+                </label>
+              </li>
+              <li>
+                <label class="will-check">
+                  <input type="checkbox" data-rw-scope="business">
+                  <span class="will-check-box" aria-hidden="true"></span>
+                  <span class="will-check-body">
+                    <span class="will-check-title">③ 사업·영업 비밀·거래처 인수인계</span>
+                    <span class="will-check-desc">사업 노하우, 거래처 연락처, 인수인계 메모를 전달해요.</span>
+                  </span>
+                </label>
+              </li>
+              <li>
+                <label class="will-check">
+                  <input type="checkbox" data-rw-scope="petfuneral">
+                  <span class="will-check-box" aria-hidden="true"></span>
+                  <span class="will-check-body">
+                    <span class="will-check-title">④ 반려동물·장례 희망</span>
+                    <span class="will-check-desc">반려동물 돌봄인·특이사항, 장례 방식·유품 정리 의향을 전달해요.</span>
+                  </span>
+                </label>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 4단계: 지정인 등록 완료 확인 & 저장 -->
+          <div class="rstep-pane" data-step="4" hidden>
+            <p class="sub-desc">아래 내용으로 지정인을 등록할게요. 확인하고 <b>지정인 등록 완료</b>를 눌러 주세요.</p>
+            <div class="rs-summary" id="rwSummary"></div>
+          </div>
+
+          <p class="form-error" id="rwError" role="alert" hidden></p>
+          <div class="form-actions">
+            <button class="btn btn-ghost btn-sm" type="button" id="rwPrev" hidden>← 이전 단계</button>
+            <button class="btn btn-primary btn-sm" type="button" id="rwNext">다음 단계 →</button>
+            <button class="btn btn-primary btn-sm" type="submit" id="rwSubmit" data-no-sfx hidden>지정인 등록 완료</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="rwCancel">취소</button>
+          </div>
+        </form>
+
+        <div class="rconfirm" id="recipientConfirm" role="status" aria-live="polite" hidden></div>
+      </section>
+
+      <!-- ============ 탭 2: 자산·보험 ============ -->
+      <section class="panel" id="panel-asset" role="tabpanel" aria-labelledby="tab-asset" hidden>
         <div class="notice">
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg>
           <div>
@@ -1283,6 +1542,34 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
         </div>
         <p class="panel-desc">적는 즉시 이 서비스에 저장돼요. 완벽하게 쓰지 않아도 괜찮아요. 지금 마음에 떠오르는 대로 적어 두세요.</p>
 
+        <!-- 못 다한 나만의 이야기 · 영업 비밀 · 나만의 스토리 -->
+        <div class="sub story-block" id="storyBlock">
+          <div class="sub-head">
+            <h3 class="sub-title">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-doc"/></svg>못 다한 나만의 이야기 · 영업 비밀 · 나만의 스토리
+            </h3>
+          </div>
+          <p class="sub-desc">지정인에게만 전달하고 싶은 <b>나만의 이야기</b>를 적어 두세요. 그동안 하지 못했던 말과 편지, 사업체·거래처·영업 비밀의 인수인계, 내 삶의 스토리를 남길 수 있어요. 「지정인 등록 절차」 <b>3단계 '전달할 내용 범위'</b>에서 고른 항목만 지정인에게 전달됩니다.</p>
+
+          <label class="field write-field">
+            <span class="field-label">못 다한 나만의 이야기 · 편지 <span class="saved-flag" data-flag="story.letter">저장됨</span></span>
+            <textarea class="input" data-save="story.letter" rows="4" maxlength="2000" placeholder="예: 다온아, 미처 하지 못한 말은… / 가족에게 남기고 싶은 부탁, 미안했던 일, 고마웠던 사람…"></textarea>
+          </label>
+
+          <label class="field write-field">
+            <span class="field-label">사업 · 영업 비밀 · 거래처 인수인계 <span class="saved-flag" data-flag="story.business">저장됨</span></span>
+            <textarea class="input" data-save="story.business" rows="4" maxlength="2000" placeholder="예: 단골 거래처 ○○대표 연락처, 단가표 보관 위치, 작업 노하우… (※ 비밀번호·인증서는 적지 않아요)"></textarea>
+          </label>
+
+          <label class="field write-field">
+            <span class="field-label">나만의 스토리 · 삶의 기록 <span class="saved-flag" data-flag="story.mystory">저장됨</span></span>
+            <textarea class="input" data-save="story.mystory" rows="4" maxlength="2000" placeholder="예: 내가 걸어온 길, 자랑하고 싶은 순간, 누군가에게 꼭 들려주고 싶은 이야기…"></textarea>
+          </label>
+
+          <p class="hint">계좌 비밀번호·공동인증서 비밀번호 같은 인증 정보는 적지 마세요. 기관 이름과 전달하고 싶은 사람, 남기고 싶은 이야기만 적어도 충분합니다.</p>
+        </div>
+
+        <div class="sub">
         <div class="write-field">
           <p class="field-label" id="methodLabel">장례 방식 희망</p>
           <div class="method-set" role="group" aria-labelledby="methodLabel">
@@ -1318,9 +1605,10 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
           <button class="btn btn-line btn-sm" type="button" data-open-expert="funeral_cleanup">제휴 유품정리 상담 신청하기</button>
           <p class="hint">든든 패키지의 유품정리 바우처(10만 원)로 제휴 업체에 연결받을 수 있어요.</p>
         </div>
+        </div>
       </section>
 
-      <!-- ============ 탭 4: 법적 연결·멤버십 ============ -->
+      <!-- ============ 탭 5: 법적 연결·멤버십 ============ -->
       <section class="panel" id="panel-legal" role="tabpanel" aria-labelledby="tab-legal" hidden>
         <div class="law-box">
           <div class="law-head">
@@ -1688,7 +1976,9 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
      저장소 — 모든 값은 localStorage에 '항목별 키'로 저장한다.
      예: daon.checkin.2026-12-18 = "1"
          daon.setting.alertDays = "7"
-         daon.contact.name / relation / phone
+         daon.contact.name / relation / phone  (1순위 지정인과 호환 동기화)
+         daon.recipients.<id> = { priority, name, relation, phone, email, triggers:[], scopes:[], createdAt }
+         daon.story.letter / story.business / story.mystory  (못 다한 이야기·영업 비밀·나만의 스토리)
          daon.asset.<id> = { ... }  ·  daon.person.<id> · daon.pet.<id>
          daon.funeral.method / funeral.memo / digital.phoneNote / digital.snsNote / belongings.memo
          daon.plan · daon.plan.since
@@ -1839,7 +2129,7 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
   });
 
   /* ---------- 미응답 알림 주기 ---------- */
-  var segBtns = Array.prototype.slice.call(document.querySelectorAll('.seg-btn'));
+  var segBtns = Array.prototype.slice.call(document.querySelectorAll('.seg-btn[data-days]'));
   function getAlertDays(){
     var v = parseInt(lsGet('setting.alertDays', '7'), 10);
     return (v === 3 || v === 7 || v === 14) ? v : 7;
@@ -1849,7 +2139,7 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
     segBtns.forEach(function(b){
       b.setAttribute('aria-pressed', (parseInt(b.dataset.days, 10) === cur) ? 'true' : 'false');
     });
-    var name = (lsGet('contact.name', '') || '').trim();
+    var name = primaryRecipientName();
     var txt = cur + '일 동안 도장이 없으면 ';
     if (name) txt += '등록한 지정인(' + name + '님)에게 ';
     else txt += '비상 연락처(지정인)에게 ';
@@ -1866,100 +2156,449 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
     });
   });
 
-  /* ---------- 비상 연락처(지정인) ---------- */
-  var contactBox = $('contactBox');
-  var contactForm = $('contactForm');
-  var contactEditing = false;
+  /* ============================================================
+     지정인 등록 절차 (daon.recipients.<id>)
+     1단계 지정인 정보 · 2단계 발동(위기) 조건 · 3단계 전달 범위 · 4단계 완료·저장
+     기존 daon.contact.name/relation/phone 은 1순위 지정인과 호환되도록 함께 동기화한다.
+     ============================================================ */
+  var TRIGGERS = [
+    { id: 'inactive', short: '안부 미응답', label: '일정 기간 안부 체크 미응답 시' },
+    { id: 'dementia', short: '치매·인지저하', label: '치매·인지저하 등 의사결정 불가 상황' },
+    { id: 'emergency', short: '사고·의식 불명', label: '사고·의식 불명 등 긴급 위기 시' }
+  ];
+  var SCOPES = [
+    { id: 'assets', short: '재산·보험', label: '재산·계좌·보험·부동산 목록' },
+    { id: 'story', short: '나만의 이야기', label: '못 다한 나만의 이야기·편지' },
+    { id: 'business', short: '영업 비밀', label: '사업·영업 비밀·거래처 인수인계' },
+    { id: 'petfuneral', short: '반려동물·장례', label: '반려동물·장례 희망' }
+  ];
 
   function phoneOk(v){
     var digits = String(v || '').replace(/[^0-9]/g, '');
     return digits.length >= 8 && digits.length <= 11;
   }
+  function emailOk(v){
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v || '').trim());
+  }
+  function listRecipients(){
+    return lsKeys('recipients.').map(function(k){
+      try {
+        var o = JSON.parse(lsGet(k));
+        if (o && typeof o === 'object' && o.name) { o._key = k; return o; }
+      } catch (e) {}
+      return null;
+    }).filter(Boolean).sort(function(a, b){
+      var pa = a.priority === '2' ? 2 : 1, pb = b.priority === '2' ? 2 : 1;
+      if (pa !== pb) return pa - pb;
+      return (a.createdAt || 0) - (b.createdAt || 0);
+    });
+  }
+  function legacyContact(){
+    return {
+      name: (lsGet('contact.name', '') || '').trim(),
+      relation: (lsGet('contact.relation', '') || '').trim(),
+      phone: (lsGet('contact.phone', '') || '').trim()
+    };
+  }
+  function primaryRecipient(){
+    var list = listRecipients();
+    var p = null;
+    list.forEach(function(r){ if (!p && r.priority !== '2') p = r; });
+    return p || list[0] || null;
+  }
+  function primaryRecipientName(){
+    var p = primaryRecipient();
+    if (p) return p.name;
+    return legacyContact().name;
+  }
+  function recipientReady(){
+    var p = primaryRecipient();
+    return !!(p && (p.triggers || []).length > 0 && (p.scopes || []).length > 0);
+  }
+  function recipientCount(){
+    return listRecipients().length || (legacyContact().name ? 1 : 0);
+  }
+  function labelJoin(defs, ids){
+    var got = defs.filter(function(d){ return (ids || []).indexOf(d.id) >= 0; });
+    return got.length ? got.map(function(d){ return d.label; }).join(', ') : '미설정';
+  }
+  function shortJoin(defs, ids){
+    var got = defs.filter(function(d){ return (ids || []).indexOf(d.id) >= 0; });
+    return got.length ? got.map(function(d){ return d.short; }).join(' · ') : '미설정';
+  }
+  function syncLegacyContact(clearIfEmpty){
+    var list = listRecipients();
+    var p1 = list.filter(function(r){ return r.priority !== '2'; })[0];
+    if (p1) {
+      lsSet('contact.name', p1.name);
+      lsSet('contact.relation', p1.relation || '');
+      lsSet('contact.phone', p1.phone || '');
+    } else if (list.length || clearIfEmpty) {
+      lsDel('contact.name'); lsDel('contact.relation'); lsDel('contact.phone');
+    }
+  }
 
+  /* 상단 지정인 등록 상태 배지 */
+  function renderRecipientBadge(){
+    var el = $('recipientBadge'), txtEl = $('recipientBadgeText');
+    if (!el || !txtEl) return;
+    var list = listRecipients();
+    var p = primaryRecipient();
+    var legacy = legacyContact();
+    var txt, empty = false;
+    if (p) {
+      var complete = (p.triggers || []).length > 0 && (p.scopes || []).length > 0;
+      var rank = p.priority === '2' ? '2순위' : '1순위';
+      if (complete) txt = rank + ' 지정인: ' + p.name + ' (' + p.phone + ') · 전달 조건 설정됨';
+      else { txt = rank + ' 지정인: ' + p.name + ' (' + p.phone + ') · 전달 조건 미설정 — 지금 마쳐 주세요'; empty = true; }
+    } else if (!list.length && legacy.name) {
+      txt = '1순위 지정인: ' + legacy.name + ' (' + legacy.phone + ') · 전달 조건 미설정 — 조건 설정 마치기';
+      empty = true;
+    } else {
+      txt = '지정인 미등록 — 지금 1순위 지정인을 등록해 주세요';
+      empty = true;
+    }
+    txtEl.textContent = txt;
+    el.classList.toggle('is-empty', empty);
+    el.setAttribute('aria-label', '지정인 등록 상태: ' + txt + ' — 지정인 등록 탭으로 이동');
+  }
+
+  /* 안부 지킴 설정 카드의 지정인 요약 */
   function renderContact(){
-    var name = (lsGet('contact.name', '') || '').trim();
-    var rel = (lsGet('contact.relation', '') || '').trim();
-    var phone = (lsGet('contact.phone', '') || '').trim();
+    var box = $('contactBox');
+    if (!box) return;
+    var p = primaryRecipient();
+    var legacy = legacyContact();
+    var name, rel, phone, cond;
+    if (p) {
+      name = p.name; rel = p.relation || ''; phone = p.phone || '';
+      var tc = (p.triggers || []).length, sc = (p.scopes || []).length;
+      cond = '발동 조건 ' + tc + '개 · 전달 범위 ' + sc + '개';
+      if (!(tc > 0 && sc > 0)) cond += ' — 지정인 등록 절차를 마쳐 주세요';
+    } else if (legacy.name) {
+      name = legacy.name; rel = legacy.relation; phone = legacy.phone;
+      cond = '아직 위기 조건·전달 범위가 설정되지 않았어요';
+    }
     if (name) {
-      contactBox.innerHTML =
+      box.innerHTML =
         '<div class="contact-card">' +
           '<div class="contact-avatar" aria-hidden="true">' + esc(name.slice(0, 1)) + '</div>' +
           '<div class="contact-info">' +
             '<p class="contact-name">' + esc(name) + (rel ? '<span class="contact-rel">' + esc(rel) + '</span>' : '') + '</p>' +
             '<p class="contact-phone">' + esc(phone) + '</p>' +
+            '<p class="contact-phone">' + esc(cond) + '</p>' +
           '</div>' +
-          '<button class="icon-btn" type="button" id="contactEditBtn" aria-label="지정인 수정">' + ICON.edit + '</button>' +
+          '<button class="icon-btn" type="button" data-act="goto-recipient" aria-label="지정인 등록 절차 열기">' + ICON.edit + '</button>' +
         '</div>';
     } else {
-      contactBox.innerHTML =
+      box.innerHTML =
         '<div class="contact-empty">' +
-          '<div><p class="ce-title">아직 지정인이 없어요</p><p>도장이 오랫동안 없을 때 안부를 확인해 줄 한 사람을 등록해 주세요.</p></div>' +
-          '<button class="btn btn-line btn-sm" type="button" id="contactAddBtn">지정인 등록하기</button>' +
+          '<div><p class="ce-title">아직 지정인이 없어요</p><p>갑작스러운 위험에 대비해 1순위 지정인을 등록해 주세요.</p></div>' +
+          '<button class="btn btn-line btn-sm" type="button" data-act="goto-recipient">지정인 등록 절차</button>' +
         '</div>';
     }
   }
 
-  function openContactForm(){
-    contactEditing = !!(lsGet('contact.name', '') || '').trim();
-    $('contactFormTitle').textContent = contactEditing ? '지정인 수정' : '지정인 등록';
-    $('cfName').value = lsGet('contact.name', '') || '';
-    $('cfRel').value = lsGet('contact.relation', '') || '';
-    $('cfPhone').value = lsGet('contact.phone', '') || '';
-    $('cfError').hidden = true;
-    $('cfDelete').hidden = !contactEditing;
-    $('cfName').removeAttribute('aria-invalid');
-    $('cfPhone').removeAttribute('aria-invalid');
-    contactForm.hidden = false;
-    $('cfName').focus();
+  /* 등록된 지정인 카드 */
+  function recipientCardHtml(r){
+    var isSecond = r.priority === '2';
+    var complete = (r.triggers || []).length > 0 && (r.scopes || []).length > 0;
+    var labelBase = (r.name || '지정인') + ' 지정인';
+    return '<article class="rcard' + (isSecond ? '' : ' is-primary') + '">' +
+      '<div class="rcard-top">' +
+        '<div class="item-tags"><span class="rprio' + (isSecond ? ' is-second' : '') + '">' + (isSecond ? '2순위' : '1순위') + '</span>' +
+          '<span class="tag ' + (complete ? 'tag-kind' : 'tag-sample') + '">' + (complete ? '전달 조건 설정됨' : '전달 조건 미설정') + '</span></div>' +
+        '<div class="item-acts">' + editBtn('edit-recipient', r._key, labelBase) + delBtn('del-recipient', r._key, labelBase) + '</div>' +
+      '</div>' +
+      '<p class="rcard-name">' + esc(r.name) + (r.relation ? ' <span class="contact-rel">' + esc(r.relation) + '</span>' : '') + '</p>' +
+      '<p class="rcard-line">휴대폰 ' + esc(r.phone || '') + (r.email ? ' · 이메일 ' + esc(r.email) : '') + '</p>' +
+      '<dl class="rcard-meta">' +
+        '<div><dt>발동 조건</dt><dd>' + esc(shortJoin(TRIGGERS, r.triggers)) + '</dd></div>' +
+        '<div><dt>전달 범위</dt><dd>' + esc(shortJoin(SCOPES, r.scopes)) + '</dd></div>' +
+      '</dl>' +
+    '</article>';
   }
-  function closeContactForm(){
-    contactForm.hidden = true;
-    $('cfError').hidden = true;
-    $('cfName').removeAttribute('aria-invalid');
-    $('cfPhone').removeAttribute('aria-invalid');
+  function legacyCardHtml(l){
+    return '<article class="rcard is-legacy">' +
+      '<div class="rcard-top">' +
+        '<div class="item-tags"><span class="rprio">1순위</span><span class="tag tag-sample">전달 조건 미설정</span></div>' +
+      '</div>' +
+      '<p class="rcard-name">' + esc(l.name) + (l.relation ? ' <span class="contact-rel">' + esc(l.relation) + '</span>' : '') + '</p>' +
+      '<p class="rcard-line">휴대폰 ' + esc(l.phone) + '</p>' +
+      '<p class="hint" style="margin:0 0 10px">기존 「안부 지킴 설정」에 등록해 둔 비상 연락처예요. 아직 위기 조건과 전달 범위가 설정되지 않았어요.</p>' +
+      '<button class="btn btn-primary btn-sm" type="button" data-act="edit-legacy-recipient">지정인 등록 절차 마치기 (조건·범위 설정)</button>' +
+    '</article>';
+  }
+  function renderRecipients(){
+    var box = $('recipientList');
+    var empty = $('recipientEmpty');
+    if (!box || !empty) return;
+    var list = listRecipients();
+    var legacy = legacyContact();
+    if (list.length) {
+      box.innerHTML = list.map(recipientCardHtml).join('');
+      empty.hidden = true;
+    } else if (legacy.name) {
+      box.innerHTML = legacyCardHtml(legacy);
+      empty.hidden = true;
+    } else {
+      box.innerHTML = '';
+      empty.hidden = false;
+    }
   }
 
-  contactForm.addEventListener('input', function(e){
-    var t = e.target;
-    if (t && t.hasAttribute && t.hasAttribute('aria-invalid')) t.removeAttribute('aria-invalid');
-    $('cfError').hidden = true;
-  });
-  contactBox.addEventListener('click', function(e){
-    if (e.target.closest('#contactAddBtn') || e.target.closest('#contactEditBtn')) openContactForm();
-  });
-  $('cfCancel').addEventListener('click', closeContactForm);
-  $('cfDelete').addEventListener('click', function(){
-    openConfirm('지정인을 삭제할까요?', '등록해 둔 비상 연락처가 지워집니다. 언제든 다시 등록할 수 있어요.', '삭제', function(){
-      lsDel('contact.name'); lsDel('contact.relation'); lsDel('contact.phone');
-      contactForm.hidden = true;
-      renderContact(); renderAlert(); renderProgress();
-      toast('지정인을 삭제했어요.');
+  /* ---------- 지정인 등록 4단계 절차 ---------- */
+  var rwState = { step: 1, key: null, priority: '1' };
+  var STEP_TITLES = ['', '1단계 · 지정인 정보 등록', '2단계 · 전달 발동(위기) 조건 설정', '3단계 · 전달할 내용 범위 지정', '4단계 · 지정인 등록 완료 확인 & 저장'];
+
+  function rwChecked(attr){
+    var out = [];
+    document.querySelectorAll('#recipientWizard [' + attr + ']').forEach(function(cb){
+      if (cb.checked) out.push(cb.getAttribute(attr));
     });
-  });
-  contactForm.addEventListener('submit', function(e){
-    e.preventDefault();
-    var name = $('cfName').value.trim();
-    var rel = $('cfRel').value.trim();
-    var phone = $('cfPhone').value.trim();
-    var errEl = $('cfError');
-    errEl.hidden = true;
-    $('cfName').removeAttribute('aria-invalid');
-    $('cfPhone').removeAttribute('aria-invalid');
-    if (!name) {
-      $('cfName').setAttribute('aria-invalid', 'true'); $('cfName').focus();
-      errEl.textContent = '이름을 적어 주세요.'; errEl.hidden = false; return;
+    return out;
+  }
+  function rwSetChecks(attr, ids){
+    document.querySelectorAll('#recipientWizard [' + attr + ']').forEach(function(cb){
+      var on = (ids || []).indexOf(cb.getAttribute(attr)) >= 0;
+      cb.checked = on;
+      var wrap = cb.closest('.will-check');
+      if (wrap) wrap.classList.toggle('is-checked', on);
+    });
+  }
+  function rwSetPriority(p){
+    rwState.priority = (p === '2') ? '2' : '1';
+    document.querySelectorAll('#recipientWizard [data-priority]').forEach(function(b){
+      b.setAttribute('aria-pressed', b.dataset.priority === rwState.priority ? 'true' : 'false');
+    });
+  }
+  function rwShowError(msg, focusEl){
+    var e = $('rwError');
+    e.textContent = msg;
+    e.hidden = false;
+    if (focusEl) focusEl.focus();
+  }
+  function rwClearError(){ var e = $('rwError'); if (e) e.hidden = true; }
+
+  function setRwStep(n){
+    rwState.step = Math.max(1, Math.min(4, n));
+    document.querySelectorAll('#recipientWizard .rstep-pane').forEach(function(p){
+      p.hidden = (parseInt(p.dataset.step, 10) !== rwState.step);
+    });
+    document.querySelectorAll('#rwDots li').forEach(function(d){
+      var i = parseInt(d.dataset.dot, 10);
+      d.classList.toggle('is-current', i === rwState.step);
+      d.classList.toggle('is-done', i < rwState.step);
+    });
+    $('rwTitle').textContent = STEP_TITLES[rwState.step];
+    $('rwPrev').hidden = rwState.step === 1;
+    $('rwNext').hidden = rwState.step === 4;
+    $('rwSubmit').hidden = rwState.step !== 4;
+    rwClearError();
+    if (rwState.step === 2) { var ad = $('rwAlertDays'); if (ad) ad.textContent = String(getAlertDays()); }
+    if (rwState.step === 4) renderRwSummary();
+  }
+
+  function openRecipientWizard(rec){
+    var form = $('recipientWizard');
+    if (!form) return;
+    var confirmEl = $('recipientConfirm');
+    if (confirmEl) confirmEl.hidden = true;
+    var legacy = legacyContact();
+    var editing = !!rec;
+    rwState.key = editing ? rec._key : null;
+    var prefill = editing ? rec : null;
+    if (!editing) {
+      var list = listRecipients();
+      if (!list.length && legacy.name) {
+        prefill = { name: legacy.name, relation: legacy.relation, phone: legacy.phone, email: '', priority: '1', triggers: [], scopes: [] };
+      }
     }
-    if (!phoneOk(phone)) {
-      $('cfPhone').setAttribute('aria-invalid', 'true'); $('cfPhone').focus();
-      errEl.textContent = '연락처를 숫자 8~11자리로 적어 주세요. (예: 010-0000-0000)'; errEl.hidden = false; return;
+    $('rwName').value = prefill ? (prefill.name || '') : '';
+    $('rwRel').value = prefill ? (prefill.relation || '') : '';
+    $('rwPhone').value = prefill ? (prefill.phone || '') : '';
+    $('rwEmail').value = prefill ? (prefill.email || '') : '';
+    ['rwName', 'rwRel', 'rwPhone', 'rwEmail'].forEach(function(id){ $(id).removeAttribute('aria-invalid'); });
+    if (editing) {
+      rwSetPriority(rec.priority);
+      rwSetChecks('data-rw-trigger', rec.triggers);
+      rwSetChecks('data-rw-scope', rec.scopes);
+    } else {
+      var hasFirst = listRecipients().some(function(r){ return r.priority !== '2'; });
+      rwSetPriority(prefill ? prefill.priority : (hasFirst ? '2' : '1'));
+      rwSetChecks('data-rw-trigger', prefill ? prefill.triggers : []);
+      rwSetChecks('data-rw-scope', prefill ? prefill.scopes : []);
     }
-    lsSet('contact.name', name);
-    lsSet('contact.relation', rel);
-    lsSet('contact.phone', phone);
-    contactForm.hidden = true;
-    renderContact(); renderAlert(); renderProgress();
-    toast('비상 연락처(지정인)를 저장했어요.');
-  });
+    $('rwKicker').textContent = editing ? '지정인 수정 절차' : '지정인 등록 절차';
+    form.hidden = false;
+    setRwStep(1);
+    if (form.scrollIntoView) form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(function(){ try { $('rwName').focus({ preventScroll: true }); } catch (e) {} }, 60);
+  }
+
+  function closeRecipientWizard(){
+    var form = $('recipientWizard');
+    if (form) form.hidden = true;
+    rwClearError();
+  }
+  function scrollWizardTop(){
+    var f = $('recipientWizard');
+    if (f && f.scrollIntoView) f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function rwValidateStep(step){
+    if (step === 1) {
+      var name = $('rwName').value.trim();
+      var phone = $('rwPhone').value.trim();
+      var email = $('rwEmail').value.trim();
+      ['rwName', 'rwPhone', 'rwEmail'].forEach(function(id){ $(id).removeAttribute('aria-invalid'); });
+      if (!name) { $('rwName').setAttribute('aria-invalid', 'true'); rwShowError('지정인 성함을 적어 주세요.', $('rwName')); return false; }
+      if (!phoneOk(phone)) { $('rwPhone').setAttribute('aria-invalid', 'true'); rwShowError('휴대폰 번호를 숫자 8~11자리로 적어 주세요. (예: 010-0000-0000)', $('rwPhone')); return false; }
+      if (email && !emailOk(email)) { $('rwEmail').setAttribute('aria-invalid', 'true'); rwShowError('이메일 형식을 확인해 주세요. (예: name@example.com)', $('rwEmail')); return false; }
+      var conflict = listRecipients().filter(function(r){
+        return r._key !== rwState.key && ((r.priority === '2' ? '2' : '1') === rwState.priority);
+      })[0];
+      if (conflict) {
+        rwShowError((rwState.priority === '2' ? '2순위' : '1순위') + ' 지정인이 이미 등록되어 있어요 (' + conflict.name + '). 우선순위를 바꾸거나 기존 지정인을 수정해 주세요.');
+        return false;
+      }
+      return true;
+    }
+    if (step === 2) {
+      if (rwChecked('data-rw-trigger').length === 0) { rwShowError('전달이 발동되는 위기 조건을 하나 이상 골라 주세요.'); return false; }
+      return true;
+    }
+    if (step === 3) {
+      if (rwChecked('data-rw-scope').length === 0) { rwShowError('전달할 내용 범위를 하나 이상 골라 주세요.'); return false; }
+      return true;
+    }
+    return true;
+  }
+
+  function rwDraft(){
+    return {
+      priority: rwState.priority,
+      name: $('rwName').value.trim(),
+      relation: $('rwRel').value.trim(),
+      phone: $('rwPhone').value.trim(),
+      email: $('rwEmail').value.trim(),
+      triggers: rwChecked('data-rw-trigger'),
+      scopes: rwChecked('data-rw-scope')
+    };
+  }
+
+  function renderRwSummary(){
+    var d = rwDraft();
+    $('rwSummary').innerHTML =
+      '<dl class="success-summary">' +
+        '<div><dt>우선순위</dt><dd>' + (d.priority === '2' ? '2순위' : '1순위') + '</dd></div>' +
+        '<div><dt>성함</dt><dd>' + esc(d.name) + (d.relation ? ' (' + esc(d.relation) + ')' : '') + '</dd></div>' +
+        '<div><dt>휴대폰</dt><dd>' + esc(d.phone) + '</dd></div>' +
+        (d.email ? '<div><dt>이메일</dt><dd>' + esc(d.email) + '</dd></div>' : '') +
+        '<div><dt>발동 조건</dt><dd>' + esc(labelJoin(TRIGGERS, d.triggers)) + '</dd></div>' +
+        '<div><dt>전달 범위</dt><dd>' + esc(labelJoin(SCOPES, d.scopes)) + '</dd></div>' +
+      '</dl>' +
+      '<p class="hint" style="margin-top:10px">완료를 누르면 이 기기에 저장되고 지정인 등록 완료음이 울려요.</p>';
+  }
+
+  function showRecipientConfirm(rec){
+    var el = $('recipientConfirm');
+    if (!el) return;
+    var rank = rec.priority === '2' ? '2순위' : '1순위';
+    el.innerHTML =
+      '<div class="success-seal" aria-hidden="true">등록<br>완료</div>' +
+      '<h3 class="rconfirm-title">지정인 등록이 완료되었습니다</h3>' +
+      '<p class="rconfirm-sub">' + esc(rec.name) + '님을 ' + rank + ' 지정인으로 등록했어요.<br>아래 조건이 되면 정해 둔 범위의 내용이 이 지정인에게 전달되도록 설정되었습니다.</p>' +
+      '<dl class="success-summary">' +
+        '<div><dt>우선순위</dt><dd>' + rank + '</dd></div>' +
+        '<div><dt>지정인</dt><dd>' + esc(rec.name) + (rec.relation ? ' (' + esc(rec.relation) + ')' : '') + '</dd></div>' +
+        '<div><dt>휴대폰</dt><dd>' + esc(rec.phone) + '</dd></div>' +
+        (rec.email ? '<div><dt>이메일</dt><dd>' + esc(rec.email) + '</dd></div>' : '') +
+        '<div><dt>발동 조건</dt><dd>' + esc(labelJoin(TRIGGERS, rec.triggers)) + '</dd></div>' +
+        '<div><dt>전달 범위</dt><dd>' + esc(labelJoin(SCOPES, rec.scopes)) + '</dd></div>' +
+        '<div><dt>등록일</dt><dd>' + esc(ymd(new Date())) + '</dd></div>' +
+      '</dl>';
+    el.hidden = false;
+    if (el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function saveRecipient(){
+    var d = rwDraft();
+    var prev = rwState.key ? getItem(rwState.key) : null;
+    var key = rwState.key || newId('recipients.');
+    var rec = {
+      id: key,
+      priority: d.priority,
+      name: d.name,
+      relation: d.relation,
+      phone: d.phone,
+      email: d.email,
+      triggers: d.triggers,
+      scopes: d.scopes,
+      completed: true,
+      createdAt: (prev && prev.createdAt) || Date.now(),
+      updatedAt: Date.now()
+    };
+    lsSet(key, JSON.stringify(rec));
+    syncLegacyContact();
+    closeRecipientWizard();
+    renderRecipients();
+    renderRecipientBadge();
+    renderContact();
+    renderAlert();
+    renderProgress();
+    renderTabs();
+    showRecipientConfirm(rec);
+    toast('지정인 등록이 완료되었습니다.');
+    sfxPlay('stamp');
+  }
+
+  function gotoRecipientTab(){
+    activateTab('recipient');
+    var target = $('tab-recipient');
+    if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function bindRecipientWizard(){
+    var form = $('recipientWizard');
+    if (!form) return;
+    form.addEventListener('click', function(e){
+      var pb = e.target.closest('[data-priority]');
+      if (pb) { rwSetPriority(pb.dataset.priority); rwClearError(); }
+    });
+    form.addEventListener('change', function(e){
+      var cb = e.target;
+      if (!cb || !cb.matches) return;
+      if (cb.matches('[data-rw-trigger], [data-rw-scope]')) {
+        var wrap = cb.closest('.will-check');
+        if (wrap) wrap.classList.toggle('is-checked', cb.checked);
+        rwClearError();
+      }
+    });
+    form.addEventListener('input', function(e){
+      var t = e.target;
+      if (t && t.hasAttribute && t.hasAttribute('aria-invalid')) t.removeAttribute('aria-invalid');
+      rwClearError();
+    });
+    $('rwNext').addEventListener('click', function(){
+      if (!rwValidateStep(rwState.step)) return;
+      setRwStep(rwState.step + 1);
+      scrollWizardTop();
+    });
+    $('rwPrev').addEventListener('click', function(){
+      setRwStep(rwState.step - 1);
+      scrollWizardTop();
+    });
+    $('rwCancel').addEventListener('click', closeRecipientWizard);
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (rwState.step !== 4) return;
+      saveRecipient();
+    });
+  }
+  bindRecipientWizard();
+  var recipientBadgeEl = $('recipientBadge');
+  if (recipientBadgeEl) recipientBadgeEl.addEventListener('click', gotoRecipientTab);
 
   /* ============================================================
      항목 목록 공통
@@ -2924,10 +3563,10 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
      탭 · 진행률
      ============================================================ */
   var tabButtons = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
-  var TAB_NAMES = ['asset', 'care', 'life', 'legal'];
+  var TAB_NAMES = ['recipient', 'asset', 'care', 'life', 'legal'];
 
   function activateTab(name, focusTab){
-    if (TAB_NAMES.indexOf(name) < 0) name = 'asset';
+    if (TAB_NAMES.indexOf(name) < 0) name = 'recipient';
     tabButtons.forEach(function(b){
       var on = b.dataset.tab === name;
       b.setAttribute('aria-selected', on ? 'true' : 'false');
@@ -2955,10 +3594,11 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
   function tabCounts(){
     var life = 0;
     if (lsGet('funeral.method', '')) life++;
-    ['funeral.memo', 'digital.phoneNote', 'digital.snsNote', 'belongings.memo'].forEach(function(k){
+    ['funeral.memo', 'digital.phoneNote', 'digital.snsNote', 'belongings.memo', 'story.letter', 'story.business', 'story.mystory'].forEach(function(k){
       if ((lsGet(k, '') || '').trim()) life++;
     });
     return {
+      recipient: recipientCount(),
       asset: listItems('asset.').length,
       care: listItems('person.').length + listItems('pet.').length,
       life: life,
@@ -2975,6 +3615,7 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
   }
   function renderTabs(){
     var c = tabCounts();
+    setTabCount('recipient', c.recipient);
     setTabCount('asset', c.asset);
     setTabCount('care', c.care);
     setTabCount('life', c.life);
@@ -2988,12 +3629,13 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
     var recent = st.todayDone || !!st.set[yesterday];
     return [
       { ok: recent, label: '오늘의 안부 체크인' },
-      { ok: !!(lsGet('contact.name', '') || '').trim(), label: '비상 연락처(지정인)' },
+      { ok: recipientReady(), label: '지정인 등록(1순위·발동 조건·전달 범위)' },
       { ok: listItems('asset.').length > 0, label: '자산·보험 기록' },
       { ok: listItems('person.').length > 0, label: '소중한 사람' },
       { ok: !!lsGet('funeral.method', ''), label: '장례 방식 희망' },
       { ok: !!((lsGet('digital.phoneNote', '') || '').trim() || (lsGet('digital.snsNote', '') || '').trim()), label: '휴대폰·SNS 의향' },
-      { ok: !!((lsGet('belongings.memo', '') || '').trim()), label: '유품 정리 메모' }
+      { ok: !!((lsGet('belongings.memo', '') || '').trim()), label: '유품 정리 메모' },
+      { ok: !!(lsGet('story.letter', '') || '').trim() || !!(lsGet('story.business', '') || '').trim() || !!(lsGet('story.mystory', '') || '').trim(), label: '나만의 이야기·영업 비밀' }
     ];
   }
   function renderProgress(){
@@ -3009,7 +3651,7 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
     bar.setAttribute('aria-valuemax', items.length);
     bar.setAttribute('aria-label', '준비한 항목 ' + done + ' / ' + items.length);
     var next = items.filter(function(it){ return !it.ok; })[0];
-    $('prepNext').textContent = next ? ('다음: ' + next.label) : '7가지를 모두 채웠어요. 참 잘하고 있어요.';
+    $('prepNext').textContent = next ? ('다음: ' + next.label) : items.length + '가지를 모두 채웠어요. 참 잘하고 있어요.';
   }
 
   /* ============================================================
@@ -3096,7 +3738,20 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
     var act = btn.dataset.act;
     var key = btn.dataset.key || '';
 
-    if (act === 'add-asset') { openAssetModal(null); }
+    if (act === 'goto-recipient') { gotoRecipientTab(); }
+    else if (act === 'add-recipient') { gotoRecipientTab(); openRecipientWizard(null); }
+    else if (act === 'edit-recipient') { var rc = getItem(key); if (rc) { gotoRecipientTab(); openRecipientWizard(rc); } }
+    else if (act === 'edit-legacy-recipient') { gotoRecipientTab(); openRecipientWizard(null); }
+    else if (act === 'del-recipient') {
+      var rdel = getItem(key);
+      openConfirm('이 지정인을 삭제할까요?', (rdel && rdel.name ? '「' + rdel.name + '」 ' : '') + '지정인 등록을 지웁니다. 되돌릴 수 없어요.', '삭제', function(){
+        lsDel(key);
+        syncLegacyContact(true);
+        renderRecipients(); renderRecipientBadge(); renderContact(); renderAlert(); renderProgress(); renderTabs();
+        toast('지정인을 삭제했어요.');
+      });
+    }
+    else if (act === 'add-asset') { openAssetModal(null); }
     else if (act === 'edit-asset') { var a = getItem(key); if (a) openAssetModal(a); }
     else if (act === 'del-asset') {
       var aa = getItem(key);
@@ -3137,6 +3792,8 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
   function renderAll(){
     renderCheckin();
     renderAlert();
+    renderRecipients();
+    renderRecipientBadge();
     renderContact();
     renderAssets();
     renderPeople();
@@ -3152,7 +3809,7 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
 
   var savedTab = null;
   try { savedTab = sessionStorage.getItem(PREFIX + 'tab'); } catch (e) {}
-  activateTab((savedTab && TAB_NAMES.indexOf(savedTab) >= 0) ? savedTab : 'asset');
+  activateTab((savedTab && TAB_NAMES.indexOf(savedTab) >= 0) ? savedTab : (recipientReady() ? 'asset' : 'recipient'));
   renderAll();
 
 })();
@@ -3731,6 +4388,7 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
     /* 퀴즈 보기는 정답이면 stamp, 오답이면 chime을 퀴즈 스크립트가 직접 재생한다 */
     if (hit.closest("[data-quiz-opt]")) return;
     if (hit.id === "stampBtn"){ playSfx("stamp"); return; }
+    if (hit.hasAttribute && hit.hasAttribute("data-no-sfx")) return;
     playSfx("chime");
   }, true);
 
