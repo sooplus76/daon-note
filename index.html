@@ -820,6 +820,128 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
 .success-summary dd{font-size:14px;font-weight:600;text-align:right;overflow-wrap:anywhere;color:var(--ivory)}
 .success-box .modal-sub{text-align:left}
 
+/* ---------- 오늘의 추억 퀴즈 · 포인트 ---------- */
+.stamp-reward{margin:5px 0 0;text-align:center;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.stamp-reward b{color:var(--gold-2);font-weight:700}
+.stamp-reward span{color:var(--ink-3)}
+
+.quiz-card{display:grid;gap:13px}
+.quiz-kicker{font-size:12px;font-weight:600;color:var(--gold);letter-spacing:.06em;margin:0 0 2px;line-height:1.4}
+.quiz-card h2{margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;line-height:1.25}
+.quiz-reward{
+  display:inline-flex;align-items:center;min-height:24px;padding:2px 10px;border-radius:999px;
+  background:linear-gradient(135deg,#EBD399,#D6B36A);color:#0E1014;
+  font-family:var(--sans);font-size:12.5px;font-weight:800;letter-spacing:.01em;line-height:1.4;
+  box-shadow:0 4px 12px rgba(214,179,106,.22);
+}
+.points-panel{
+  border:1px solid var(--gold-dim);border-radius:16px;padding:12px 13px 11px;
+  background:radial-gradient(110% 120% at 0% 0%, rgba(214,179,106,.12), transparent 60%), rgba(255,255,255,.015);
+}
+.points-total-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.points-label{font-size:13px;font-weight:600;color:var(--ink-2)}
+.points-total{font-family:var(--num);color:var(--gold-2);line-height:1;white-space:nowrap}
+.points-total b{display:inline-block;font-weight:400;font-size:30px;letter-spacing:.01em}
+.points-total span{font-size:14px;margin-left:2px;color:var(--gold)}
+.points-total.bump b{animation:pointBump .55s cubic-bezier(.2,.8,.3,1.1)}
+@keyframes pointBump{0%{transform:scale(1)}35%{transform:scale(1.22);text-shadow:0 0 18px rgba(235,211,153,.6)}100%{transform:scale(1)}}
+.points-bar{height:7px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(214,179,106,.14);margin:9px 0 0;overflow:hidden}
+.points-bar span{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#B8934E,#EBD399);transition:width .45s ease}
+.points-bar-note{font-size:12.5px;color:var(--ink-2);line-height:1.55;margin:6px 0 0}
+.points-bar-note.is-full{color:var(--gold-2);font-weight:600}
+.points-rule{font-size:12px;color:var(--ink-3);line-height:1.55;margin:4px 0 0}
+.points-rule b{color:var(--gold-2);font-weight:600}
+.points-go{margin:2px 0 -8px -10px;font-size:12.5px}
+
+.quiz-body{border-top:1px solid var(--hair-2);padding-top:12px}
+.quiz-meta{font-size:12.5px;font-weight:600;color:var(--gold);letter-spacing:.03em;margin:0 0 5px;line-height:1.45}
+.quiz-q{font-family:var(--serif);font-weight:600;font-size:17px;line-height:1.55;color:var(--ivory);margin:0 0 10px;letter-spacing:-.002em}
+.quiz-options{display:grid;gap:8px}
+.quiz-opt{
+  display:flex;align-items:center;gap:9px;width:100%;min-height:48px;padding:9px 12px;
+  border-radius:12px;border:1px solid var(--hair);background:var(--input-bg);color:var(--ivory);
+  font-family:var(--sans);font-size:15px;line-height:1.45;text-align:left;cursor:pointer;
+  transition:background .15s ease, border-color .15s ease, color .15s ease, transform .1s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.quiz-opt:active{transform:translateY(1px)}
+.quiz-opt:not(:disabled):hover{background:rgba(214,179,106,.08);border-color:rgba(214,179,106,.45)}
+.quiz-opt-num{flex:none;width:22px;text-align:center;color:var(--gold);font-size:16px;line-height:1}
+.quiz-opt-text{flex:1;min-width:0;overflow-wrap:anywhere}
+.quiz-opt.is-wrong{border-color:rgba(239,165,141,.55);background:rgba(154,63,44,.18);color:var(--ink-3);text-decoration:line-through}
+.quiz-opt.is-wrong .quiz-opt-num{color:var(--danger)}
+.quiz-opt.is-correct{
+  border-color:#EBD399;background:linear-gradient(135deg, rgba(235,211,153,.22), rgba(214,179,106,.10));
+  color:var(--ivory);font-weight:700;box-shadow:0 0 0 1px rgba(235,211,153,.25), 0 8px 20px rgba(214,179,106,.14);
+}
+.quiz-opt.is-correct .quiz-opt-num{color:var(--gold-2)}
+.quiz-opt:disabled{cursor:default;opacity:1}
+.quiz-feedback{font-size:13.5px;font-weight:600;line-height:1.55;margin:10px 0 0}
+.quiz-feedback:empty{display:none}
+.quiz-feedback.is-correct{color:var(--gold-2)}
+.quiz-feedback.is-wrong{color:var(--danger)}
+.quiz-explain{
+  margin:10px 0 0;padding:11px 12px;border-radius:12px;
+  border:1px solid var(--gold-dim);background:rgba(214,179,106,.07);
+}
+.quiz-explain-title{font-size:13px;font-weight:700;color:var(--gold-2);line-height:1.5;margin:0 0 3px}
+.quiz-explain-body{font-size:13.5px;color:var(--ivory);line-height:1.65;margin:0}
+.quiz-actions{display:flex;gap:8px;margin:9px 0 0}
+
+.points-history{border-top:1px solid var(--hair-2);padding-top:12px}
+.points-history-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 7px}
+.points-history-title{font-size:13px;font-weight:700;color:var(--ivory);margin:0;line-height:1.45}
+.points-history-count{font-size:12px;color:var(--ink-3)}
+.points-list{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.points-item{
+  display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;
+  background:rgba(255,255,255,.03);border:1px solid rgba(214,179,106,.08);font-size:13px;line-height:1.45;
+}
+.pl-date{flex:none;font-family:var(--num);color:var(--ink-3);font-size:12.5px;letter-spacing:.02em}
+.pl-label{flex:1;min-width:0;color:var(--ink-2);overflow-wrap:anywhere}
+.pl-amt{flex:none;font-weight:700;color:var(--gold-2);font-family:var(--num);font-size:14px}
+.points-empty{font-size:13px;color:var(--ink-3);line-height:1.6;margin:0}
+
+/* ---------- 포인트 멤버십 계산기 ---------- */
+.points-membership{
+  display:grid;gap:11px;margin:0 0 12px;padding:15px 14px 13px;border-radius:18px;
+  border:1px solid var(--gold-dim);
+  background:radial-gradient(110% 100% at 100% 0%, rgba(214,179,106,.12), transparent 58%), linear-gradient(180deg,#141821 0%, #101319 100%);
+}
+.pm-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pm-title{font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.35;color:var(--ivory);margin:0}
+.pm-sub{font-size:12.5px;color:var(--ink-2);line-height:1.55;margin:3px 0 0}
+.switch{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 10px 6px 8px;
+  border-radius:999px;border:1px solid var(--hair);background:var(--input-bg);color:var(--ink-2);
+  font-family:var(--sans);font-size:12.5px;font-weight:600;cursor:pointer;line-height:1;flex:none;
+  transition:border-color .15s ease, background .15s ease, color .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.switch-track{position:relative;width:38px;height:22px;border-radius:999px;background:rgba(255,255,255,.12);transition:background .18s ease;flex:none}
+.switch-thumb{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#B8BDC8;transition:transform .18s ease, background .18s ease}
+.switch.is-on{border-color:var(--gold);background:rgba(214,179,106,.12);color:var(--gold-2)}
+.switch.is-on .switch-track{background:linear-gradient(135deg,#EBD399,#D6B36A)}
+.switch.is-on .switch-thumb{transform:translateX(16px);background:#0E1014}
+.pm-balance{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;background:rgba(214,179,106,.07);border:1px solid var(--gold-dim);font-size:13px;color:var(--ink-2)}
+.pm-balance b{font-family:var(--num);font-weight:400;font-size:26px;line-height:1;color:var(--gold-2);letter-spacing:.01em}
+.pm-balance-won{font-size:12.5px;color:var(--ink-3)}
+.pm-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pm-plans .seg-btn{font-size:13.5px;padding:4px 6px;line-height:1.35;letter-spacing:0}
+.pm-calc{margin:0;display:grid;border:1px solid var(--hair-2);border-radius:14px;background:var(--item-bg);overflow:hidden}
+.pm-calc > div{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:9px 12px;border-top:1px solid var(--hair-2)}
+.pm-calc > div:first-child{border-top:0}
+.pm-calc dt{font-size:13px;color:var(--ink-2);line-height:1.5}
+.pm-calc dd{font-size:14.5px;font-weight:700;color:var(--ivory);text-align:right;line-height:1.5;font-variant-numeric:tabular-nums}
+.pm-calc .pm-result{background:rgba(214,179,106,.08)}
+.pm-calc .pm-result dt{color:var(--gold-2);font-weight:700}
+.pm-calc .pm-result dd{font-family:var(--num);font-weight:400;font-size:24px;color:var(--gold-2)}
+.pm-calc .pm-result.is-zero dd{color:#F7E6B6;text-shadow:0 0 16px rgba(235,211,153,.35)}
+.pm-note{font-size:13px;color:var(--ink-2);line-height:1.6;margin:0}
+.pm-note.is-on{color:var(--ivory)}
+.pm-test{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.pm-test .hint{margin:0}
+
 /* ---------- 토스트 ---------- */
 .toast{
   position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:90;
@@ -922,6 +1044,7 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
         </div>
 
         <p class="streak-line" id="streakLine">연속 <b id="streakNum">0</b>일 · 함께한 날 <b id="totalNum">0</b>일</p>
+        <p class="stamp-reward" id="stampReward">오늘 도장 <b>+50P</b> <span>· 연속 7일마다 보너스 +100P</span></p>
 
         <div class="days-wrap">
           <p class="days-label">최근 14일 <span>금빛 도장 = 안부 확인</span></p>
@@ -929,6 +1052,48 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
         </div>
       </section>
     </div>
+
+    <!-- 오늘의 추억 퀴즈 · 포인트 -->
+    <section class="card quiz-card" id="quizCard" aria-labelledby="quizTitle">
+      <div class="quiz-head">
+        <p class="quiz-kicker">오늘의 추억 퀴즈</p>
+        <h2 id="quizTitle">오늘의 추억 퀴즈 <span class="quiz-reward">+100P</span></h2>
+      </div>
+
+      <div class="points-panel">
+        <div class="points-total-row">
+          <span class="points-label">내 포인트</span>
+          <span class="points-total" id="pointsTotalWrap"><b id="pointsTotal">0</b><span>P</span></span>
+        </div>
+        <div class="points-bar" id="pointsBar" role="progressbar" aria-valuemin="0" aria-valuemax="4900" aria-valuenow="0" aria-label="안심 플랜 한 달치까지 모은 포인트"><span id="pointsBarFill"></span></div>
+        <p class="points-bar-note" id="pointsBarNote">안심 플랜 한 달치(4,900P)까지 4,900P 남았어요.</p>
+        <p class="points-rule">매일 안부 도장 <b>+50P</b> · 연속 7일 보너스 <b>+100P</b> · 추억 퀴즈 정답 <b>+100P</b></p>
+        <button class="text-link points-go" type="button" id="pointsGoLegal">멤버십에서 포인트로 월 이용료 대신 내기 →</button>
+      </div>
+
+      <div class="quiz-body">
+        <p class="quiz-meta" id="quizMeta">오늘의 문제</p>
+        <p class="quiz-q" id="quizQuestion"></p>
+        <div class="quiz-options" id="quizOptions" role="group" aria-labelledby="quizQuestion"></div>
+        <p class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite"></p>
+        <div class="quiz-explain" id="quizExplain" hidden>
+          <p class="quiz-explain-title" id="quizExplainTitle">정답 해설</p>
+          <p class="quiz-explain-body" id="quizExplainBody"></p>
+        </div>
+        <div class="quiz-actions" id="quizActions" hidden>
+          <button class="btn btn-line btn-sm" type="button" id="quizExplainToggle">해설 보기</button>
+        </div>
+      </div>
+
+      <div class="points-history">
+        <div class="points-history-head">
+          <p class="points-history-title">포인트 적립 내역</p>
+          <span class="points-history-count" id="pointsHistoryCount"></span>
+        </div>
+        <ul class="points-list" id="pointsList" hidden></ul>
+        <p class="points-empty" id="pointsEmpty">아직 적립 내역이 없어요. 안부 도장을 찍거나 오늘의 퀴즈를 맞혀 보세요.</p>
+      </div>
+    </section>
 
     <section class="card settings-card" aria-labelledby="settingsTitle">
       <h2 id="settingsTitle">안부 지킴 설정</h2>
@@ -1389,6 +1554,41 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
         <p class="section-label" id="plansSection">멤버십 플랜</p>
         <p class="section-desc">무료로 충분히 써 볼 수 있어요. 안부가 끊겼을 때 누군가 확인해 주길 바란다면, 유료 플랜을 선택해 주세요.</p>
 
+        <!-- 보유 포인트로 월 이용료 대체·할인 -->
+        <article class="points-membership" id="pointsMembership" aria-labelledby="pmTitle">
+          <div class="pm-head">
+            <div>
+              <p class="pm-title" id="pmTitle">보유 포인트로 월 이용료 대체·할인</p>
+              <p class="pm-sub">1P = 1원 · 모은 포인트로 이번 달 이용료를 대신 낼 수 있어요.</p>
+            </div>
+            <button class="switch" id="pmUseToggle" type="button" role="switch" aria-checked="false" aria-label="보유 포인트로 월 이용료 대체 사용">
+              <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+              <span class="switch-label" id="pmUseLabel">사용 안 함</span>
+            </button>
+          </div>
+
+          <p class="pm-balance">보유 포인트 <b id="pmPoints">0P</b> <span class="pm-balance-won" id="pmPointsWon">= 0원</span></p>
+
+          <div class="pm-plans" role="group" aria-label="포인트를 적용할 요금제">
+            <button class="seg-btn" type="button" data-pm-plan="ansim" aria-pressed="true">안심 플랜 · 월 4,900원</button>
+            <button class="seg-btn" type="button" data-pm-plan="dudun" aria-pressed="false">든든 패키지 · 월 환산 4,083원</button>
+          </div>
+
+          <dl class="pm-calc" id="pmCalc">
+            <div><dt>이번 달 요금</dt><dd id="pmPrice">4,900원</dd></div>
+            <div><dt>포인트 차감</dt><dd id="pmUse">-0P</dd></div>
+            <div class="pm-result" id="pmResultRow"><dt>이번 달 결제할 금액</dt><dd id="pmPay">4,900원</dd></div>
+            <div><dt>남는 포인트</dt><dd id="pmRemain">0P</dd></div>
+          </dl>
+          <p class="pm-note" id="pmNote">토글을 켜면 보유 포인트로 이번 달 요금을 대신 낼 수 있어요.</p>
+
+          <div class="pm-test">
+            <button class="btn btn-line btn-sm" type="button" id="pmDemoAdd">+1,000P 체험 적립</button>
+            <span class="hint">지인 검토용 데모 버튼이에요.</span>
+          </div>
+          <p class="fine-print">※ 1P = 1원 기준 체험용 계산이며, 실제 포인트 차감·결제는 이뤄지지 않아요.</p>
+        </article>
+
         <div class="plans" id="plans">
           <article class="plan" data-plan="free">
             <div class="plan-main">
@@ -1493,6 +1693,8 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
          daon.funeral.method / funeral.memo / digital.phoneNote / digital.snsNote / belongings.memo
          daon.plan · daon.plan.since
          daon.request.<id>
+         daon.points.total = 누적 포인트 · daon.points.entry.<id> = 적립 내역 1건
+         daon.quiz.YYYY-MM-DD = 그날 퀴즈 풀이 상태 · daon.points.use = 요금 대체 토글
      페이지를 열 때 기본값을 저장하지 않는다(사용자 입력 때만 쓴다).
      ============================================================ */
   var PREFIX = 'daon.';
@@ -1623,9 +1825,17 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
     lsSet('checkin.' + TODAY, '1');
     justLanded = true;
     var after = checkinStats();
+    awardPoints(50, 'checkin', '오늘의 안부 도장');
+    var bonus = 0;
+    if (after.streak > 0 && after.streak % 7 === 0) {
+      awardPoints(100, 'streak', after.streak + '일 연속 안부 보너스');
+      bonus = 100;
+    }
     renderCheckin();
+    renderPoints();
+    bumpPoints();
     renderProgress();
-    toast('오늘의 도장을 찍었어요 · 연속 ' + after.streak + '일째');
+    toast('오늘의 도장을 찍었어요 · 연속 ' + after.streak + '일째 · +' + (50 + bonus) + 'P');
   });
 
   /* ---------- 미응답 알림 주기 ---------- */
@@ -2260,7 +2470,9 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
     var p = btn.dataset.planBtn;
     lsSet('plan', p);
     lsSet('plan.since', TODAY);
+    if (p === 'ansim' || p === 'dudun') pmPlan = p;
     renderPlans();
+    renderPointsMembership();
     if (p === 'free') toast('무료 플랜으로 변경했어요.');
     else toast(PLAN_NAMES[p] + '을 적용했어요 · 체험용이라 실제 결제는 없어요.');
   });
@@ -2268,6 +2480,308 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
     activateTab('legal');
     var target = $('plansSection');
     if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  /* ============================================================
+     3-2. 오늘의 추억 퀴즈 · 포인트
+     daon.points.total = 누적 포인트(문자열 숫자)
+     daon.points.entry.<id> = { type, amount, label, createdAt }
+     daon.quiz.YYYY-MM-DD = { solved: true|false, wrong: [보기 번호...] }
+     daon.points.use = "1" | "0" (멤버십 요금 포인트 대체 토글)
+     ============================================================ */
+  var QUIZ_POOL = [
+    { cat: '88 서울 올림픽', q: '1988년 서울 올림픽의 마스코트는 무엇이었을까요?', opts: ['호돌이', '수호랑', '반다비', '꿈돌이'], a: 0, why: '1988 서울 올림픽의 마스코트는 호랑이 캐릭터 호돌이예요. 수호랑은 2018 평창 동계올림픽, 반다비는 2018 평창 패럴림픽, 꿈돌이는 1993 대전 엑스포의 마스코트였어요.' },
+    { cat: '옛날 간식', q: '문방구에서 동전을 내고 사 먹던 「뽑기」 달고나를 부풀게 하는 재료는 무엇일까요?', opts: ['베이킹소다', '소금', '밀가루', '설탕물'], a: 0, why: '녹인 설탕에 베이킹소다를 살짝 넣고 젓으면 부풀어 오르지요. 그 위에 별이나 하트 틀을 찍어 식힌 뒤 동전으로 긁어 먹었어요.' },
+    { cat: '국민학교', q: '「국민학교」라는 이름이 「초등학교」로 바뀐 해는 언제일까요?', opts: ['1988년', '1992년', '1996년', '2000년'], a: 2, why: '1996년 3월 1일부터 「국민학교」가 「초등학교」로 이름이 바뀌었어요.' },
+    { cat: '그 시절 가요', q: '「개구쟁이」, 「아니 벌써」를 부른 밴드 산울림의 리더는 누구일까요?', opts: ['김창완', '전인권', '신중현', '조용필'], a: 0, why: '산울림은 김창완 삼형제가 만든 밴드로, 「개구쟁이」·「아니 벌써」·「내 마음에 주단을 깔고」 같은 노래를 남겼어요.' },
+    { cat: '옛날 간식', q: '쌀이나 옥수수를 기계에 넣고 「뻥」 소리와 함께 튀겨 내던 간식은 무엇일까요?', opts: ['뻥튀기', '강정', '약과', '엿'], a: 0, why: '뻥튀기 기계에 쌀·옥수수·보리를 넣고 압력을 높였다가 「뻥」 하고 터뜨리면 크게 부풀어요. 골목에서 기계 소리만 나도 아이들이 몰려들었지요.' },
+    { cat: '그 시절 생활', q: '1990년대에 「삐삐」라고 불렀던 무선 통신 기기의 정식 이름은 무엇일까요?', opts: ['무선호출기', '휴대전화', '라디오', '워크맨'], a: 0, why: '삐삐의 정식 이름은 「무선호출기」예요. 숫자만 받는 1세대 삐삐부터 문자를 받는 2세대 삐삐까지 있었어요.' },
+    { cat: '88 서울 올림픽', q: '1988년 서울 올림픽 개막식이 열린 경기장은 어디일까요?', opts: ['서울올림픽주경기장(잠실)', '서울월드컵경기장(상암)', '동대문운동장', '인천문학경기장'], a: 0, why: '1988년 9월 17일 개막식과 폐막식은 잠실 서울올림픽주경기장에서 열렸어요. 상암 서울월드컵경기장은 2002 월드컵을 앞두고 지어졌어요.' },
+    { cat: '국민학교', q: '국민학교 성적표의 「수·우·미·양·가」에서 가장 좋은 성적은 무엇일까요?', opts: ['수', '우', '미', '양'], a: 0, why: '「수(秀)」가 가장 좋은 성적이고 우(優), 미(美), 양(良), 가(可) 순서였어요.' },
+    { cat: '옛날 간식', q: '종이 튜브에 들어 있던, 작고 동그란 딸기맛 젤리 사탕의 이름은 무엇일까요?', opts: ['아폴로', '쫀드기', '새콤달콤', '달고나'], a: 0, why: '종이 튜브에 든 작은 딸기맛 젤리 사탕 「아폴로」는 하나씩 꺼내 먹는 재미가 있었어요.' },
+    { cat: '만화·영화', q: '1976년 개봉한 한국 장편 로봇 애니메이션 「로보트 태권V」를 만든 감독은 누구일까요?', opts: ['김청기', '임권택', '박찬욱', '봉준호'], a: 0, why: '김청기 감독이 1976년 「로보트 태권V」를 만들었어요. 우리나라 장편 애니메이션의 기념비적인 작품으로 꼽혀요.' },
+    { cat: '그 시절 생활', q: '우리나라에서 컬러 TV 방송이 시작된 해는 언제일까요?', opts: ['1970년', '1975년', '1980년', '1988년'], a: 2, why: '1980년 12월 1일부터 컬러 TV 방송이 시작됐어요. 그 전까지는 TV를 흑백으로 봤지요.' },
+    { cat: '88 서울 올림픽', q: '1988년 서울 올림픽을 전 세계에 알린 그룹 Koreana의 주제가는 무엇일까요?', opts: ['손에 손 잡고', '아리랑', '아름다운 강산', '고향의 봄'], a: 0, why: '1988 서울 올림픽의 대표 주제가는 Koreana가 부른 「손에 손 잡고」예요. 지금도 올림픽 하면 떠오르는 노래로 꼽혀요.' },
+    { cat: '그 시절 가요', q: '1988년 MBC 대학가요제에서 「그대에게」로 대상을 받은 팀은 어디일까요?', opts: ['무한궤도', '산울림', '들국화', '015B'], a: 0, why: '신해철이 이끈 무한궤도가 1988년 MBC 대학가요제에서 「그대에게」로 대상을 받았어요.' },
+    { cat: '그 시절 생활', q: '옛날 재봉틀을 부르던 우리말 이름은 무엇일까요?', opts: ['미싱', '다리미', '재봉기', '물레'], a: 0, why: '일본말에서 온 「미싱」은 오늘날 「재봉틀」을 가리켜요. 어머니들이 미싱을 돌려 옷을 지으시던 모습이 떠오르지요.' },
+    { cat: '옛날 간식', q: '옥수수 전분으로 만들어 쫄깃쫄깃하게 씹던 옛날 간식은 무엇일까요?', opts: ['쫀드기', '뻥튀기', '약과', '호떡'], a: 0, why: '쫀드기는 옥수수 전분을 반죽해 길게 뽑아 만든 쫄깃한 간식이에요.' },
+    { cat: '국민학교', q: '국민학교 저학년 때 배우던 「바른생활」은 지금의 어느 과목과 비슷할까요?', opts: ['도덕', '수학', '체육', '음악'], a: 0, why: '「바른생활」은 생활 예절과 바른 마음가짐을 배우는 과목으로, 오늘날 「도덕」과 통합교과에 이어져요.' },
+    { cat: '88 서울 올림픽', q: '1988년 서울 올림픽에서 우리나라가 따낸 금메달은 모두 몇 개일까요?', opts: ['8개', '10개', '12개', '15개'], a: 2, why: '1988 서울 올림픽에서 대한민국은 금메달 12개, 은메달 10개, 동메달 11개를 따내 종합 4위를 기록했어요.' },
+    { cat: 'TV 드라마', q: '1977년부터 KBS에서 방영된 「전설의 고향」은 어떤 장르의 드라마일까요?', opts: ['공포·괴담', '의학 드라마', '사극 액션', '가족 시트콤'], a: 0, why: '「전설의 고향」은 우리나라 전설과 민간 설화를 바탕으로 한 공포·괴담 드라마였어요. 여름밤이면 어른들도 무서워했던 프로그램이지요.' },
+    { cat: '그 시절 생활', q: '카세트테이프가 늘어나 줄이 풀리면 무엇에 끼워 야무지게 감았을까요?', opts: ['연필', '젓가락', '볼펜', '자'], a: 0, why: '연필을 테이프 구멍에 끼워 돌리면 느슨해진 테이프가 다시 납작하게 감겼어요.' },
+    { cat: '그 시절 가요', q: '「단발머리」, 「킬리만자로의 표범」을 부른, 1970~80년대 국민 가수는 누구일까요?', opts: ['조용필', '이문세', '나훈아', '김민기'], a: 0, why: '조용필은 「고추잠자리」·「단발머리」·「킬리만자로의 표범」 등 수많은 히트곡을 남긴 가수예요.' },
+    { cat: '국민학교', q: '국민학교 저학년 때 배우던 「산수」는 지금의 어느 과목일까요?', opts: ['수학', '과학', '국어', '사회'], a: 0, why: '산수(算數)는 셈을 다루는 과목으로, 오늘날의 「수학」과 같아요.' },
+    { cat: '그 시절 생활', q: '1984년 개통한, 대구와 광주를 잇는 고속도로의 별칭은 무엇일까요?', opts: ['88올림픽고속도로', '경부고속도로', '영동고속도로', '중부고속도로'], a: 0, why: '1988 서울 올림픽을 앞두고 1984년 개통해 「88올림픽고속도로」라 불렀어요. 오늘날에는 「광주대구고속도로」로 불려요.' },
+    { cat: '88 서울 올림픽', q: '1988년 서울 올림픽 개막식은 9월 며칠에 열렸을까요?', opts: ['9월 17일', '9월 1일', '10월 2일', '8월 15일'], a: 0, why: '1988년 9월 17일 개막해 10월 2일 폐막했어요. 10월 2일은 폐막식이 열린 날이에요.' },
+    { cat: '만화·영화', q: '1990년대 KBS 만화영화 「날아라 슈퍼보드」가 바탕으로 한 고전 소설은 무엇일까요?', opts: ['서유기', '삼국지', '홍길동전', '구운몽'], a: 0, why: '「날아라 슈퍼보드」는 손오공이 삼장법사와 함께 천축국으로 가는 이야기를 그린 「서유기」를 바탕으로 했어요.' },
+    { cat: '그 시절 생활', q: '1970~80년대 길거리 공중전화로 통화하려면 무엇을 넣어야 했을까요?', opts: ['동전', '지폐', '우표', '수표'], a: 0, why: '공중전화에 동전을 넣고 다이얼을 돌려 통화했어요. 나중에는 카드식 공중전화도 생겼지요.' },
+    { cat: '그 시절 생활', q: '중·고등학교 교복 자율화가 시작된 해는 언제일까요?', opts: ['1979년', '1983년', '1988년', '1992년'], a: 1, why: '1983년 3월부터 교복 자율화가 시행돼 그해 새 학기부터 사복을 입고 등교하는 학생이 많았어요.' },
+    { cat: '그 시절 생활', q: '다음 중 1990년대에 쓰던 「PC통신」 서비스가 아닌 것은 무엇일까요?', opts: ['천리안', '하이텔', '나우누리', '카카오톡'], a: 3, why: '천리안·하이텔·나우누리는 모뎀으로 연결해 쓰던 1990년대 PC통신 서비스예요. 카카오톡은 스마트폰이 보급된 뒤에 나온 메신저예요.' },
+    { cat: 'TV 드라마', q: '1988년부터 「전국노래자랑」을 이끌며 「국민 MC」로 불린 방송인은 누구일까요?', opts: ['송해', '이상용', '유재석', '이경규'], a: 0, why: '송해가 1988년부터 2022년까지 「전국노래자랑」의 진행을 맡았어요. 2022년부터는 이상용이 뒤를 이었지요.' },
+    { cat: '그 시절 놀이', q: '1970~80년대 여학생들이 두 사람이 고무줄을 걸고 노래에 맞춰 뛰어넘던 놀이는 무엇일까요?', opts: ['고무줄놀이', '딱지치기', '비석치기', '제기차기'], a: 0, why: '고무줄놀이는 두 사람이 발목이나 무릎에 고무줄을 걸어 두면 노래에 맞춰 그 위를 뛰어넘던 놀이예요.' },
+    { cat: '그 시절 생활', q: '우리나라 프로야구가 출범한 해는 언제일까요?', opts: ['1978년', '1982년', '1986년', '1988년'], a: 1, why: '프로야구는 1982년에 출범해 그해 3월 27일 첫 경기를 치렀어요.' },
+    { cat: '그 시절 가요', q: '「광화문 연가」, 「깊은 밤을 날아서」를 부른 가수는 누구일까요?', opts: ['이문세', '조용필', '김건모', '이선희'], a: 0, why: '이문세는 1980년대에 「광화문 연가」·「가로수 그늘 아래 서면」·「깊은 밤을 날아서」 등으로 사랑받았어요.' },
+    { cat: '만화·영화', q: '한국 장편 로봇 애니메이션 「로보트 태권V」가 개봉한 해는 언제일까요?', opts: ['1966년', '1976년', '1986년', '1996년'], a: 1, why: '「로보트 태권V」는 1976년에 개봉했어요. 1970년대 극장가를 뜨겁게 달군 작품이지요.' },
+    { cat: '옛날 간식', q: '1970~80년대 겨울철 길거리에서 팥소를 넣어 구워 팔던 물고기 모양 간식은 무엇일까요?', opts: ['붕어빵', '호떡', '계란빵', '국화빵'], a: 0, why: '붕어 모양 틀에 밀가루 반죽과 단팥을 넣어 구운 붕어빵은 겨울철 대표 간식이었어요.' },
+    { cat: '그 시절 생활', q: '밤사이 길을 다니는 것을 막았던 「야간통행금지」가 전면 해제된 해는 언제일까요?', opts: ['1979년', '1982년', '1986년', '1988년'], a: 1, why: '1982년 1월 5일 자정부터 야간통행금지가 전면 해제됐어요.' },
+    { cat: '그 시절 가요', q: '1992년 「난 알아요」로 데뷔해 가요계를 뒤흔든 그룹은 어디일까요?', opts: ['서태지와 아이들', 'H.O.T.', '젝스키스', '신화'], a: 0, why: '서태지와 아이들이 1992년 「난 알아요」로 데뷔해 랩과 댄스가 어우러진 새 흐름을 만들었어요.' },
+    { cat: '국민학교', q: '국민학교 때 공책·연필·지우개를 사러 가던 동네 가게는 무엇일까요?', opts: ['문방구', '철물점', '세탁소', '이용원'], a: 0, why: '학교 앞 문방구에서는 학용품뿐 아니라 구슬·딱지·옛날 간식도 팔았지요.' },
+    { cat: '그 시절 놀이', q: '1970~80년대 남학생들이 종이를 접어 만든 것을 바닥에 내려치며 하던 놀이는 무엇일까요?', opts: ['딱지치기', '공기놀이', '제기차기', '비석치기'], a: 0, why: '딱지치기는 종이로 접은 딱지를 바닥에 놓고 상대 딱지를 내려쳐 뒤집으면 이기는 놀이예요.' },
+    { cat: '그 시절 가요', q: '1984년 「J에게」로 데뷔해 1980년대를 대표하는 여성 솔로 가수가 된 사람은 누구일까요?', opts: ['이선희', '이문세', '김건모', '나훈아'], a: 0, why: '이선희는 1984년 「J에게」로 데뷔해 「아! 옛날이여」·「갈바람」 등으로 인기를 얻었어요.' },
+    { cat: '그 시절 생활', q: '1990년대 길거리에서 흔히 보던, 카세트테이프를 넣고 듣는 휴대용 기기는 무엇일까요?', opts: ['워크맨', '삐삐', 'MP3플레이어', '전자사전'], a: 0, why: '워크맨은 카세트테이프를 넣어 이어폰으로 음악을 듣던 휴대용 기기예요. 이후 MP3플레이어가 뒤를 이었지요.' },
+    { cat: '그 시절 가요', q: '1980년대 밴드 들국화의 리더로 「행진」, 「그것만이 내 세상」을 부른 사람은 누구일까요?', opts: ['전인권', '김창완', '신해철', '조용필'], a: 0, why: '들국화는 전인권을 중심으로 한 1980년대 대표 밴드로, 「행진」·「그것만이 내 세상」 등의 노래를 남겼어요.' },
+    { cat: '그 시절 생활', q: '1990년대 인터넷이 대중화되기 전, 모뎀으로 연결해 쓰던 통신망을 무엇이라고 불렀을까요?', opts: ['PC통신', 'SNS', '클라우드', '와이파이'], a: 0, why: '천리안·하이텔·나우누리 같은 PC통신 서비스에 모뎀으로 접속해 대화·동호회·자료실을 이용했어요.' },
+    { cat: '그 시절 가요', q: '1995년 「잘못된 만남」으로 큰 인기를 얻은 가수는 누구일까요?', opts: ['김건모', '조용필', '이문세', '서태지'], a: 0, why: '김건모의 「잘못된 만남」은 1995년 발표돼 큰 사랑을 받았어요.' },
+    { cat: '그 시절 가요', q: '1996년 「전사의 후예」로 데뷔한 1세대 아이돌 그룹은 어디일까요?', opts: ['H.O.T.', '젝스키스', '신화', 'S.E.S.'], a: 0, why: 'H.O.T.는 1996년 「전사의 후예」로 데뷔해 1990년대 말 아이돌 열풍을 이끌었어요.' },
+    { cat: '그 시절 생활', q: '프로축구(현 K리그)가 출범한 해는 언제일까요?', opts: ['1982년', '1983년', '1986년', '1988년'], a: 1, why: '프로야구는 1982년, 프로축구는 1983년에 출범했어요.' }
+  ];
+  var QUIZ_NUMS = ['①', '②', '③', '④'];
+
+  function dayOfYear(d){
+    var start = new Date(d.getFullYear(), 0, 1);
+    var cur = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    return Math.floor((cur - start) / 86400000) + 1;
+  }
+  var QUIZ_INDEX = (dayOfYear(NOW) - 1) % QUIZ_POOL.length;
+  var QUIZ_TODAY = QUIZ_POOL[QUIZ_INDEX];
+  var quizExplainOpen = false;
+
+  function fmtNum(n){
+    return String(Math.max(0, Math.round(Number(n) || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function pointsTotal(){
+    var n = parseInt(lsGet('points.total', '0'), 10);
+    return (isFinite(n) && n > 0) ? n : 0;
+  }
+  function pointEntries(){
+    return listItems('points.entry.').sort(function(a, b){ return (b.createdAt || 0) - (a.createdAt || 0); });
+  }
+  function awardPoints(amount, type, label){
+    var next = pointsTotal() + amount;
+    lsSet('points.total', next);
+    var rec = { type: type, amount: amount, label: label, createdAt: Date.now() };
+    lsSet(newId('points.entry.'), JSON.stringify(rec));
+    return next;
+  }
+  function sfxPlay(name){
+    try { if (window.DaonNoteSound && typeof window.DaonNoteSound.play === 'function') window.DaonNoteSound.play(name); } catch (e) {}
+  }
+  function bumpPoints(){
+    var el = $('pointsTotalWrap');
+    if (!el) return;
+    el.classList.remove('bump');
+    void el.offsetWidth;
+    el.classList.add('bump');
+  }
+  function getQuizState(){
+    var raw = lsGet('quiz.' + TODAY, '');
+    if (raw) {
+      try {
+        var o = JSON.parse(raw);
+        if (o && typeof o === 'object') {
+          return { solved: !!o.solved, wrong: Array.isArray(o.wrong) ? o.wrong : [] };
+        }
+      } catch (e) {}
+    }
+    return { solved: false, wrong: [] };
+  }
+  function saveQuizState(st){
+    lsSet('quiz.' + TODAY, JSON.stringify({ solved: !!st.solved, wrong: st.wrong || [] }));
+  }
+
+  function renderQuiz(){
+    var q = QUIZ_TODAY;
+    var st = getQuizState();
+    $('quizMeta').textContent = '오늘의 문제 · ' + q.cat + ' · ' + (QUIZ_INDEX + 1) + '/' + QUIZ_POOL.length;
+    $('quizQuestion').textContent = q.q;
+    $('quizOptions').innerHTML = q.opts.map(function(o, i){
+      var cls = 'quiz-opt';
+      var dis = '';
+      if (st.solved) {
+        dis = ' disabled';
+        if (i === q.a) cls += ' is-correct';
+      } else if (st.wrong.indexOf(i) >= 0) {
+        cls += ' is-wrong';
+      }
+      return '<button class="' + cls + '" type="button" data-quiz-opt="' + i + '"' + dis + '>' +
+        '<span class="quiz-opt-num" aria-hidden="true">' + QUIZ_NUMS[i] + '</span>' +
+        '<span class="quiz-opt-text">' + esc(o) + '</span>' +
+      '</button>';
+    }).join('');
+
+    var fb = $('quizFeedback');
+    fb.classList.remove('is-correct', 'is-wrong');
+    if (st.solved) {
+      fb.textContent = '정답이에요! 오늘의 추억 포인트 +100P를 받았어요.';
+      fb.classList.add('is-correct');
+      quizExplainOpen = true;
+    } else if (st.wrong.length) {
+      fb.textContent = '아쉬워요, 정답이 아니에요. 다시 한 번 골라 보세요.';
+      fb.classList.add('is-wrong');
+    } else {
+      fb.textContent = '';
+      quizExplainOpen = false;
+    }
+
+    var showExplain = st.solved || (st.wrong.length > 0 && quizExplainOpen);
+    $('quizExplain').hidden = !showExplain;
+    $('quizExplainTitle').textContent = '정답은 ' + QUIZ_NUMS[q.a] + ' ' + q.opts[q.a];
+    $('quizExplainBody').textContent = q.why;
+    $('quizActions').hidden = !(st.wrong.length > 0 && !st.solved);
+    $('quizExplainToggle').textContent = quizExplainOpen ? '해설 숨기기' : '해설 보기';
+  }
+
+  $('quizOptions').addEventListener('click', function(e){
+    var btn = e.target.closest('[data-quiz-opt]');
+    if (!btn || btn.disabled) return;
+    var st = getQuizState();
+    if (st.solved) return;
+    var idx = parseInt(btn.dataset.quizOpt, 10);
+    if (!isFinite(idx) || idx < 0 || idx >= QUIZ_TODAY.opts.length) return;
+    if (st.wrong.indexOf(idx) >= 0) return;
+    if (idx === QUIZ_TODAY.a) {
+      st.solved = true;
+      saveQuizState(st);
+      awardPoints(100, 'quiz', '오늘의 추억 퀴즈 정답');
+      sfxPlay('stamp');
+      renderPoints();
+      renderQuiz();
+      bumpPoints();
+      toast('정답이에요! 추억 포인트 +100P를 적립했어요.');
+    } else {
+      st.wrong.push(idx);
+      saveQuizState(st);
+      sfxPlay('chime');
+      renderQuiz();
+      toast('아쉬워요. 해설을 보거나 다시 골라 볼 수 있어요.');
+    }
+  });
+
+  $('quizExplainToggle').addEventListener('click', function(){
+    quizExplainOpen = !quizExplainOpen;
+    renderQuiz();
+  });
+
+  /* ----- 포인트 현황 (안부 체크인 탭) ----- */
+  var POINTS_GOAL = 4900;
+  function renderPointsTotal(){
+    var total = pointsTotal();
+    $('pointsTotal').textContent = fmtNum(total);
+    var pct = Math.min(100, Math.round((Math.min(total, POINTS_GOAL) / POINTS_GOAL) * 100));
+    $('pointsBarFill').style.width = pct + '%';
+    var bar = $('pointsBar');
+    bar.setAttribute('aria-valuenow', Math.min(total, POINTS_GOAL));
+    bar.setAttribute('aria-valuemax', POINTS_GOAL);
+    bar.setAttribute('aria-label', '안심 플랜 한 달치 ' + fmtNum(POINTS_GOAL) + 'P 중 ' + fmtNum(Math.min(total, POINTS_GOAL)) + 'P 모음');
+    var note = $('pointsBarNote');
+    if (total >= POINTS_GOAL) {
+      note.textContent = '안심 플랜 한 달치(' + fmtNum(POINTS_GOAL) + 'P)를 모두 모았어요! 포인트로 이번 달 이용료를 대신 낼 수 있어요.';
+      note.classList.add('is-full');
+    } else {
+      note.textContent = '안심 플랜 한 달치(' + fmtNum(POINTS_GOAL) + 'P)까지 ' + fmtNum(POINTS_GOAL - total) + 'P 남았어요.';
+      note.classList.remove('is-full');
+    }
+  }
+  function renderPointsHistory(){
+    var entries = pointEntries();
+    var list = $('pointsList');
+    var empty = $('pointsEmpty');
+    empty.hidden = entries.length > 0;
+    list.hidden = entries.length === 0;
+    var shown = entries.slice(0, 6);
+    $('pointsHistoryCount').textContent = entries.length === 0 ? '' :
+      (entries.length > shown.length ? ('최근 ' + shown.length + '건 · 전체 ' + entries.length + '건') : ('전체 ' + entries.length + '건'));
+    list.innerHTML = shown.map(function(en){
+      var d = new Date(en.createdAt || Date.now());
+      var dateLabel = (d.getMonth() + 1) + '.' + pad2(d.getDate());
+      return '<li class="points-item">' +
+        '<span class="pl-date">' + esc(dateLabel) + '</span>' +
+        '<span class="pl-label">' + esc(en.label || '포인트 적립') + '</span>' +
+        '<span class="pl-amt">+' + esc(fmtNum(en.amount || 0)) + 'P</span>' +
+      '</li>';
+    }).join('');
+  }
+
+  /* ----- 포인트 멤버십 계산기 (법적 연결·멤버십 탭) ----- */
+  var PM_PLANS = {
+    ansim: { name: '안심 플랜', monthly: 4900 },
+    dudun: { name: '든든 패키지', monthly: 4083 }
+  };
+  var pmPlan = null;
+  function getPmPlan(){
+    if (pmPlan && PM_PLANS[pmPlan]) return pmPlan;
+    var cur = getPlan();
+    return (cur === 'dudun') ? 'dudun' : 'ansim';
+  }
+  function pmUseOn(){ return lsGet('points.use', '0') === '1'; }
+  function renderPointsMembership(){
+    var total = pointsTotal();
+    var plan = getPmPlan();
+    var info = PM_PLANS[plan];
+    var on = pmUseOn();
+    $('pmPoints').textContent = fmtNum(total) + 'P';
+    $('pmPointsWon').textContent = '= ' + fmtNum(total) + '원';
+    var tg = $('pmUseToggle');
+    tg.setAttribute('aria-checked', on ? 'true' : 'false');
+    tg.classList.toggle('is-on', on);
+    $('pmUseLabel').textContent = on ? '사용 중' : '사용 안 함';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pm-plan]'), function(b){
+      b.setAttribute('aria-pressed', b.dataset.pmPlan === plan ? 'true' : 'false');
+    });
+    var applied = on ? Math.min(total, info.monthly) : 0;
+    var pay = info.monthly - applied;
+    var remain = total - applied;
+    $('pmPrice').textContent = fmtNum(info.monthly) + '원';
+    $('pmUse').textContent = (applied > 0 ? '-' : '') + fmtNum(applied) + 'P';
+    $('pmPay').textContent = fmtNum(pay) + '원';
+    $('pmResultRow').classList.toggle('is-zero', on && pay === 0);
+    $('pmRemain').textContent = fmtNum(remain) + 'P';
+    var note = $('pmNote');
+    if (!on) {
+      note.textContent = total > 0
+        ? '토글을 켜면 보유 포인트 ' + fmtNum(total) + 'P로 이번 달 이용료를 대신 낼 수 있어요.'
+        : '토글을 켜면 보유 포인트로 이번 달 요금을 대신 낼 수 있어요. 포인트는 안부 도장과 추억 퀴즈로 모아요.';
+      note.classList.remove('is-on');
+    } else if (total >= info.monthly) {
+      note.textContent = info.name + ' 이번 달 요금을 포인트로 전액 대체했어요! 남은 ' + fmtNum(remain) + 'P는 다음 달로 이월돼요.';
+      note.classList.add('is-on');
+    } else if (applied > 0) {
+      note.textContent = '이번 달은 ' + fmtNum(pay) + '원만 결제하면 돼요. 포인트 ' + fmtNum(applied) + 'P를 사용하고 ' + fmtNum(remain) + 'P가 남아요.';
+      note.classList.add('is-on');
+    } else {
+      note.textContent = '보유 포인트가 아직 없어요. 안부 도장과 추억 퀴즈로 포인트를 모아 보세요.';
+      note.classList.remove('is-on');
+    }
+  }
+  function renderPoints(){
+    renderPointsTotal();
+    renderPointsHistory();
+    renderPointsMembership();
+  }
+
+  $('pmUseToggle').addEventListener('click', function(){
+    var next = pmUseOn() ? '0' : '1';
+    lsSet('points.use', next);
+    renderPointsMembership();
+    toast(next === '1' ? '보유 포인트로 이번 달 이용료를 대신 낼 수 있어요.' : '포인트 사용을 꺼 두었어요.');
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-pm-plan]'), function(b){
+    b.addEventListener('click', function(){
+      pmPlan = b.dataset.pmPlan;
+      renderPointsMembership();
+      toast(PM_PLANS[pmPlan].name + ' 기준으로 계산했어요.');
+    });
+  });
+  $('pmDemoAdd').addEventListener('click', function(){
+    var next = awardPoints(1000, 'demo', '체험 포인트 적립');
+    renderPoints();
+    bumpPoints();
+    toast('체험 포인트 +1,000P를 적립했어요 · 보유 ' + fmtNum(next) + 'P');
+  });
+  $('pointsGoLegal').addEventListener('click', function(){
+    activateTab('legal');
+    var target = $('pointsMembership');
+    if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 
   /* ============================================================
@@ -2630,6 +3144,8 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
     renderFuneral();
     renderPlans();
     renderRequests();
+    renderQuiz();
+    renderPoints();
     renderProgress();
     renderTabs();
   }
@@ -3169,6 +3685,9 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
     } catch (e) {}
   }
 
+  /* 다른 스크립트(퀴즈 정답/오답)에서 효과음을 부를 수 있게 열어 둔다 */
+  window.DaonNoteSound = { play: playSfx };
+
   /* 토글 UI */
   function renderToggle(){
     if (!toggleBtn) return;
@@ -3209,6 +3728,8 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
     if (t.closest("#soundToggle")) return;
     var hit = t.closest(SFX_SEL);
     if (!hit) return;
+    /* 퀴즈 보기는 정답이면 stamp, 오답이면 chime을 퀴즈 스크립트가 직접 재생한다 */
+    if (hit.closest("[data-quiz-opt]")) return;
     if (hit.id === "stampBtn"){ playSfx("stamp"); return; }
     playSfx("chime");
   }, true);
