@@ -1398,12 +1398,36 @@ body{color:var(--ink)}
 .intro-film-kicker::before,.intro-film-kicker::after{
   content:"";width:22px;height:1px;background:rgba(235,211,153,.5);flex:none;
 }
+.intro-video-wrap{
+  position:relative;display:block;width:fit-content;max-width:100%;margin:0 auto;
+}
 .intro-video{
   display:block;width:auto;max-width:100%;height:auto;
   max-height:460px;aspect-ratio:9 / 16;object-fit:contain;
   margin:0 auto;border-radius:13px;background:#000;
   border:1px solid rgba(214,179,106,.38);
 }
+/* 인트로 영상 소리 토글 — 영상 위 우상단, 언제든 소리를 끄고 켤 수 있다 */
+.intro-sound-toggle{
+  position:absolute;top:10px;right:10px;z-index:2;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:44px;min-width:44px;padding:6px 12px;border-radius:999px;
+  border:1px solid rgba(235,211,153,.7);background:rgba(12,15,22,.86);
+  color:var(--gold-2);font-family:var(--sans);font-size:12.5px;font-weight:700;
+  letter-spacing:.01em;line-height:1.1;white-space:nowrap;cursor:pointer;
+  box-shadow:0 6px 14px rgba(0,0,0,.45);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  transition:background .15s ease,border-color .15s ease,color .15s ease,transform .1s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.intro-sound-toggle:hover{background:rgba(28,34,48,.95);border-color:var(--gold)}
+.intro-sound-toggle:active{transform:scale(.97)}
+.intro-sound-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.intro-sound-toggle .ist-ico{width:17px;height:17px;flex:none;display:block}
+.intro-sound-toggle .ist-ico-off{display:none}
+.intro-sound-toggle.is-muted{border-color:var(--hair-2);background:rgba(12,15,22,.92);color:var(--ivory)}
+.intro-sound-toggle.is-muted .ist-ico-on{display:none}
+.intro-sound-toggle.is-muted .ist-ico-off{display:block}
 .intro-caption{
   margin:10px 2px 0;font-size:13.5px;font-weight:700;line-height:1.55;
   color:var(--ivory);word-break:keep-all;
@@ -1635,12 +1659,25 @@ body{color:var(--ink)}
       </header>
       <figure class="intro-film" aria-label="다온노트 도깨비 팀 인트로 영상">
         <div class="intro-film-kicker">다온노트 · 도깨비 팀 인트로</div>
-        <video id="introVideo" class="intro-video" poster="img/intro-poster.jpg" playsinline controls preload="metadata" aria-label="혼자 사는 내가 사라진다면? — 다온노트 도깨비 팀 인트로 영상">
-          <!-- 웹(GitHub Pages)은 intro.mp4, 미니앱 폴더는 mp4를 싣지 않으므로 같은 영상을 담은 intro.m4a를 이어서 쓴다 -->
-          <source src="video/intro.mp4" type="video/mp4">
-          <source src="video/intro.m4a" type="video/mp4">
-          이 브라우저에서는 인트로 영상을 재생할 수 없어요.
-        </video>
+        <div class="intro-video-wrap">
+          <video id="introVideo" class="intro-video" poster="img/intro-poster.jpg" autoplay playsinline controls preload="auto" aria-label="혼자 사는 내가 사라진다면? — 다온노트 도깨비 팀 인트로 영상">
+            <!-- 웹(GitHub Pages)은 intro.mp4, 미니앱 폴더는 mp4를 싣지 않으므로 같은 영상을 담은 intro.m4a를 이어서 쓴다 -->
+            <source src="video/intro.mp4" type="video/mp4">
+            <source src="video/intro.m4a" type="video/mp4">
+            이 브라우저에서는 인트로 영상을 재생할 수 없어요.
+          </video>
+          <button class="intro-sound-toggle" id="introSoundToggle" type="button" data-no-sfx aria-pressed="true" aria-label="인트로 영상 소리 끄기">
+            <svg class="ist-ico ist-ico-on" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9.5h3.3L12 5.7v12.6L7.3 14.5H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M15.4 9.3a3.9 3.9 0 0 1 0 5.4M17.9 6.9a7.3 7.3 0 0 1 0 10.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            <svg class="ist-ico ist-ico-off" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9.5h3.3L12 5.7v12.6L7.3 14.5H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="m16 9.6 4.5 4.8M20.5 9.6 16 14.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            <span class="ist-label">소리 끄기</span>
+          </button>
+        </div>
         <p class="intro-caption">혼자 사는 내가 <b>갑자기 사라진다면?</b><br>내 재산은, 내 가족은, 내 강아지는 어떡하지</p>
       </figure>
       <section class="cover-promise" aria-label="다온노트의 핵심 약속">
@@ -5283,18 +5320,89 @@ body{color:var(--ink)}
   }
 
   /* 다른 스크립트(퀴즈 정답/오답)에서 효과음을 부를 수 있게 열어 둔다 */
-  /* 인트로 영상이 재생되는 동안에는 밤하늘 배경음을 잠시 멈춘다 */
+  /* 인트로 영상 — 소리 켜진 상태로 자동 재생을 먼저 시도한다.
+     · 모바일 정책으로 소리 포함 자동 재생이 막히면(NotAllowedError) 음소거로 먼저 재생해 두고,
+       화면 어디든 첫 터치·클릭·키 입력에 곧바로 소리를 켜고 재생한다.
+     · 영상 위 [소리 켜기/끄기] 토글 버튼으로 언제든 소리를 끌 수 있다.
+     · 인트로 영상이 소리를 내며 재생 중일 때는 밤하늘 배경음을 잠시 멈추고,
+       영상을 멈추거나 소리를 끄면 기존 배경음 설정대로 이어지게 한다. */
   var introVideo = document.getElementById("introVideo");
-  function introPlaying(){ return !!(introVideo && !introVideo.paused && !introVideo.ended); }
+  var introSoundBtn = document.getElementById("introSoundToggle");
+  var introAwaitingUnmute = false;
+  function introAudiblePlaying(){
+    return !!(introVideo && !introVideo.paused && !introVideo.ended && !introVideo.muted);
+  }
+  function renderIntroSound(){
+    if (!introSoundBtn || !introVideo) return;
+    var muted = !!introVideo.muted;
+    introSoundBtn.classList.toggle("is-muted", muted);
+    introSoundBtn.setAttribute("aria-pressed", muted ? "false" : "true");
+    introSoundBtn.setAttribute("aria-label", muted ? "인트로 영상 소리 켜기" : "인트로 영상 소리 끄기");
+    var label = introSoundBtn.querySelector(".ist-label");
+    if (label) label.textContent = muted ? "소리 켜기" : "소리 끄기";
+  }
+  function resumeBgmIfAllowed(){
+    if (soundPref() === "on" && userGestureSeen && !document.hidden && !introAudiblePlaying() && (!bgm || bgm.paused)) startBgm();
+  }
+  function playIntroAudible(){
+    introAwaitingUnmute = false;
+    introVideo.muted = false;
+    renderIntroSound();
+    try { return introVideo.play(); } catch (e) { return null; }
+  }
+  function startIntroAutoplay(){
+    if (!introVideo) return;
+    var p = playIntroAudible();
+    if (p && typeof p.catch === "function"){
+      p.catch(function(){
+        /* 소리 포함 자동 재생 거부 → 음소거 자동 재생으로 먼저 틀어 두고 첫 터치에 소리를 켠다 */
+        introAwaitingUnmute = true;
+        introVideo.muted = true;
+        renderIntroSound();
+        var p2;
+        try { p2 = introVideo.play(); } catch (e) { return; }
+        if (p2 && typeof p2.catch === "function") p2.catch(function(){ /* 첫 터치를 기다린다 */ });
+      });
+    }
+  }
   window.DaonNoteSound = { play: playSfx, pauseBgm: pauseBgm, resumeBgm: startBgm };
   if (introVideo){
-    introVideo.addEventListener("play", function(){ pauseBgm(140); });
+    introVideo.addEventListener("play", function(){ if (!introVideo.muted) pauseBgm(140); });
     introVideo.addEventListener("pause", function(){
-      if (!introVideo.ended && soundPref() === "on" && userGestureSeen && !document.hidden) startBgm();
+      if (!introVideo.ended && !introAudiblePlaying()) resumeBgmIfAllowed();
     });
     introVideo.addEventListener("ended", function(){
-      if (soundPref() === "on" && userGestureSeen && !document.hidden) startBgm();
+      if (!introAudiblePlaying()) resumeBgmIfAllowed();
     });
+    introVideo.addEventListener("volumechange", function(){
+      renderIntroSound();
+      if (introAudiblePlaying()) pauseBgm(140);
+      else if (!introVideo.paused && !introVideo.ended) resumeBgmIfAllowed();
+    });
+    if (introSoundBtn){
+      introSoundBtn.addEventListener("click", function(){
+        if (introVideo.muted){
+          var p = playIntroAudible();
+          if (p && typeof p.catch === "function") p.catch(function(){});
+        } else {
+          introAwaitingUnmute = false;
+          introVideo.muted = true;
+          renderIntroSound();
+        }
+      });
+    }
+    /* 첫 터치·클릭·키 입력 즉시 소리를 켜고 재생 (토글 버튼 자체를 누른 경우는 제외) */
+    function unmuteOnFirstGesture(e){
+      if (!introAwaitingUnmute) return;
+      if (e && e.target && e.target.closest && e.target.closest("#introSoundToggle")) return;
+      var p = playIntroAudible();
+      if (p && typeof p.catch === "function") p.catch(function(){ introAwaitingUnmute = true; });
+    }
+    ["pointerdown", "touchstart", "keydown"].forEach(function(ev){
+      document.addEventListener(ev, unmuteOnFirstGesture, { capture: true, passive: true });
+    });
+    renderIntroSound();
+    startIntroAutoplay();
   }
 
   /* 토글 UI */
@@ -5323,7 +5431,7 @@ body{color:var(--ink)}
   /* 첫 사용자 터치·클릭에 배경음 시작 (재생이 막히면 다음 제스처에 재시도) */
   function onGesture(){
     userGestureSeen = true;
-    if (soundPref() === "on" && !introPlaying() && (!bgm || bgm.paused)) startBgm();
+    if (soundPref() === "on" && !introAudiblePlaying() && (!bgm || bgm.paused)) startBgm();
   }
   ["pointerdown", "touchstart", "touchend", "click", "keydown"].forEach(function(ev){
     document.addEventListener(ev, onGesture, { capture: true, passive: true });
@@ -5334,7 +5442,7 @@ body{color:var(--ink)}
   document.addEventListener("click", function(e){
     var t = e.target;
     if (!t || !t.closest) return;
-    if (t.closest("#soundToggle")) return;
+    if (t.closest("#soundToggle") || t.closest("#introSoundToggle")) return;
     var hit = t.closest(SFX_SEL);
     if (!hit) return;
     /* 퀴즈 보기는 정답이면 stamp, 오답이면 chime을 퀴즈 스크립트가 직접 재생한다 */
@@ -5348,7 +5456,7 @@ body{color:var(--ink)}
   document.addEventListener("visibilitychange", function(){
     if (document.hidden){
       pauseBgm(0);
-    } else if (soundPref() === "on" && userGestureSeen && !introPlaying()){
+    } else if (soundPref() === "on" && userGestureSeen && !introAudiblePlaying()){
       startBgm();
     }
   });
