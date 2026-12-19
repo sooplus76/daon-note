@@ -1552,6 +1552,141 @@ body{color:var(--ink)}
 
 /* 푸터 */
 .foot{color:var(--ink-3)}
+
+/* ---------- 주제 타이틀 — 샴페인 골드 그라데이션 쉬머 + 은은한 반짝임 ----------
+   「오늘의 안부」「나의 정리 노트」「오늘의 추억 퀴즈」·각 섹션 h2/h3 제목·모달 제목·
+   핵심 CTA 「지정인 등록」 글씨처럼 주제를 나타내는 타이틀만 빛나게 한다.
+   (본문·작은 안내 글씨는 그대로 두어 가독성을 유지한다) */
+@keyframes titleSheen{
+  0%{background-position:100% 0}
+  50%{background-position:0% 0}
+  100%{background-position:100% 0}
+}
+@keyframes titleTwinkle{
+  0%,100%{filter:drop-shadow(0 0 2px rgba(235,211,153,.32))}
+  50%{filter:drop-shadow(0 0 9px rgba(255,238,186,.62))}
+}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .brand,
+  .note-title,
+  .checkin-top h2,
+  .card h2,
+  .modal-title,
+  .panel-head h3,
+  .sub-title,
+  .delivery-title,
+  .assign-title,
+  .law-title,
+  h4.section-title,
+  .partners-title,
+  .will-name,
+  .will-bridge-title,
+  .cmp-title,
+  .rstep-title,
+  .rconfirm-title,
+  .dk-title,
+  .empty-title{
+    background-image:linear-gradient(100deg,
+      #E3C47F 0%, #EBD399 16%, #F3E1AC 30%, #FFF7DA 42%, #FFFFFF 50%, #FFF7DA 58%, #F3E1AC 70%, #EBD399 84%, #E3C47F 100%);
+    background-size:200% 100%;
+    background-repeat:no-repeat;
+    background-position:100% 0;
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    text-shadow:none;
+    animation:titleSheen 6s ease-in-out infinite, titleTwinkle 3.2s ease-in-out infinite;
+  }
+  /* 타이틀 안의 강조어(em)도 같은 골드 빛을 이어받는다 */
+  .delivery-title em{color:transparent;-webkit-text-fill-color:transparent;text-shadow:none}
+  /* 퀴즈 보상 배지는 원래 금색 필 모양·짙은 글씨 그대로 유지 */
+  .card h2 .quiz-reward{background:linear-gradient(135deg,#EBD399,#D6B36A);color:#0E1014;-webkit-text-fill-color:#0E1014;text-shadow:none}
+}
+/* 핵심 CTA 「지정인 등록」 — 금빛 버튼 위로 빛줄기가 은은하게 스쳐 지나가고, 글씨 둘레가 반짝인다 */
+@keyframes ctaLabelTwinkle{
+  0%,100%{text-shadow:0 1px 0 rgba(255,248,220,.5), 0 0 3px rgba(255,246,214,.25)}
+  50%{text-shadow:0 1px 0 rgba(255,250,230,.8), 0 0 10px rgba(255,250,224,.95), 0 0 18px rgba(255,236,170,.55)}
+}
+.tabs .tab.tab-primary .tab-label{animation:ctaLabelTwinkle 3.2s ease-in-out infinite}
+.tabs .tab.tab-primary::before{
+  display:block;content:"";position:absolute;top:-30%;bottom:-30%;left:-45%;width:42%;z-index:-1;pointer-events:none;
+  background:linear-gradient(105deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.14) 30%, rgba(255,255,255,.52) 50%, rgba(255,255,255,.14) 70%, rgba(255,255,255,0) 100%);
+  transform:skewX(-18deg) translateX(-140%);
+  animation:ctaShimmer 5.6s cubic-bezier(.4,.05,.3,1) infinite;
+}
+@media (prefers-reduced-motion: reduce){
+  .brand,.note-title,.checkin-top h2,.card h2,.modal-title,.panel-head h3,.sub-title,.delivery-title,.assign-title,.law-title,h4.section-title,.partners-title,.will-name,.will-bridge-title,.cmp-title,.rstep-title,.rconfirm-title,.dk-title,.empty-title,.tabs .tab.tab-primary .tab-label{
+    animation:none !important;filter:none !important;background-position:50% 0 !important;
+  }
+  .tabs .tab.tab-primary::before{display:none !important;animation:none !important}
+}
+
+/* ---------- 로그인 · 회원가입 · 멤버십 상태 (검토용 시연) ---------- */
+.account-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 4px 0}
+.account-chip,.account-member-btn{
+  display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 13px;border-radius:999px;
+  border:1px solid rgba(214,179,106,.45);background:#12161E;color:var(--gold-2);
+  font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.01em;line-height:1.2;cursor:pointer;
+  transition:background .15s ease,border-color .15s ease,color .15s ease,transform .1s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.account-chip svg,.account-member-btn svg{width:17px;height:17px;flex:none}
+.account-chip:hover,.account-member-btn:hover{background:rgba(214,179,106,.14);border-color:var(--gold)}
+.account-chip:active,.account-member-btn:active{transform:translateY(1px) scale(.99)}
+.account-chip.is-on{color:var(--ivory);border-color:var(--gold);background:#1B2231}
+.account-member-btn{
+  color:#1A1204;border-color:#F1DFA9;font-weight:800;
+  background:linear-gradient(180deg,#F6E7B8 0%,#E9CE8C 30%,#D8B46A 68%,#B8904A 100%);
+  box-shadow:0 3px 8px rgba(0,0,0,.35);
+}
+.account-member-btn:hover{background:linear-gradient(180deg,#FBEFC4 0%,#EFD596 30%,#DDBB70 68%,#C1994E 100%);color:#1A1204}
+.account-member-btn.is-active{border-color:var(--gold);background:#1B2231;color:var(--gold-2);box-shadow:none}
+.account-member-btn.is-active:hover{background:#20283A}
+
+.membership-status{
+  display:grid;gap:10px;margin:0 0 12px;padding:14px 14px 12px;border-radius:18px;
+  border:1px solid rgba(235,211,153,.58);background:#141926;box-shadow:0 10px 22px rgba(0,0,0,.3);
+}
+.ms-head{display:flex;gap:11px;align-items:center}
+.ms-seal{
+  flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;
+  background:linear-gradient(160deg,#F6E3AE 0%,#E2C079 50%,#BC954B 100%);color:#1A1204;
+  font-family:var(--serif);font-weight:700;font-size:12px;line-height:1.1;letter-spacing:-.02em;
+  box-shadow:inset 0 1px 0 rgba(255,252,240,.8), 0 2px 0 #7C5A22;
+}
+.ms-title{font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.3;color:var(--gold-2);margin:0}
+.ms-sub{font-size:12.5px;color:var(--ink-2);line-height:1.5;margin:3px 0 0}
+.membership-status .success-summary{margin:0;background:#0E1117}
+.membership-status .form-actions{margin-top:0}
+
+.agree-row{
+  display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:13px;
+  border:1px solid rgba(214,179,106,.22);background:var(--input-bg);
+  font-size:14px;color:var(--ink);line-height:1.5;cursor:pointer;margin:2px 0 4px;
+}
+.agree-row input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:#D6B36A}
+.demo-line{margin:12px 0 0;font-size:12px;line-height:1.55;color:var(--ink-3)}
+
+.co-summary{
+  display:grid;gap:9px;margin:0 0 14px;padding:14px 14px 12px;border-radius:16px;
+  border:1px solid var(--gold-dim);background:#11151D;
+}
+.co-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:var(--ink-2);line-height:1.45}
+.co-row b{color:var(--ivory);font-weight:700;font-variant-numeric:tabular-nums}
+.co-points-toggle{display:inline-flex;align-items:center;gap:8px;cursor:pointer;min-height:32px;position:relative}
+.co-points-toggle input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.co-check{position:relative;width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(214,179,106,.45);background:var(--input-bg);flex:none}
+.co-points-toggle input:checked + .co-check{background:linear-gradient(135deg,#EBD399,#D6B36A);border-color:#EBD399}
+.co-points-toggle input:checked + .co-check::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #1A1204;border-width:0 2px 2px 0;transform:rotate(42deg)}
+.co-points-toggle input:focus-visible + .co-check{outline:2px solid var(--gold);outline-offset:2px}
+.co-points-toggle input:disabled + .co-check{opacity:.4}
+.co-points-toggle em{font-style:normal;color:var(--gold-2);font-weight:700;font-size:12.5px;margin-left:4px}
+.co-total{padding-top:9px;border-top:1px dashed rgba(214,179,106,.22);font-size:15px;color:var(--ivory)}
+.co-total b{font-family:var(--num);font-size:25px;font-weight:400;color:var(--gold-2);line-height:1.1}
+.co-points-note{font-size:12px;color:var(--ink-3);line-height:1.5;margin:0}
+.co-simple{padding:12px 13px;border-radius:13px;border:1px solid rgba(214,179,106,.24);background:var(--input-bg);color:var(--ink-2);font-size:13px;line-height:1.55;margin:0 0 10px}
+.co-pay-btn{min-height:52px;font-size:16px;margin-top:4px}
+.co-demo-note{font-size:12px;color:var(--ink-3);line-height:1.55;margin:9px 0 0;text-align:center}
+.pl-amt.is-minus{color:var(--ink-2)}
 </style>
 </head>
 <body>
@@ -1657,6 +1792,17 @@ body{color:var(--ink)}
           <span class="st-label">소리 켜짐</span>
         </button>
       </header>
+      <!-- 로그인 · 회원가입 · 도깨비 팀 멤버십 입구 (검토용 시연) -->
+      <div class="account-bar" id="accountBar" aria-label="회원가입 및 내 정보">
+        <button class="account-chip" id="accountBtn" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seal"/></svg>
+          <span id="accountBtnText">회원가입 · 내 정보</span>
+        </button>
+        <button class="account-member-btn" id="accountMemberBtn" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>
+          <span id="accountMemberText">도깨비 팀 멤버십 신청</span>
+        </button>
+      </div>
       <figure class="intro-film" aria-label="다온노트 도깨비 팀 인트로 영상">
         <div class="intro-film-kicker">다온노트 · 도깨비 팀 인트로</div>
         <div class="intro-video-wrap">
@@ -2652,6 +2798,21 @@ body{color:var(--ink)}
           </article>
         </div>
         <p class="fine-print">※ 기본 무료는 평생 무료이며, 금액은 시안 기준으로 실제 결제는 이뤄지지 않아요. 도깨비 팀 전담 멤버십은 언제든 변경할 수 있어요.</p>
+
+        <!-- 도깨비 팀 멤버십 결제 완료 상태 (검토용 시연) -->
+        <article class="membership-status" id="membershipStatus" hidden aria-live="polite" aria-labelledby="msTitle">
+          <div class="ms-head">
+            <span class="ms-seal" aria-hidden="true">도깨비</span>
+            <div>
+              <p class="ms-title" id="msTitle">도깨비 팀 전담 멤버십 이용 중</p>
+              <p class="ms-sub" id="msSub"></p>
+            </div>
+          </div>
+          <dl class="success-summary" id="msSummary"></dl>
+          <div class="form-actions">
+            <button class="btn btn-line btn-sm" type="button" id="msReceiptBtn">최근 결제 영수증 보기</button>
+          </div>
+        </article>
 
         <h4 class="section-title">전문가 연결</h4>
         <p class="section-desc">혼자 결정하기 어려울 때, 제휴 전문가에게 바로 연결해 드려요. 다온노트는 법률·금융·장례 업무를 직접 대행하지 않고 연결만 담당합니다.</p>
@@ -4032,25 +4193,27 @@ body{color:var(--ink)}
       var btn = card.querySelector('[data-plan-btn]');
       if (!btn) return;
       btn.disabled = on;
-      if (on) btn.textContent = '지금 사용 중';
+      if (on) btn.textContent = p === 'dokkaebi' ? '도깨비 팀 멤버십 이용 중' : '지금 사용 중';
       else if (p === 'free') btn.textContent = '기본 무료로 변경';
-      else btn.textContent = '도깨비 팀 멤버십 체험하기';
+      else btn.textContent = '도깨비 팀 멤버십 신청하기';
     });
     var badge = $('planBadge');
-    badge.textContent = cur === 'free' ? '기본 무료' : PLAN_NAMES[cur] + ' · 체험 중';
+    badge.textContent = cur === 'free' ? '기본 무료' : (getMembership() ? '도깨비 팀 멤버십 이용 중' : PLAN_NAMES[cur] + ' · 체험 중');
     badge.classList.toggle('paid', cur !== 'free');
   }
   $('plans').addEventListener('click', function(e){
     var btn = e.target.closest('[data-plan-btn]');
     if (!btn || btn.disabled) return;
     var p = btn.dataset.planBtn;
-    lsSet('plan', p);
-    lsSet('plan.since', TODAY);
-    if (p === 'dokkaebi') pmPlan = p;
-    renderPlans();
-    renderPointsMembership();
-    if (p === 'free') toast('기본 무료로 변경했어요 · 모든 기록과 앱 자체 전달까지 무료예요.');
-    else toast(PLAN_NAMES[p] + '을 적용했어요 · 체험용이라 실제 결제는 없어요.');
+    if (p === 'dokkaebi'){ openCheckoutModal(); return; }   /* 결제 신청 모달로 연결 (미가입이면 회원가입 먼저) */
+    /* 기본 무료로 되돌리기 = 도깨비 팀 멤버십 구독 해지 */
+    openConfirm('기본 무료로 변경할까요?', '도깨비 팀 멤버십 정기결제를 해지하고 기본 무료로 돌아가요. 기록·지정인 등록·포인트는 그대로 남아요.', '기본 무료로 변경', function(){
+      lsSet('plan', 'free');
+      lsSet('plan.since', TODAY);
+      lsDel('membership');
+      renderPlans(); renderPointsMembership(); renderAccount();
+      toast('기본 무료로 변경했어요 · 모든 기록과 앱 자체 전달까지 무료예요.');
+    });
   });
   $('planBadge').addEventListener('click', function(){
     activateTab('legal');
@@ -4270,10 +4433,11 @@ body{color:var(--ink)}
     list.innerHTML = shown.map(function(en){
       var d = new Date(en.createdAt || Date.now());
       var dateLabel = (d.getMonth() + 1) + '.' + pad2(d.getDate());
+      var neg = (en.amount || 0) < 0;
       return '<li class="points-item">' +
         '<span class="pl-date">' + esc(dateLabel) + '</span>' +
         '<span class="pl-label">' + esc(en.label || '포인트 적립') + '</span>' +
-        '<span class="pl-amt">+' + esc(fmtNum(en.amount || 0)) + 'P</span>' +
+        '<span class="pl-amt' + (neg ? ' is-minus' : '') + '">' + (neg ? '−' : '+') + esc(fmtNum(Math.abs(en.amount || 0))) + 'P</span>' +
       '</li>';
     }).join('');
   }
@@ -4356,6 +4520,446 @@ body{color:var(--ink)}
     var target = $('pointsMembership');
     if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
+
+  /* ============================================================
+     3-3. 회원가입 · 내 정보 · 도깨비 팀 멤버십 결제 (검토용 시연)
+     daon.user.name / user.phone / user.email / user.alertDays / user.joinedAt
+     daon.membership = { status:'active', plan:'dokkaebi', since, nextBillingAt, method, methodLabel, cardLast4, amount, baseAmount, usedPoints, paymentNo, updatedAt }
+     daon.payment.<id> = { no, baseAmount, usedPoints, amount, method, methodLabel, cardLast4, paidAt, nextBillingAt }
+     ============================================================ */
+  var DEMO_INFO_NOTE = '검토용 시연 화면으로, 입력하신 정보는 현재 브라우저에만 안전하게 보관됩니다.';
+  var MEMBERSHIP_MONTHLY = 10000;
+  var PAY_METHODS = [
+    { id: 'card', label: '신용/체크카드' },
+    { id: 'kakaopay', label: '카카오페이' },
+    { id: 'naverpay', label: '네이버페이' },
+    { id: 'tosspay', label: '토스페이' }
+  ];
+  function payMethodLabel(id){
+    for (var i = 0; i < PAY_METHODS.length; i++) if (PAY_METHODS[i].id === id) return PAY_METHODS[i].label;
+    return '신용/체크카드';
+  }
+
+  function getUser(){
+    var name = lsGet('user.name', '');
+    if (!name) return null;
+    return {
+      name: name,
+      phone: lsGet('user.phone', ''),
+      email: lsGet('user.email', ''),
+      alertDays: parseInt(lsGet('user.alertDays', String(getAlertDays())), 10) || getAlertDays(),
+      joinedAt: parseInt(lsGet('user.joinedAt', '0'), 10) || 0
+    };
+  }
+  function getMembership(){
+    try {
+      var m = JSON.parse(lsGet('membership', '') || 'null');
+      if (m && m.status === 'active') return m;
+    } catch (e) {}
+    return null;
+  }
+  function fmtDotDate(d){ return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()); }
+  function fmtDotDateTime(ts){
+    var d = new Date(ts);
+    return fmtDotDate(d) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function addOneMonth(d){ return new Date(d.getFullYear(), d.getMonth() + 1, d.getDate()); }
+  function makePayNo(){
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    var tail = '';
+    for (var i = 0; i < 4; i++) tail += chars.charAt(Math.floor(Math.random() * chars.length));
+    return 'PAY-' + TODAY.replace(/-/g, '') + '-' + tail;
+  }
+
+  function renderAccount(){
+    var u = getUser();
+    var btn = $('accountBtn'), txt = $('accountBtnText');
+    if (txt) txt.textContent = u ? (u.name + '님 로그인 중') : '회원가입 · 내 정보';
+    if (btn) {
+      btn.classList.toggle('is-on', !!u);
+      btn.setAttribute('aria-label', u ? (u.name + '님 로그인 중 — 내 정보 보기') : '회원가입 및 내 정보');
+    }
+    var ms = getMembership();
+    var mBtn = $('accountMemberBtn'), mTxt = $('accountMemberText');
+    if (mTxt) mTxt.textContent = ms ? '도깨비 팀 멤버십 이용 중' : '도깨비 팀 멤버십 신청';
+    if (mBtn) {
+      mBtn.classList.toggle('is-active', !!ms);
+      mBtn.setAttribute('aria-label', ms ? '도깨비 팀 멤버십 이용 중 — 결제 영수증 보기' : '도깨비 팀 멤버십 결제 신청');
+    }
+    renderMembershipStatus();
+  }
+
+  function renderMembershipStatus(){
+    var box = $('membershipStatus');
+    if (!box) return;
+    var ms = getMembership();
+    box.hidden = !ms;
+    if (!ms) return;
+    $('msSub').textContent = '기본 월 10,000원' + (ms.usedPoints ? ' · 포인트 ' + fmtNum(ms.usedPoints) + 'P 사용' : '') + ' · 다음 결제 예정일 ' + (ms.nextBillingAt || '-');
+    $('msSummary').innerHTML =
+      '<div><dt>결제 금액</dt><dd>' + fmtNum(ms.amount || 0) + '원</dd></div>' +
+      '<div><dt>결제 수단</dt><dd>' + esc(ms.methodLabel || '-') + (ms.cardLast4 ? ' (끝 ' + esc(ms.cardLast4) + ')' : '') + '</dd></div>' +
+      '<div><dt>가입일</dt><dd>' + esc(ms.since || '-') + '</dd></div>' +
+      '<div><dt>다음 결제 예정일</dt><dd>' + esc(ms.nextBillingAt || '-') + '</dd></div>' +
+      '<div><dt>영수증 번호</dt><dd>' + esc(ms.paymentNo || '-') + '</dd></div>';
+  }
+
+  function signupDayBtn(d, cur){
+    return '<button class="seg-btn" type="button" data-signup-day="' + d + '" aria-pressed="' + (d === cur ? 'true' : 'false') + '">' + d + '일</button>';
+  }
+  function openSignupModal(next, editUser){
+    var isEdit = !!editUser;
+    var u = editUser || { name: '', phone: '', email: '', alertDays: getAlertDays() };
+    var days = u.alertDays || getAlertDays();
+    var html =
+      '<h2 id="modalTitle" class="modal-title">' + (isEdit ? '내 정보 수정' : '회원가입 · 내 정보') + '</h2>' +
+      '<p class="modal-sub">' + (isEdit ? '가입하신 정보를 고칠 수 있어요.' : '이름과 연락처만 적으면 바로 가입돼요. <b>안부 체크인 주기</b>는 가입 후에도 언제든 바꿀 수 있어요.') + '</p>' +
+      '<form id="signupForm" class="modal-form" novalidate>' +
+        '<label class="field">' +
+          '<span class="field-label">이름 <em class="req">필수</em></span>' +
+          '<input class="input" name="name" type="text" maxlength="30" autocomplete="name" placeholder="예: 송영덕" value="' + esc(u.name) + '" data-autofocus>' +
+          '<span class="field-err" data-err="name" hidden></span>' +
+        '</label>' +
+        '<div class="field-row-2">' +
+          '<label class="field">' +
+            '<span class="field-label">휴대폰 번호 <em class="req">필수</em></span>' +
+            '<input class="input" name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="010-0000-0000" value="' + esc(u.phone) + '">' +
+            '<span class="field-err" data-err="phone" hidden></span>' +
+          '</label>' +
+          '<label class="field">' +
+            '<span class="field-label">이메일 <em class="opt">선택</em></span>' +
+            '<input class="input" name="email" type="email" inputmode="email" maxlength="60" autocomplete="email" placeholder="name@example.com" value="' + esc(u.email) + '">' +
+            '<span class="field-err" data-err="email" hidden></span>' +
+          '</label>' +
+        '</div>' +
+        '<fieldset class="field">' +
+          '<legend class="field-label">안부 체크인 주기</legend>' +
+          '<div class="seg" role="group" aria-label="안부 체크인 주기">' + signupDayBtn(3, days) + signupDayBtn(7, days) + signupDayBtn(14, days) + '</div>' +
+          '<p class="hint">이 기간 동안 안부 도장이 없으면 먼저 본인에게 알림·전화 확인 후 지정인에게 확인이 이어져요.</p>' +
+        '</fieldset>' +
+        (!isEdit ?
+          '<label class="agree-row">' +
+            '<input type="checkbox" name="agree" id="signupAgree">' +
+            '<span>서비스 이용약관 및 개인정보 처리 안내에 동의해요 <em class="req">필수</em></span>' +
+          '</label>' +
+          '<span class="field-err" data-err="agree" hidden></span>' : '') +
+        '<p class="form-error" data-form-error role="alert" hidden></p>' +
+        '<div class="form-actions">' +
+          '<button class="btn btn-primary" type="submit" data-no-sfx data-autofocus>' + (isEdit ? '저장' : '가입 완료') + '</button>' +
+          '<button class="btn btn-ghost" type="button" data-modal-close>취소</button>' +
+        '</div>' +
+      '</form>' +
+      '<p class="demo-line">※ ' + DEMO_INFO_NOTE + '</p>';
+    openModal(html);
+    var form = $('signupForm');
+    var dayBtns = form.querySelectorAll('[data-signup-day]');
+    Array.prototype.forEach.call(dayBtns, function(b){
+      b.addEventListener('click', function(){
+        Array.prototype.forEach.call(dayBtns, function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      });
+    });
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var fd = new FormData(form);
+      var name = String(fd.get('name') || '').trim();
+      var phoneRaw = String(fd.get('phone') || '').trim();
+      var email = String(fd.get('email') || '').trim();
+      var agree = !!fd.get('agree');
+      var pressed = form.querySelector('[data-signup-day][aria-pressed="true"]');
+      var day = pressed ? parseInt(pressed.dataset.signupDay, 10) : days;
+      Array.prototype.forEach.call(form.querySelectorAll('.field-err'), function(el){ el.hidden = true; });
+      Array.prototype.forEach.call(form.querySelectorAll('[aria-invalid]'), function(el){ el.removeAttribute('aria-invalid'); });
+      function fieldErr(errKey, msg, inputSel){
+        var inp = form.querySelector(inputSel);
+        if (inp) { inp.setAttribute('aria-invalid', 'true'); inp.focus(); }
+        var el = form.querySelector('[data-err="' + errKey + '"]');
+        if (el) { el.textContent = msg; el.hidden = false; }
+      }
+      if (!name) { fieldErr('name', '이름을 적어 주세요.', '[name="name"]'); return; }
+      if (!phoneOk(phoneRaw)) { fieldErr('phone', '휴대폰 번호를 숫자 8~11자리로 적어 주세요. (예: 010-0000-0000 · +82로 시작해도 돼요)', '[name="phone"]'); return; }
+      if (email && !emailOk(email)) { fieldErr('email', '이메일 형식을 확인해 주세요. (예: name@example.com)', '[name="email"]'); return; }
+      if (!isEdit && !agree) {
+        var ae = form.querySelector('[data-err="agree"]');
+        if (ae) { ae.textContent = '약관·개인정보 처리 안내에 동의해 주세요.'; ae.hidden = false; }
+        var ag = form.querySelector('#signupAgree'); if (ag) ag.focus();
+        return;
+      }
+      var phone = formatPhone(phoneRaw);
+      lsSet('user.name', name);
+      lsSet('user.phone', phone);
+      lsSet('user.email', email);
+      lsSet('user.alertDays', day);
+      if (!lsGet('user.joinedAt', '')) lsSet('user.joinedAt', Date.now());
+      lsSet('setting.alertDays', day);
+      renderAlert();
+      renderAccount();
+      sfxPlay('stamp');
+
+      if (isEdit) {
+        toast('내 정보를 저장했어요.');
+        closeModal();
+        return;
+      }
+      if (next === 'checkout') {
+        toast(name + '님, 가입이 완료되었어요. 이어서 도깨비 팀 멤버십 결제를 진행해요.');
+        openCheckoutModal();
+        return;
+      }
+      $('modalBody').innerHTML =
+        '<div class="success-box">' +
+          '<div class="success-seal" aria-hidden="true">가입<br>완료</div>' +
+          '<h2 id="modalTitle" class="modal-title">회원가입이 완료되었습니다</h2>' +
+          '<p class="success-no">' + esc(name) + '님 로그인 중</p>' +
+          '<dl class="success-summary">' +
+            '<div><dt>이름</dt><dd>' + esc(name) + '</dd></div>' +
+            '<div><dt>휴대폰 번호</dt><dd>' + esc(phone) + '</dd></div>' +
+            (email ? '<div><dt>이메일</dt><dd>' + esc(email) + '</dd></div>' : '') +
+            '<div><dt>안부 체크인 주기</dt><dd>' + day + '일</dd></div>' +
+          '</dl>' +
+          '<p class="modal-sub">상단에 <b>' + esc(name) + '님 로그인 중</b>으로 표시돼요. 입력하신 정보는 이 브라우저에만 보관돼요.</p>' +
+          '<button class="btn btn-primary btn-block" type="button" id="signupGoCheckout">도깨비 팀 멤버십 결제 신청하기</button>' +
+          '<button class="btn btn-ghost btn-block" type="button" data-modal-close data-autofocus style="margin-top:8px">나중에 할게요</button>' +
+        '</div>' +
+        '<p class="demo-line">※ ' + DEMO_INFO_NOTE + '</p>';
+      var go = $('signupGoCheckout');
+      if (go) go.addEventListener('click', function(){ openCheckoutModal(); });
+    });
+  }
+
+  function openAccountModal(){
+    var u = getUser();
+    if (!u) { openSignupModal(); return; }
+    openProfileModal(u);
+  }
+  function openProfileModal(u){
+    var ms = getMembership();
+    var html =
+      '<div class="success-box">' +
+        '<div class="success-seal" aria-hidden="true">내<br>정보</div>' +
+        '<h2 id="modalTitle" class="modal-title">' + esc(u.name) + '님 로그인 중</h2>' +
+        '<dl class="success-summary">' +
+          '<div><dt>이름</dt><dd>' + esc(u.name) + '</dd></div>' +
+          '<div><dt>휴대폰 번호</dt><dd>' + esc(u.phone || '-') + '</dd></div>' +
+          '<div><dt>이메일</dt><dd>' + esc(u.email || '미입력') + '</dd></div>' +
+          '<div><dt>안부 체크인 주기</dt><dd>' + (u.alertDays || getAlertDays()) + '일</dd></div>' +
+          '<div><dt>멤버십</dt><dd>' + (ms ? '도깨비 팀 멤버십 이용 중' : '기본 무료') + '</dd></div>' +
+        '</dl>' +
+        '<div class="form-actions" style="justify-content:center">' +
+          '<button class="btn btn-primary btn-sm" type="button" id="profileEdit">정보 수정</button>' +
+          (ms
+            ? '<button class="btn btn-line btn-sm" type="button" id="profileReceipt">결제 영수증</button>'
+            : '<button class="btn btn-line btn-sm" type="button" id="profileCheckout">도깨비 팀 멤버십 결제</button>') +
+          '<button class="btn btn-ghost btn-sm" type="button" id="profileLogout">로그아웃</button>' +
+        '</div>' +
+      '</div>' +
+      '<p class="demo-line">※ ' + DEMO_INFO_NOTE + '</p>';
+    openModal(html);
+    $('profileEdit').addEventListener('click', function(){ openSignupModal(null, u); });
+    var rc = $('profileReceipt'); if (rc) rc.addEventListener('click', openReceiptModal);
+    var co = $('profileCheckout'); if (co) co.addEventListener('click', function(){ openCheckoutModal(); });
+    $('profileLogout').addEventListener('click', function(){
+      openConfirm('로그아웃할까요?', '이 브라우저에서만 로그아웃돼요. 기록·지정인·멤버십은 그대로 남아요.', '로그아웃', function(){
+        lsDel('user.name'); lsDel('user.phone'); lsDel('user.email'); lsDel('user.alertDays'); lsDel('user.joinedAt');
+        renderAccount();
+        toast('로그아웃했어요.');
+      });
+    });
+  }
+
+  function openCheckoutModal(){
+    var u = getUser();
+    if (!u) { openSignupModal('checkout'); return; }
+    var total = pointsTotal();
+    var state = { method: 'card', usePoints: total > 0 };
+    var methodHtml = PAY_METHODS.map(function(m){
+      return '<button class="method-chip" type="button" data-pay-method="' + m.id + '" aria-pressed="' + (m.id === state.method ? 'true' : 'false') + '">' + esc(m.label) + '</button>';
+    }).join('');
+    var html =
+      '<h2 id="modalTitle" class="modal-title">도깨비 팀 멤버십 결제 신청</h2>' +
+      '<p class="modal-sub">' + esc(u.name) + '님, <b>도깨비 팀 전담 멤버십(월 10,000원)</b>을 신청합니다. 유고가 확인되면 전담 메신저 「도깨비」가 직접 확인·연락·전달을 대행해요.</p>' +
+      '<form id="checkoutForm" class="modal-form" novalidate>' +
+        '<div class="co-summary" aria-label="결제 내역 요약">' +
+          '<div class="co-row"><span>기본 월 요금</span><b id="coBase">10,000원</b></div>' +
+          '<div class="co-row">' +
+            '<label class="co-points-toggle"><input type="checkbox" id="coUsePoints"' + (state.usePoints ? ' checked' : '') + (total > 0 ? '' : ' disabled') + '><span class="co-check" aria-hidden="true"></span><span>보유 포인트로 차감 <em>보유 ' + fmtNum(total) + 'P</em></span></label>' +
+            '<b id="coPoints">-0P</b>' +
+          '</div>' +
+          '<div class="co-row co-total"><span>최종 결제 예정 금액</span><b id="coPay">10,000원</b></div>' +
+          '<p class="co-points-note" id="coPointsNote"></p>' +
+        '</div>' +
+        '<fieldset class="field">' +
+          '<legend class="field-label">결제 수단 <em class="req">필수</em></legend>' +
+          '<div class="method-set" role="group" aria-label="결제 수단">' + methodHtml + '</div>' +
+        '</fieldset>' +
+        '<div id="coCardFields">' +
+          '<label class="field">' +
+            '<span class="field-label">카드번호 <em class="req">필수</em></span>' +
+            '<input class="input" name="cardNo" id="coCardNo" type="text" inputmode="numeric" maxlength="19" autocomplete="cc-number" placeholder="0000-0000-0000-0000">' +
+            '<span class="field-err" data-err="cardNo" hidden></span>' +
+          '</label>' +
+          '<div class="field-row-2">' +
+            '<label class="field">' +
+              '<span class="field-label">유효기간 <em class="req">필수</em></span>' +
+              '<input class="input" name="exp" id="coExp" type="text" inputmode="numeric" maxlength="5" autocomplete="cc-exp" placeholder="MM/YY">' +
+              '<span class="field-err" data-err="exp" hidden></span>' +
+            '</label>' +
+          '</div>' +
+          '<p class="hint">카드 정보는 시연용이라 실제로 전송·저장되지 않아요. 화면을 닫으면 바로 사라져요.</p>' +
+        '</div>' +
+        '<div id="coSimpleBox" hidden>' +
+          '<p class="co-simple" id="coSimpleText"></p>' +
+        '</div>' +
+        '<p class="form-error" data-form-error role="alert" hidden></p>' +
+        '<button class="btn btn-primary btn-block co-pay-btn" type="submit" id="coPayBtn" data-no-sfx>월 10,000원 정기결제 신청하기</button>' +
+        '<p class="co-demo-note">※ 시연(데모) 결제입니다. 실제 PG 청구·과금은 일어나지 않아요.</p>' +
+      '</form>';
+    openModal(html);
+    var form = $('checkoutForm');
+    var methodBtns = form.querySelectorAll('[data-pay-method]');
+    var cardFields = $('coCardFields'), simpleBox = $('coSimpleBox'), simpleText = $('coSimpleText');
+    var usePts = $('coUsePoints'), payBtn = $('coPayBtn');
+
+    function calc(){
+      var applied = (state.usePoints && total > 0) ? Math.min(total, MEMBERSHIP_MONTHLY) : 0;
+      var pay = MEMBERSHIP_MONTHLY - applied;
+      $('coPoints').textContent = (applied > 0 ? '-' : '') + fmtNum(applied) + 'P';
+      $('coPay').textContent = fmtNum(pay) + '원';
+      payBtn.textContent = '월 ' + fmtNum(pay) + '원 정기결제 신청하기';
+      var note = $('coPointsNote');
+      if (total <= 0) note.textContent = '보유 포인트가 없어요. 안부 도장·추억 퀴즈로 모은 포인트가 있으면 여기서 자동으로 차감돼요.';
+      else if (applied >= MEMBERSHIP_MONTHLY) note.textContent = '보유 포인트 ' + fmtNum(total) + 'P로 이번 달 요금을 전액 대체해요. 이번 달 결제 금액 0원 · 남는 포인트 ' + fmtNum(total - applied) + 'P.';
+      else if (applied > 0) note.textContent = '보유 포인트 ' + fmtNum(total) + 'P 중 ' + fmtNum(applied) + 'P를 차감해 이번 달은 ' + fmtNum(pay) + '원만 결제해요.';
+      else note.textContent = '이번 달은 포인트를 사용하지 않고 ' + fmtNum(MEMBERSHIP_MONTHLY) + '원을 결제해요.';
+      return { applied: applied, pay: pay };
+    }
+    function renderMethod(){
+      Array.prototype.forEach.call(methodBtns, function(b){ b.setAttribute('aria-pressed', b.dataset.payMethod === state.method ? 'true' : 'false'); });
+      var isCard = state.method === 'card';
+      cardFields.hidden = !isCard;
+      simpleBox.hidden = isCard;
+      if (!isCard) simpleText.textContent = payMethodLabel(state.method) + ' — 앱으로 넘어가지 않고 이 화면에서 모의 승인만 진행해요. 아래 버튼을 누르면 바로 결제가 완료돼요.';
+    }
+    calc(); renderMethod();
+
+    Array.prototype.forEach.call(methodBtns, function(b){
+      b.addEventListener('click', function(){ state.method = b.dataset.payMethod; renderMethod(); });
+    });
+    usePts.addEventListener('change', function(){ state.usePoints = !!usePts.checked; calc(); });
+    $('coCardNo').addEventListener('input', function(){
+      var d = this.value.replace(/\D/g, '').slice(0, 16);
+      this.value = d.replace(/(.{4})/g, '$1-').replace(/-$/, '');
+    });
+    $('coExp').addEventListener('input', function(){
+      var d = this.value.replace(/\D/g, '').slice(0, 4);
+      this.value = d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d;
+    });
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      Array.prototype.forEach.call(form.querySelectorAll('.field-err'), function(el){ el.hidden = true; });
+      Array.prototype.forEach.call(form.querySelectorAll('[aria-invalid]'), function(el){ el.removeAttribute('aria-invalid'); });
+      var fe = form.querySelector('[data-form-error]'); if (fe) fe.hidden = true;
+      if (state.method === 'card') {
+        var digits = ($('coCardNo').value || '').replace(/\D/g, '');
+        if (digits.length < 15 || digits.length > 16) {
+          $('coCardNo').setAttribute('aria-invalid', 'true'); $('coCardNo').focus();
+          var e1 = form.querySelector('[data-err="cardNo"]'); e1.textContent = '카드번호 15~16자리를 적어 주세요.'; e1.hidden = false; return;
+        }
+        var ex = ($('coExp').value || '').trim();
+        if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(ex)) {
+          $('coExp').setAttribute('aria-invalid', 'true'); $('coExp').focus();
+          var e2 = form.querySelector('[data-err="exp"]'); e2.textContent = '유효기간을 MM/YY 형식으로 적어 주세요. (예: 12/28)'; e2.hidden = false; return;
+        }
+      }
+      var r = calc();
+      payBtn.disabled = true;
+      payBtn.textContent = '결제 승인 중…';
+      setTimeout(function(){ finishPayment(u, state, r); }, 700);
+    });
+  }
+
+  function finishPayment(u, state, r){
+    var now = Date.now();
+    var d = new Date(now);
+    var next = addOneMonth(d);
+    var no = makePayNo();
+    var methodLabel = payMethodLabel(state.method);
+    var cardLast4 = '';
+    if (state.method === 'card') {
+      var el = $('coCardNo');
+      cardLast4 = el ? el.value.replace(/\D/g, '').slice(-4) : '';
+    }
+    var rec = {
+      no: no, plan: 'dokkaebi', planName: '도깨비 팀 전담 멤버십',
+      baseAmount: MEMBERSHIP_MONTHLY, usedPoints: r.applied, amount: r.pay,
+      method: state.method, methodLabel: methodLabel, cardLast4: cardLast4,
+      paidAt: now, nextBillingAt: fmtDotDate(next)
+    };
+    lsSet(newId('payment.'), JSON.stringify(rec));
+    if (r.applied > 0) awardPoints(-r.applied, 'use', '도깨비 팀 멤버십 포인트 차감');
+    lsSet('membership', JSON.stringify({
+      status: 'active', plan: 'dokkaebi', since: fmtDotDate(d), nextBillingAt: fmtDotDate(next),
+      method: rec.method, methodLabel: methodLabel, cardLast4: cardLast4,
+      baseAmount: MEMBERSHIP_MONTHLY, usedPoints: r.applied, amount: r.pay, paymentNo: no, updatedAt: now
+    }));
+    lsSet('plan', 'dokkaebi');
+    lsSet('plan.since', TODAY);
+    renderPlans(); renderPoints(); renderAccount(); bumpPoints();
+    sfxPlay('stamp');
+
+    $('modalBody').innerHTML =
+      '<div class="success-box">' +
+        '<div class="success-seal" aria-hidden="true">결제<br>완료</div>' +
+        '<h2 id="modalTitle" class="modal-title">도깨비 팀 멤버십이 시작되었어요</h2>' +
+        '<p class="success-no">영수증 번호 <b>' + esc(no) + '</b></p>' +
+        '<dl class="success-summary">' +
+          '<div><dt>상품</dt><dd>도깨비 팀 전담 멤버십 · 월 정기결제</dd></div>' +
+          '<div><dt>기본 월 요금</dt><dd>' + fmtNum(MEMBERSHIP_MONTHLY) + '원</dd></div>' +
+          (r.applied > 0 ? '<div><dt>보유 포인트 차감</dt><dd>-' + fmtNum(r.applied) + 'P</dd></div>' : '') +
+          '<div><dt>결제 금액</dt><dd><b>' + fmtNum(r.pay) + '원</b></dd></div>' +
+          '<div><dt>결제 수단</dt><dd>' + esc(methodLabel) + (cardLast4 ? ' (끝 ' + esc(cardLast4) + ')' : '') + '</dd></div>' +
+          '<div><dt>결제 일시</dt><dd>' + esc(fmtDotDateTime(now)) + '</dd></div>' +
+          '<div><dt>다음 결제 예정일</dt><dd>' + esc(fmtDotDate(next)) + '</dd></div>' +
+          '<div><dt>가입자</dt><dd>' + esc(u.name) + ' · ' + esc(u.phone) + '</dd></div>' +
+        '</dl>' +
+        '<p class="modal-sub">이제 상단 플랜과 멤버십 카드가 <b>도깨비 팀 멤버십 이용 중</b>으로 바뀌어요.</p>' +
+        '<p class="co-demo-note">※ 시연(데모) 결제입니다. 실제 PG 청구·과금은 일어나지 않았어요.</p>' +
+        '<button class="btn btn-primary btn-block" type="button" data-modal-close data-autofocus style="margin-top:12px">확인</button>' +
+      '</div>';
+  }
+
+  function latestPayment(){
+    var list = listItems('payment.').sort(function(a, b){ return (b.paidAt || 0) - (a.paidAt || 0); });
+    return list[0] || null;
+  }
+  function openReceiptModal(){
+    var p = latestPayment();
+    if (!p){ toast('아직 결제 내역이 없어요.'); return; }
+    var html =
+      '<div class="success-box">' +
+        '<div class="success-seal" aria-hidden="true">영수<br>증</div>' +
+        '<h2 id="modalTitle" class="modal-title">도깨비 팀 멤버십 결제 영수증</h2>' +
+        '<p class="success-no">영수증 번호 <b>' + esc(p.no || '-') + '</b></p>' +
+        '<dl class="success-summary">' +
+          '<div><dt>상품</dt><dd>' + esc(p.planName || '도깨비 팀 전담 멤버십') + ' · 월 정기결제</dd></div>' +
+          '<div><dt>기본 월 요금</dt><dd>' + fmtNum(p.baseAmount || MEMBERSHIP_MONTHLY) + '원</dd></div>' +
+          (p.usedPoints > 0 ? '<div><dt>보유 포인트 차감</dt><dd>-' + fmtNum(p.usedPoints) + 'P</dd></div>' : '') +
+          '<div><dt>결제 금액</dt><dd><b>' + fmtNum(p.amount || 0) + '원</b></dd></div>' +
+          '<div><dt>결제 수단</dt><dd>' + esc(p.methodLabel || '-') + (p.cardLast4 ? ' (끝 ' + esc(p.cardLast4) + ')' : '') + '</dd></div>' +
+          '<div><dt>결제 일시</dt><dd>' + esc(fmtDotDateTime(p.paidAt || Date.now())) + '</dd></div>' +
+          '<div><dt>다음 결제 예정일</dt><dd>' + esc(p.nextBillingAt || '-') + '</dd></div>' +
+        '</dl>' +
+        '<p class="co-demo-note">※ 시연(데모) 결제 영수증입니다. 실제 PG 청구·과금은 일어나지 않았어요.</p>' +
+        '<button class="btn btn-primary btn-block" type="button" data-modal-close data-autofocus style="margin-top:12px">확인</button>' +
+      '</div>';
+    openModal(html);
+  }
+
+  $('accountBtn').addEventListener('click', openAccountModal);
+  $('accountMemberBtn').addEventListener('click', function(){
+    if (getMembership()) openReceiptModal();
+    else openCheckoutModal();
+  });
+  $('msReceiptBtn').addEventListener('click', openReceiptModal);
 
   /* ============================================================
      4. 전문가 연결 신청
@@ -4769,6 +5373,7 @@ body{color:var(--ink)}
     renderPoints();
     renderProgress();
     renderTabs();
+    renderAccount();
   }
 
   var savedTab = null;
