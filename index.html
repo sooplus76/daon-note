@@ -1559,11 +1559,64 @@ body{color:var(--ink)}
       <canvas class="hero-sky" id="heroSky" aria-hidden="true"></canvas>
       <header class="cover-head">
         <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true">
-          <circle cx="32" cy="32" r="29.5" fill="none" stroke="currentColor" stroke-width="1.8" opacity=".8"/>
-          <path d="M17.5 33 32 20.4 46.5 33" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M21.6 31.6v14.2h20.8V31.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
-          <rect x="28.2" y="35.2" width="7.6" height="10.6" rx="1.8" fill="var(--window)"/>
-          <circle cx="32" cy="40" r="10.5" fill="var(--window)" opacity=".18"/>
+          <defs>
+            <radialGradient id="dnbBg" cx="50%" cy="76%" r="82%">
+              <stop offset="0" stop-color="#3E3018"/>
+              <stop offset=".46" stop-color="#1B1D24"/>
+              <stop offset="1" stop-color="#0E1014"/>
+            </radialGradient>
+            <linearGradient id="dnbRing" x1="12%" y1="6%" x2="88%" y2="94%">
+              <stop offset="0" stop-color="#FCF3D9"/>
+              <stop offset=".34" stop-color="#EBD399"/>
+              <stop offset=".62" stop-color="#C29D57"/>
+              <stop offset=".84" stop-color="#9A783A"/>
+              <stop offset="1" stop-color="#E6C882"/>
+            </linearGradient>
+            <linearGradient id="dnbRoof" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FFF6DC"/>
+              <stop offset=".42" stop-color="#EBD399"/>
+              <stop offset="1" stop-color="#B8934E"/>
+            </linearGradient>
+            <linearGradient id="dnbWall" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#EBD399"/>
+              <stop offset="1" stop-color="#B08B48"/>
+            </linearGradient>
+            <radialGradient id="dnbLight" cx="50%" cy="58%" r="64%">
+              <stop offset="0" stop-color="#FFF9E3"/>
+              <stop offset=".42" stop-color="#F6D992"/>
+              <stop offset="1" stop-color="#C9984A"/>
+            </radialGradient>
+            <radialGradient id="dnbHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#FFE6A6" stop-opacity=".55"/>
+              <stop offset=".45" stop-color="#EBD399" stop-opacity=".17"/>
+              <stop offset="1" stop-color="#EBD399" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <!-- 메달리온 바탕과 이중 금테 -->
+          <circle cx="32" cy="32" r="29.1" fill="url(#dnbBg)" stroke="url(#dnbRing)" stroke-width="2.1"/>
+          <circle cx="32" cy="32" r="25.1" fill="none" stroke="#EBD399" stroke-width=".7" opacity=".34"/>
+          <!-- 창문에서 새어 나오는 따뜻한 등불 빛 -->
+          <circle cx="32" cy="42.5" r="13.5" fill="url(#dnbHalo)"/>
+          <!-- 집 몸체 -->
+          <path d="M20.8 31.4V48.4Q20.8 50.6 23 50.6H41Q43.2 50.6 43.2 48.4V31.4Z" fill="#121419" fill-opacity=".55" stroke="url(#dnbWall)" stroke-width="2.1" stroke-linejoin="round"/>
+          <!-- 아치 창(등불)과 창살 -->
+          <path d="M27.2 50.3V41.1A4.8 4.8 0 0 1 36.8 41.1V50.3Z" fill="url(#dnbLight)"/>
+          <path d="M32 36.3V50.3M27.2 43.3H36.8" fill="none" stroke="#3A2A0E" stroke-width=".9" opacity=".58"/>
+          <!-- 좌우의 작은 금빛 창 -->
+          <rect x="22.6" y="41" width="2.6" height="6.6" rx="1.3" fill="#F7DE9F"/>
+          <rect x="38.8" y="41" width="2.6" height="6.6" rx="1.3" fill="#F7DE9F"/>
+          <!-- 우아하게 들린 처마 지붕 -->
+          <path d="M11.6 30.5C14.8 32.6 19.4 31.6 23.8 27.6C27.4 24.4 29.6 20 32 19.2C34.4 20 36.6 24.4 40.2 27.6C44.6 31.6 49.2 32.6 52.4 30.5C49.8 33.8 44.6 35 40.4 33C36.6 31.2 34 28.8 32 26.6C30 28.8 27.4 31.2 23.6 33C19.4 35 14.2 33.8 11.6 30.5Z" fill="url(#dnbRoof)"/>
+          <path d="M11.6 30.5C14.8 32.6 19.4 31.6 23.8 27.6C27.4 24.4 29.6 20 32 19.2C34.4 20 36.6 24.4 40.2 27.6C44.6 31.6 49.2 32.6 52.4 30.5" fill="none" stroke="#FFFBEE" stroke-width=".75" opacity=".85" stroke-linecap="round"/>
+          <!-- 별빛 포인트: 지붕 위에 머문 별과 작은 별가루 -->
+          <circle cx="32" cy="13.4" r="7" fill="url(#dnbHalo)"/>
+          <path d="M32 9.6Q32.8 12.6 35.8 13.4Q32.8 14.2 32 17.2Q31.2 14.2 28.2 13.4Q31.2 12.6 32 9.6Z" fill="#FFF6DC"/>
+          <path d="M47.2 15.2Q47.7 17.6 50.1 18.1Q47.7 18.6 47.2 21Q46.7 18.6 44.3 18.1Q46.7 17.6 47.2 15.2Z" fill="#F6E2AE" opacity=".9"/>
+          <path d="M17.2 18.6Q17.7 20.6 19.7 21.1Q17.7 21.6 17.2 23.6Q16.7 21.6 14.7 21.1Q16.7 20.6 17.2 18.6Z" fill="#F6E2AE" opacity=".72"/>
+          <circle cx="52.6" cy="25" r=".8" fill="#F6E2AE" opacity=".8"/>
+          <circle cx="11.8" cy="25.6" r=".7" fill="#F6E2AE" opacity=".65"/>
+          <!-- 금테 좌상단의 반짝임 -->
+          <circle cx="11.4" cy="11.4" r="1.15" fill="#FFF9E8" opacity=".95"/>
         </svg>
         <div style="min-width:0">
           <h1 class="brand">다온노트</h1>
@@ -4711,7 +4764,7 @@ body{color:var(--ink)}
   var meteors = [];
   var sparks = [];
   var t = 0;
-  var nextSpawn = 12;              /* 로드 후 한참 지나 첫 별똥별 1개가 아주 은은하게 지나갑니다 */
+  var nextSpawn = 6.5;             /* 로드 후 첫 별똥별 1개가 이른 시간 안에 은은하게 지나갑니다 */
   var rafId = 0, lastTs = 0;
   var running = false, onScreen = true;
   var MAX_SPARKS = 44;
@@ -4941,7 +4994,7 @@ body{color:var(--ink)}
       /* 빠르게 나타나 천천히 사라지는 밝기 곡선 */
       var a = Math.min(1, p / 0.14) * Math.min(1, (1 - p) / 0.5);
       a = a * a * (3 - 2 * a);
-      a *= 0.55;                                   /* 차분하게: 별똥별 밝기를 낮춘다 */
+      a *= 0.68;                                   /* 별똥별 밝기: 0.55에서 약 20% 상향(0.68) — 본문 카드 배경은 그대로 */
       if (a <= 0.003) continue;
 
       var head = p * m.dist;
@@ -5029,7 +5082,7 @@ body{color:var(--ink)}
 
     if (t >= nextSpawn){
       spawnSingleMeteor();
-      nextSpawn = t + 16 + Math.random() * 14;     /* 16~30초 간격으로 단발 1개 — 아주 드물게 */
+      nextSpawn = t + 8 + Math.random() * 6;       /* 8~14초 간격으로 단발 1개 — 기존 16~30초에서 더 자주 */
     }
 
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
