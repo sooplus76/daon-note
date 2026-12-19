@@ -1932,6 +1932,302 @@ h4.section-title,
   .sector-pill{font-size:13.5px;padding:6px 11px 6px 9px;gap:6px}
   .sector-no{font-size:15px}
 }
+/* ============================================================
+   2026-12-20 2차 리디자인 —
+   ① 유고 시 전달 리포트 · 저장 내용 확인함(시연)
+   ② 가독성·섹터 구분 대폭 강화
+      배경 #06090F ↔ 카드 #182030 / #1D273A ↔ 서브박스 rgba(255,255,255,.07)
+      1.5px 밝은 테두리 · 본문 #F5F7FB · 줄간격 1.65 · 섹터 32px 간격
+      긴 설명 문단은 details.more 「자세히 보기 ▾」로 접어 둔다.
+   ============================================================ */
+:root{
+  --bg:#06090F; --bg-2:#0D1320; --bg-3:#070B12;
+  --panel:#182030; --item-bg:#1D273A; --input-bg:#0F1624;
+  --ivory:#FFFFFF; --ink:#F5F7FB; --ink-2:#DCE4F1; --ink-3:#B4C0D3;
+  --placeholder:#95A2B6;
+  --hair:rgba(255,255,255,.18); --hair-2:rgba(255,255,255,.11);
+  --line:rgba(255,255,255,.18); --line-2:rgba(255,255,255,.10);
+  --shadow:0 14px 32px rgba(0,0,0,.50);
+  --card-bg:#182030; --card-bg-2:#1D273A;
+  --card-bd:1.5px solid rgba(255,255,255,.18);
+  --sub-bg:rgba(255,255,255,.07); --sub-bd:1px solid rgba(255,255,255,.14);
+  --sec-gold:#F7D98C; --sec-gold-rgb:247,217,140;
+  --sec-sky:#7CC2FF; --sec-sky-rgb:124,194,255;
+  --sec-rose:#FF9FBA; --sec-rose-rgb:255,159,186;
+  --sec-violet:#B9A0FF; --sec-violet-rgb:185,160,255;
+  --sec-mint:#7DE8B9; --sec-mint-rgb:125,232,185;
+  --sec-coral:#FFA77B; --sec-coral-rgb:255,167,123;
+}
+html,body{background:#06090F;color:var(--ink);line-height:1.65}
+body{font-size:18.5px}
+.desk{
+  background:
+    radial-gradient(900px 620px at 86% -6%, rgba(124,194,255,.06), transparent 66%),
+    radial-gradient(760px 540px at -8% 40%, rgba(247,217,140,.035), transparent 70%),
+    #06090F;
+}
+.desk::after{opacity:.2}
+.cover{
+  background:linear-gradient(180deg,#04070C 0%, #0A121F 46%, #070C14 100%);
+  border-color:rgba(255,255,255,.14);
+}
+@media (min-width:920px){ .cover{border-color:rgba(255,255,255,.16)} }
+.cover::before{border-color:rgba(255,255,255,.10)}
+.page{
+  background:#0A101B;
+  border:1.5px solid rgba(255,255,255,.13);
+  box-shadow:0 14px 34px rgba(0,0,0,.42);
+}
+
+/* ---------- 표지 안내 박스 — 한 톤 밝은 카드 표면 ---------- */
+.cover-promise,.cover-core,.cover-desc,.cover-guide,.recipient-badge,
+.plan-badge,.sound-toggle,.cover-dokkaebi,.intro-film,.account-chip,.cta-promise,.prep{
+  background:#182030;
+  border-color:rgba(255,255,255,.22);
+}
+.cover-promise{border-color:rgba(247,217,140,.6)}
+.recipient-badge.is-empty{background:#1D273A;border-color:var(--gold-2)}
+.cover-dokkaebi{background:#1D273A;border-color:rgba(247,217,140,.45)}
+.intro-film{background:#121A29;border-color:rgba(247,217,140,.55)}
+.account-chip.is-on{background:#26324A;border-color:var(--gold)}
+.cover-guide{border-style:dashed;border-color:rgba(247,217,140,.55)}
+
+/* ---------- 카드 표면: #182030 / #1D273A + 1.5px 밝은 테두리 ---------- */
+.checkin-card,.card,.sector .sector-surface,.modal-sheet,.rstep,.rconfirm,.membership-status{
+  background:#182030;
+  border:1.5px solid rgba(255,255,255,.18);
+  box-shadow:0 12px 28px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.05);
+}
+.sector .sector-surface.is-tone-b,.quiz-card,.membership-status{background:#1D273A}
+.sector .sector-surface.is-tone-b{background:#1D273A}
+.plan{background:#182030;border:1.5px solid rgba(255,255,255,.18);box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.plan.is-current{background:#1D273A;border-color:var(--gold);box-shadow:0 0 0 1px rgba(247,217,140,.25), 0 12px 26px rgba(0,0,0,.42)}
+.panel-topbar{background:linear-gradient(180deg, #0A101B 0%, #0A101B 76%, rgba(10,16,27,0) 100%)}
+
+/* ---------- 카드 안 서브 박스: rgba(255,255,255,.07) 겹겹이 구분 ---------- */
+.delivery-step,.assign-row,.partner-card,.rcard,.item,.will-card,.will-bridge,.will-script,.will-check,
+.quiz-explain,.points-panel,.pm-calc,.success-summary,.contact-card,.sample-bar,.notice,.empty,
+.req-item,.rstep-dots li,.points-item,.day,.co-summary,.co-benefits,.co-applicant,.co-applicant-on,
+.quiz-opt,.method-chip,.seg-btn,.chip span,.tab,
+.pm-balance,.pm-plan-fixed,
+.delivery .dokkaebi,.modal-delivery .dokkaebi{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.15);
+}
+.rcard.is-primary{background:rgba(247,217,140,.11);border-color:rgba(247,217,140,.55)}
+.rcard.is-legacy{border-style:dashed;border-color:rgba(255,255,255,.28)}
+.partners-lead,.expert-box,.cmp{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15)}
+.cmp.is-main{background:rgba(247,217,140,.10);border:1.5px solid rgba(247,217,140,.55)}
+.expert-box{border-radius:18px;padding:15px 14px 14px;margin:0 0 12px}
+.will-check.is-checked{background:rgba(247,217,140,.16);border-color:var(--gold-2)}
+.item-memo,.rcard-meta,.meta-grid{border-top-color:rgba(255,255,255,.12)}
+.item-memo{border-top:1px solid rgba(255,255,255,.12)}
+.tab[aria-selected="true"]{background:#26324A;border-color:var(--gold);color:var(--gold-2)}
+.tab .tab-count{background:#0E1522;border-color:rgba(255,255,255,.22);color:var(--ink)}
+.points-bar{background:rgba(255,255,255,.12)}
+.switch-track{background:rgba(255,255,255,.18)}
+.input{background:#0F1624;border:1.5px solid rgba(255,255,255,.18);color:var(--ink)}
+.select-wrap select option{background:#182030;color:#F5F7FB}
+.text-link{color:var(--gold-2)}
+.contact-empty{background:rgba(255,255,255,.05);border-color:rgba(247,217,140,.55)}
+
+/* ---------- 섹터(구역) 구분 극대화: 32px 간격 + 밝은 2px 구분선 + 선명한 알약 배지 ---------- */
+.sector{margin:32px 0 0}
+.sector--first{margin-top:0}
+.sector::before{
+  content:"";position:absolute;left:0;right:0;top:-16px;height:2px;pointer-events:none;border-radius:2px;
+  background:linear-gradient(90deg, rgba(var(--acc-rgb),.95), rgba(var(--acc-rgb),.40) 42%, rgba(255,255,255,.18) 80%, transparent);
+}
+.sector--first::before{display:none}
+.sector-tag{margin:0 2px 14px;gap:10px}
+.sector-tag::after{content:"";flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg, rgba(var(--acc-rgb),.75), rgba(var(--acc-rgb),.16) 62%, transparent)}
+.sector-pill{
+  display:inline-flex;align-items:center;gap:8px;flex:none;white-space:nowrap;
+  padding:9px 17px 9px 13px;border-radius:999px;line-height:1.15;
+  font-family:var(--sans);font-size:15.5px;font-weight:800;letter-spacing:-.01em;
+  color:#05090F;
+  background:linear-gradient(180deg, rgba(var(--acc-rgb),1) 0%, rgba(var(--acc-rgb),.80) 100%);
+  border:1.5px solid rgba(255,255,255,.62);
+  box-shadow:0 6px 16px rgba(0,0,0,.45), 0 0 20px rgba(var(--acc-rgb),.30), inset 0 1px 0 rgba(255,255,255,.60);
+}
+.sector-no{font-family:var(--num);font-size:19px;font-weight:700;letter-spacing:.01em;line-height:1}
+.sector-dot{opacity:.75;font-weight:900}
+.sector-body{position:relative}
+.sector-body::before{
+  content:"";position:absolute;left:0;top:14px;bottom:14px;width:5px;border-radius:0 5px 5px 0;z-index:4;pointer-events:none;
+  background:linear-gradient(180deg, var(--acc), rgba(var(--acc-rgb),.32));
+  box-shadow:0 0 14px rgba(var(--acc-rgb),.70);
+}
+@media (max-width:380px){
+  .sector-pill{font-size:14px;padding:8px 13px 8px 10px;gap:6px}
+  .sector-no{font-size:17px}
+}
+
+/* ---------- 본문 타이포그래피: #F5F7FB · 줄간격 1.65 · 넉넉한 여백 ---------- */
+.checkin-top h2{font-size:26px}
+.card h2,.quiz-card h2{font-size:25px}
+.panel-head h3{font-size:25px}
+.sub-title{font-size:23px}
+.note-title{font-size:30px}
+h4.section-title{font-size:24px}
+.field-label{font-size:17px}
+.meta-grid dd{font-size:17px}
+.meta-grid dt{font-size:14.5px}
+.item-title{font-size:19.5px}
+.items{gap:12px}
+.tag{font-size:14.5px;padding:4px 10px}
+.checkin-say{font-size:17px}
+.hint,.panel-desc,.sub-desc,.delivery-lead,.ds-desc,.dk-sub,.dk-roles li,.dk-foot,.law-body,.law-foot,
+.will-lead,.will-line,.will-script-note,.section-desc,.quiz-q,.quiz-explain-body,.modal-sub,.co-simple,
+.partners-sub,.partners-lead,.partner-desc,.pm-sub,.pm-note,.points-bar-note,.item-memo,.item-line,
+.law-body,.will-bridge-body,.rp-body,.rp-empty-desc{line-height:1.65}
+.law-body{font-size:16.5px}
+.item-memo{font-size:16.5px}
+.rcard-name{font-size:21px}
+.rcard-line{font-size:16.5px}
+.sub{margin-bottom:18px}
+.delivery-step{padding:12px 12px}
+
+/* ---------- 「자세히 보기 ▾」 접기 ---------- */
+details.more{margin:8px 0 12px}
+details.more:last-child{margin-bottom:0}
+details.more > summary{
+  list-style:none;display:inline-flex;align-items:center;gap:6px;
+  min-height:42px;padding:7px 14px;border-radius:999px;
+  border:1.5px solid rgba(255,255,255,.24);background:rgba(255,255,255,.06);
+  color:var(--gold-2);font-family:var(--sans);font-size:14.5px;font-weight:700;line-height:1.2;
+  letter-spacing:.01em;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;
+  transition:background .15s ease,border-color .15s ease;
+}
+details.more > summary::-webkit-details-marker{display:none}
+details.more > summary::-moz-list-bullet{display:none}
+details.more > summary::after{content:"▾";font-size:13px;line-height:1;margin-left:2px}
+details.more[open] > summary::after{content:"▴"}
+details.more > summary:hover{background:rgba(247,217,140,.16);border-color:rgba(247,217,140,.65)}
+details.more[open] > summary{margin-bottom:8px;background:rgba(247,217,140,.14);border-color:rgba(247,217,140,.60)}
+details.more > :not(summary){margin-top:6px}
+details.more--cover{display:block}
+details.more--cover > summary{min-height:38px;padding:5px 12px;font-size:14px;background:rgba(255,255,255,.05)}
+.ds-lead{font-size:15.5px;color:var(--ink);line-height:1.6;margin-top:3px;overflow-wrap:anywhere}
+.ds-lead b{color:#fff;font-weight:700}
+.will-lead strong{color:#fff}
+.will-script.more-box{display:block}
+details.will-script > summary{background:rgba(247,217,140,.12);border-color:rgba(247,217,140,.55)}
+details.will-warn-more > summary{color:var(--gold-2)}
+details.will-warn-more .will-warn{margin:0}
+.will-script .will-script-label{margin:0 0 4px}
+details.will-script > .will-script-block:first-of-type{margin-top:8px}
+
+/* ---------- 유고 시 전달 리포트 확인함 — 진입 버튼 ---------- */
+.report-open-btn{
+  position:relative;display:flex;align-items:center;gap:10px;width:calc(100% - 8px);
+  margin:12px 4px 0;padding:14px 16px;min-height:58px;border-radius:16px;
+  border:1.5px solid rgba(190,230,255,.9);
+  background:linear-gradient(135deg,#9BDBFF 0%,#68BCFC 46%,#4BA5EF 100%);
+  color:#04101F;font-family:var(--sans);font-size:clamp(16.5px,4.3vw,18.5px);font-weight:800;
+  line-height:1.3;letter-spacing:-.01em;text-align:left;cursor:pointer;
+  box-shadow:0 10px 24px rgba(0,0,0,.45), 0 0 22px rgba(124,194,255,.34), inset 0 1px 0 rgba(255,255,255,.7);
+  transition:transform .1s ease, filter .15s ease;
+  -webkit-tap-highlight-color:transparent;
+  animation:rpBtnGlow 4.2s ease-in-out infinite;
+}
+@keyframes rpBtnGlow{
+  0%,100%{box-shadow:0 10px 24px rgba(0,0,0,.45), 0 0 16px rgba(124,194,255,.30), inset 0 1px 0 rgba(255,255,255,.7)}
+  50%{box-shadow:0 10px 24px rgba(0,0,0,.45), 0 0 34px rgba(124,194,255,.80), inset 0 1px 0 rgba(255,255,255,.85)}
+}
+.report-open-btn:active{transform:translateY(1px) scale(.995);filter:brightness(.98)}
+.report-open-btn .rob-ico{font-size:22px;line-height:1;flex:none}
+.report-open-btn .rob-text{flex:1;min-width:0}
+.report-open-btn .rob-text small{font-size:.82em;font-weight:700;opacity:.82}
+.report-open-btn .rob-arrow{flex:none;font-size:19px;font-weight:800}
+.report-open-btn--inline{width:100%;margin:0}
+.report-banner{
+  display:grid;gap:12px;margin:0 0 24px;padding:16px 15px 15px;border-radius:20px;
+  background:#1D273A;border:1.5px solid rgba(124,194,255,.55);
+  box-shadow:0 12px 26px rgba(0,0,0,.4);
+}
+.report-banner .rbanner-kicker{font-size:13.5px;font-weight:800;letter-spacing:.04em;color:#9BDBFF}
+.report-banner .rbanner-title{font-family:var(--serif);font-weight:700;font-size:23px;line-height:1.3;color:#fff;margin:2px 0 4px}
+.report-banner .rbanner-desc{font-size:15.5px;color:var(--ink-2);line-height:1.65}
+
+/* ---------- 유고 시 전달 리포트 모달 ---------- */
+.modal-sheet.is-wide{width:min(640px,100%)}
+.rp-scenario,.rp-progress-box{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+}
+.rp-scenario{margin:0 0 14px;padding:14px 13px 12px;border-radius:18px}
+.rp-scenario-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.rp-scenario-title{font-size:15px;font-weight:800;color:#9BDBFF;letter-spacing:.02em}
+.rp-plan-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;font-size:14px;font-weight:800;line-height:1.4;background:linear-gradient(180deg,#F7D98C,#E0BC6C);color:#1A1204}
+.rp-plan-pill.is-free{background:rgba(255,255,255,.12);color:var(--ink);border:1px solid rgba(255,255,255,.24)}
+.rp-flow{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.rp-step{position:relative;display:flex;gap:11px;align-items:flex-start;padding:0 0 14px 0}
+.rp-step:last-child{padding-bottom:0}
+.rp-step::before{content:"";position:absolute;left:15px;top:32px;bottom:0;width:2px;background:linear-gradient(180deg, rgba(124,194,255,.8), rgba(124,194,255,.2))}
+.rp-step:last-child::before{display:none}
+.rp-step-num{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-family:var(--num);font-size:17px;font-weight:700;color:#04101F;background:linear-gradient(180deg,#8FD3FF,#5FB5FA);border:1.5px solid rgba(255,255,255,.7);box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.rp-step.is-current .rp-step-num{background:linear-gradient(180deg,#F7D98C,#E0BC6C);box-shadow:0 0 18px rgba(247,217,140,.55)}
+.rp-step-body{min-width:0;flex:1}
+.rp-step-title{font-size:16.5px;font-weight:800;color:#fff;line-height:1.4}
+.rp-step-sub{font-size:14.5px;color:var(--ink-2);line-height:1.55;margin-top:2px}
+.rp-step-badge{display:inline-flex;align-items:center;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:12.5px;font-weight:800;background:rgba(125,232,185,.18);color:#7DE8B9;border:1px solid rgba(125,232,185,.45);vertical-align:1px}
+.rp-step.is-current .rp-step-badge{background:rgba(247,217,140,.18);color:#F7D98C;border-color:rgba(247,217,140,.5)}
+.rp-toolbar{display:grid;gap:10px;margin:0 0 14px}
+.rp-progress-box{display:block;padding:11px 13px;border-radius:14px;font-size:15px;color:var(--ink-2);line-height:1.55}
+.rp-progress-box b{color:#fff}
+.rp-progress-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:7px}
+.rp-progress-bar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#5FB5FA,#7DE8B9);transition:width .3s ease}
+.rp-copy-all{width:100%;min-height:50px;font-size:17px}
+.rp-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+.rp-tab{min-height:48px;padding:8px 10px;border-radius:12px;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:var(--ink-2);font-family:var(--sans);font-size:15.5px;font-weight:700;cursor:pointer;line-height:1.25;transition:background .15s,border-color .15s,color .15s}
+.rp-tab[aria-selected="true"]{background:#26324A;border-color:#8FD3FF;color:#fff;box-shadow:inset 0 0 0 1px rgba(124,194,255,.3)}
+.rp-card{margin:0 0 14px;padding:14px 13px 12px;border-radius:18px;background:#1D273A;border:1px solid rgba(255,255,255,.18)}
+.rp-card.is-area{border-left:4px solid var(--acc, #8FD3FF)}
+.rp-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.rp-who{min-width:0;flex:1 1 170px}
+.rp-prio{display:inline-flex;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:800;line-height:1.5;background:linear-gradient(135deg,#F7D98C,#E0BC6C);color:#1A1204}
+.rp-name{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.35;color:#fff;margin:4px 0 2px;overflow-wrap:anywhere}
+.rp-rel{font-family:var(--sans);font-size:14px;font-weight:700;color:#9BDBFF;border:1px solid rgba(124,194,255,.5);border-radius:999px;padding:2px 9px;vertical-align:2px;margin-left:4px}
+.rp-line{font-size:15px;color:var(--ink-2);line-height:1.55;overflow-wrap:anywhere}
+.rp-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.rp-chip{display:inline-flex;padding:3px 9px;border-radius:999px;font-size:13.5px;font-weight:700;background:rgba(247,217,140,.14);border:1px solid rgba(247,217,140,.45);color:#F7D98C;line-height:1.45}
+.rp-chip.is-all{background:linear-gradient(135deg,#F7D98C,#E0BC6C);color:#1A1204;border-color:transparent}
+.rp-card-acts{display:flex;gap:6px;flex-wrap:wrap}
+.rp-card-acts .btn{min-height:44px;font-size:14.5px;padding:8px 12px}
+.rp-mini-progress{font-size:14px;font-weight:700;color:var(--ink-2);margin:2px 0 0}
+.rp-area{margin:12px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)}
+.rp-area-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+.rp-area-name{font-size:16.5px;font-weight:800;color:#fff}
+.rp-area-name::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc,#8FD3FF);margin-right:7px;vertical-align:1px;box-shadow:0 0 8px var(--acc,#8FD3FF)}
+.rp-area-count{font-size:13.5px;color:var(--ink-3);font-weight:600;white-space:nowrap}
+.rp-items{display:grid;gap:8px}
+.rp-item{padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}
+.rp-item.is-done{background:rgba(125,232,185,.13);border-color:rgba(125,232,185,.6)}
+.rp-item-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px;flex-wrap:wrap}
+.rp-tag{display:inline-flex;padding:2px 9px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(124,194,255,.16);border:1px solid rgba(124,194,255,.42);color:#9BDBFF;line-height:1.5}
+.rp-tag.is-sample{background:rgba(255,255,255,.08);border-style:dashed;color:var(--ink-3);border-color:rgba(255,255,255,.28)}
+.rp-check{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.26);background:rgba(255,255,255,.05);color:var(--ink-2);font-family:var(--sans);font-size:14px;font-weight:700;line-height:1.2;cursor:pointer;flex:none;transition:background .15s,border-color .15s,color .15s;-webkit-tap-highlight-color:transparent}
+.rp-check::before{content:"";width:16px;height:16px;border-radius:5px;border:1.5px solid rgba(255,255,255,.5);flex:none;display:grid;place-items:center;font-size:12px;font-weight:900;line-height:1}
+.rp-check[aria-pressed="true"]{background:rgba(125,232,185,.20);border-color:#7DE8B9;color:#D4FFEC}
+.rp-check[aria-pressed="true"]::before{content:"✓";border-color:#7DE8B9;background:#7DE8B9;color:#04140D}
+.rp-item-title{font-size:17.5px;font-weight:700;line-height:1.45;color:#fff;overflow-wrap:anywhere;margin:2px 0 4px}
+.rp-meta{display:grid;gap:3px;margin:0}
+.rp-meta > div{display:flex;gap:8px;font-size:14.5px;line-height:1.55}
+.rp-meta dt{flex:none;color:var(--ink-3);min-width:84px}
+.rp-meta dd{color:var(--ink);overflow-wrap:anywhere;margin:0}
+.rp-body{margin:7px 0 0;padding-top:7px;border-top:1px solid rgba(255,255,255,.1);font-size:15.5px;line-height:1.65;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.rp-empty{padding:16px 13px;border-radius:14px;border:1.5px dashed rgba(255,255,255,.26);background:rgba(255,255,255,.05);text-align:center}
+.rp-empty-title{font-size:16px;font-weight:800;color:#fff;line-height:1.45}
+.rp-empty-desc{font-size:14.5px;color:var(--ink-2);line-height:1.6;margin:3px 0 10px}
+.rp-empty .btn{width:auto}
+.rp-text-box{margin:14px 0 0}
+.rp-text-area{display:block;width:100%;min-height:220px;margin:8px 0 0;padding:12px 13px;border-radius:14px;background:#0F1624;border:1.5px solid rgba(255,255,255,.22);color:var(--ink);font-family:var(--sans);font-size:14.5px;line-height:1.65;white-space:pre;resize:vertical;overflow:auto;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
+.rp-text-area:focus{outline:none;border-color:var(--gold-2);box-shadow:0 0 0 3px var(--focus-ring)}
+.rp-note{margin:10px 0 0;font-size:13.5px;color:var(--ink-3);line-height:1.6}
+@media (prefers-reduced-motion: reduce){
+  .report-open-btn{animation:none !important}
+}
+
 </style>
 </head>
 <body>
@@ -2086,6 +2382,11 @@ h4.section-title,
         <span class="rb-text" id="recipientBadgeText">지정인 미등록 — 지금 1순위 지정인을 등록해 주세요</span>
         <span class="rb-arrow" aria-hidden="true">→</span>
       </button>
+      <button class="report-open-btn" id="reportOpenBtn" type="button" data-act="open-report" aria-haspopup="dialog">
+        <span class="rob-ico" aria-hidden="true">📋</span>
+        <span class="rob-text">유고 시 전달 리포트 확인함 <small>(시연)</small></span>
+        <span class="rob-arrow" aria-hidden="true">→</span>
+      </button>
       <button class="cover-guide" type="button" data-act="open-delivery">
         <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>
         <span class="cg-text">지정인에게 재산·영업 비밀·특수 물품이 전달되는 방식 보기</span>
@@ -2093,9 +2394,13 @@ h4.section-title,
       </button>
       <section class="cover-dokkaebi" aria-labelledby="coverDokTitle">
         <span class="dk-seal" aria-hidden="true">도깨비</span>
-        <div>
+        <div style="min-width:0">
           <p class="cdk-title" id="coverDokTitle">전담 메신저 「도깨비」 제도</p>
-          <p class="cdk-desc">3일·7일·14일 안부 미응답 후 사망·유고가 확인되면, 「도깨비 팀 전담 멤버십」(월 10,000원)의 도깨비 팀이 <b>직접 확인 → 지정인에게 먼저 연락 → 고인의 유언·재산·물품·반려동물 부탁·영업 비밀·못다 한 이야기를 따뜻하게 1차 전달·모든 상황 정리 대행</b>을 합니다.</p>
+          <p class="cdk-desc">안부 미응답 후 사망·유고가 확인되면 도깨비 팀이 <b>직접 확인 → 지정인에게 먼저 연락 → 1차 전달·상황 정리</b>를 대행합니다.</p>
+          <details class="more more--cover">
+            <summary>자세히 보기</summary>
+            <p class="cdk-desc">대상은 <b>도깨비 팀 전담 멤버십(월 10,000원)</b> 가입자예요. 고인의 유언·재산·물품·반려동물 부탁·영업 비밀·못다 한 이야기를 따뜻하게 1차 전달하고 모든 상황 정리를 대행합니다. 기본 무료에서는 앱 자체 시스템으로 지정인에게 전달돼요.</p>
+          </details>
         </div>
       </section>
 
@@ -2272,41 +2577,75 @@ h4.section-title,
           <span class="panel-crumb">지정인 등록</span>
         </div>
 
+        <!-- 유고 시 전달 리포트 · 저장 내용 확인함 진입 배너 -->
+        <section class="report-banner" aria-labelledby="reportBannerTitle">
+          <div>
+            <p class="rbanner-kicker">도깨비 팀(관리자) · 지정인 열람용</p>
+            <h3 class="rbanner-title" id="reportBannerTitle">유고 시 전달 리포트 확인함</h3>
+            <p class="rbanner-desc">저장한 재산·반려동물·이야기·유언 정보가 지정인별·영역별로 어떻게 정리되어 전달되는지 실제 저장 내용으로 확인해 보세요.</p>
+          </div>
+          <button class="report-open-btn report-open-btn--inline" type="button" data-act="open-report" aria-haspopup="dialog">
+            <span class="rob-ico" aria-hidden="true">📋</span>
+            <span class="rob-text">유고 시 전달 리포트 확인함 <small>(시연)</small></span>
+            <span class="rob-arrow" aria-hidden="true">→</span>
+          </button>
+        </section>
+
         <div class="sector sector--gold sector--first">
           <div class="sector-tag"><span class="sector-pill"><span class="sector-no">05</span><span class="sector-dot">·</span> 지정인 전달 방식</span></div>
           <div class="sector-body">
         <section class="delivery sector-surface" aria-labelledby="deliveryTitle">
           <p class="delivery-kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>지정인 전달 방식 · 4단계</p>
           <h3 class="delivery-title" id="deliveryTitle">지정인에게 <em>원하는 모든 것</em>이 정확히 전달되는 흐름</h3>
-          <p class="delivery-lead">다온노트의 중심은 「지정인 등록」입니다. 내가 떠나도, 미리 지정해 둔 사람에게 나의 <b>재산·물품·영업 비밀·못다 한 이야기</b>까지 온전히 전해지도록 아래 4단계로 지킵니다.</p>
+          <p class="delivery-lead">다온노트의 중심은 「지정인 등록」입니다. 미리 지정해 둔 사람에게 <b>재산·물품·영업 비밀·못다 한 이야기</b>까지 온전히 전해지도록 4단계로 지킵니다.</p>
+          <details class="more">
+            <summary>자세히 보기</summary>
+            <p class="delivery-lead">내가 떠나도, 미리 지정해 둔 사람에게 나의 재산·물품·영업 비밀·못다 한 이야기까지 온전히 전해지도록 아래 4단계로 지킵니다.</p>
+          </details>
           <div id="deliveryBody">
             <ol class="delivery-steps" id="deliverySteps">
               <li class="delivery-step">
                 <span class="ds-num" aria-hidden="true">1</span>
                 <div class="ds-body">
                   <p class="ds-title">평소 비공개 암호화 보관</p>
-                  <p class="ds-desc">내가 남긴 <b>재산 목록·보관 위치·영업 비밀·못다 한 이야기·특수 물품 메모</b>는 평소에 <b>본인만 열람</b>하며, 지정인에게도 미리 노출되지 않아요.</p>
+                  <p class="ds-lead">기록은 평소 <b>본인만 열람</b>하고, 지정인에게 미리 노출되지 않아요.</p>
+                  <details class="more">
+                    <summary>자세히 보기</summary>
+                    <p class="ds-desc">내가 남긴 <b>재산 목록·보관 위치·영업 비밀·못다 한 이야기·특수 물품 메모</b>는 평소에 <b>본인만 열람</b>하며, 지정인에게도 미리 노출되지 않아요.</p>
+                  </details>
                 </div>
               </li>
               <li class="delivery-step">
                 <span class="ds-num" aria-hidden="true">2</span>
                 <div class="ds-body">
                   <p class="ds-title">위기 감지 &amp; 오발동 방지 (3일·7일·14일)</p>
-                  <p class="ds-desc">안부 지킴 설정에서 고른 <b>3일·7일·14일</b> 미응답 기간 동안 안부 체크인이 없으면, 먼저 <b>본인에게 연속 알림·전화 확인</b>을 거쳐 단순 외출·휴대폰 분실로 인한 오발동을 막아요.</p>
+                  <p class="ds-lead">고른 <b>3일·7일·14일</b> 동안 도장이 없으면 먼저 <b>본인에게 연락</b>해 오발동을 막아요.</p>
+                  <details class="more">
+                    <summary>자세히 보기</summary>
+                    <p class="ds-desc">안부 지킴 설정에서 고른 <b>3일·7일·14일</b> 미응답 기간 동안 안부 체크인이 없으면, 먼저 <b>본인에게 연속 알림·전화 확인</b>을 거쳐 단순 외출·휴대폰 분실로 인한 오발동을 막아요.</p>
+                  </details>
                 </div>
               </li>
               <li class="delivery-step">
                 <span class="ds-num" aria-hidden="true">3</span>
                 <div class="ds-body">
                   <p class="ds-title">「도깨비」 직접 확인 · 지정인 연락 · 본인 인증 후 전달</p>
-                  <p class="ds-desc">끝내 본인 응답이 없고 <b>사망·유고가 확인</b>되면, 기본은 <b>앱 자체 시스템</b>으로 1순위(부재 시 2순위) 지정인에게 <b>전용 보안 열람 링크와 일회용 인증 코드</b>를 보내 휴대폰 본인 확인 후 <b>지정된 항목만</b> 전달해요. <b>도깨비 팀 전담 멤버십(월 10,000원)</b> 가입자는 다온노트 <b>도깨비 팀</b>이 <b>직접 먼저 연락</b>해 고인의 뜻을 따뜻하게 1차 전달·인계해요. 영역별로 다른 지정인·여러 명 동시 지정이어도 각자 맡은 영역만 전달돼요.</p>
+                  <p class="ds-lead">사망·유고가 확인되면 <b>지정된 항목만</b> 지정인에게 안전하게 전달돼요.</p>
+                  <details class="more">
+                    <summary>자세히 보기</summary>
+                    <p class="ds-desc">끝내 본인 응답이 없고 <b>사망·유고가 확인</b>되면, 기본은 <b>앱 자체 시스템</b>으로 1순위(부재 시 2순위) 지정인에게 <b>전용 보안 열람 링크와 일회용 인증 코드</b>를 보내 휴대폰 본인 확인 후 <b>지정된 항목만</b> 전달해요. <b>도깨비 팀 전담 멤버십(월 10,000원)</b> 가입자는 다온노트 <b>도깨비 팀</b>이 <b>직접 먼저 연락</b>해 고인의 뜻을 따뜻하게 1차 전달·인계해요. 영역별로 다른 지정인·여러 명 동시 지정이어도 각자 맡은 영역만 전달돼요.</p>
+                  </details>
                 </div>
               </li>
               <li class="delivery-step">
                 <span class="ds-num" aria-hidden="true">4</span>
                 <div class="ds-body">
                   <p class="ds-title">법적 효력과의 연계</p>
-                  <p class="ds-desc"><b>못다 한 이야기·영업 비밀·특수 물품 및 자산 위치 안내서</b>는 다온노트가 즉시 전달하고, 실제 <b>예금·부동산 등 법적 재산 처분</b>은 등록해 둔 <b>자필 유언장 원본·제휴 공증/신탁 절차</b>와 연결되어 안전하게 집행되도록 도와요.</p>
+                  <p class="ds-lead">이야기·영업 비밀·자산 위치 안내서는 즉시 전달하고, 법적 재산 처분은 <b>유언장·공증·신탁</b>과 연결돼요.</p>
+                  <details class="more">
+                    <summary>자세히 보기</summary>
+                    <p class="ds-desc"><b>못다 한 이야기·영업 비밀·특수 물품 및 자산 위치 안내서</b>는 다온노트가 즉시 전달하고, 실제 <b>예금·부동산 등 법적 재산 처분</b>은 등록해 둔 <b>자필 유언장 원본·제휴 공증/신탁 절차</b>와 연결되어 안전하게 집행되도록 도와요.</p>
+                  </details>
                 </div>
               </li>
             </ol>
@@ -2315,15 +2654,18 @@ h4.section-title,
                 <span class="dk-seal" aria-hidden="true">도깨비</span>
                 <div class="dk-body">
                   <p class="dk-title">사망·유고가 확인되면 전담 메신저 「도깨비」가 직접 움직입니다</p>
-                  <p class="dk-sub">단순 자동 문자로 끝나지 않아요. 안부 미응답(3일·7일·14일) 뒤 실제 사망·유고가 확인되면 다온노트 전담 메신저 <b>「도깨비」</b>가 세 가지를 직접 합니다.</p>
+                  <p class="dk-sub">안부 미응답(3일·7일·14일) 뒤 실제 사망·유고가 확인되면, <b>「도깨비」</b>가 <b>세 가지</b>를 직접 합니다.</p>
                 </div>
               </div>
-              <ol class="dk-roles">
-                <li><span aria-hidden="true">1</span><p><b>사망·사고 사실 1차 확인</b> — 지정인·공적 절차와 함께 확인해 오발동 없이 움직여요.</p></li>
-                <li><span aria-hidden="true">2</span><p><b>각 지정인(전달자)에게 직접 먼저 연락</b> — 미리 등록된 지정인 한 명 한 명에게 「도깨비」가 먼저 전화·메시지로 닿아요.</p></li>
-                <li><span aria-hidden="true">3</span><p><b>고인의 뜻을 직접 전달·1차 인계</b> — "고인께서 생전에 이런 유언을 남기셨고, 이런 재산·물품·영업 비밀을 남기셨으며, 반려동물을 이렇게 보살피길 원하셨고, 이런 못다 한 이야기를 전해달라고 하셨습니다"를 따뜻하고 정확하게 직접 전해요.</p></li>
-              </ol>
-              <p class="dk-foot">「도깨비 팀」 직접 확인·연락·전달 대행은 <b>도깨비 팀 전담 멤버십(월 10,000원)</b>의 핵심 가치예요. 기본 무료에서는 앱 자체 시스템으로 전달돼요.</p>
+              <details class="more more--dk">
+                <summary>도깨비가 하는 일 자세히 보기</summary>
+                <ol class="dk-roles">
+                  <li><span aria-hidden="true">1</span><p><b>사망·사고 사실 1차 확인</b> — 지정인·공적 절차와 함께 확인해 오발동 없이 움직여요.</p></li>
+                  <li><span aria-hidden="true">2</span><p><b>각 지정인(전달자)에게 직접 먼저 연락</b> — 미리 등록된 지정인 한 명 한 명에게 「도깨비」가 먼저 전화·메시지로 닿아요.</p></li>
+                  <li><span aria-hidden="true">3</span><p><b>고인의 뜻을 직접 전달·1차 인계</b> — "고인께서 생전에 이런 유언을 남기셨고, 이런 재산·물품·영업 비밀을 남기셨으며, 반려동물을 이렇게 보살피길 원하셨고, 이런 못다 한 이야기를 전해달라고 하셨습니다"를 따뜻하고 정확하게 직접 전해요.</p></li>
+                </ol>
+                <p class="dk-foot">「도깨비 팀」 직접 확인·연락·전달 대행은 <b>도깨비 팀 전담 멤버십(월 10,000원)</b>의 핵심 가치예요. 기본 무료에서는 앱 자체 시스템으로 전달돼요.</p>
+              </details>
             </div>
           </div>
           <p class="delivery-note">※ 이 화면은 시연·검토용 시안으로, 입력한 내용은 서버가 아닌 이 브라우저(로컬 저장소)에만 보관되며 실제 알림·전달은 발송되지 않아요.</p>
@@ -2730,7 +3072,11 @@ h4.section-title,
               <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-doc"/></svg>못 다한 나만의 이야기 · 영업 비밀 · 나만의 스토리
             </h3>
           </div>
-          <p class="sub-desc">지정인에게만 전달하고 싶은 <b>나만의 이야기</b>를 적어 두세요. 그동안 하지 못했던 말과 편지, 사업체·거래처·영업 비밀의 인수인계, 내 삶의 스토리를 남길 수 있어요. 「지정인 등록 절차」 <b>3단계 '전달 영역'</b>에서 이 영역을 맡긴 지정인에게만 전달됩니다.</p>
+          <p class="sub-desc">지정인에게만 전달하고 싶은 <b>나만의 이야기</b>를 적어 두세요.</p>
+          <details class="more">
+            <summary>자세히 보기</summary>
+            <p class="sub-desc">그동안 하지 못했던 말과 편지, 사업체·거래처·영업 비밀의 인수인계, 내 삶의 스토리를 남길 수 있어요. 「지정인 등록 절차」 <b>3단계 '전달 영역'</b>에서 이 영역을 맡긴 지정인에게만 전달됩니다.</p>
+          </details>
 
           <label class="field write-field">
             <span class="field-label">못 다한 나만의 이야기 · 편지 <span class="saved-flag" data-flag="story.letter">저장됨</span></span>
@@ -2851,7 +3197,11 @@ h4.section-title,
             <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seal"/></svg>
             <h3 class="law-title">기록만으로는 법적 효력이 없어요</h3>
           </div>
-          <p class="law-body">다온노트는 내 뜻을 미리 적어 두는 <b>'메모'</b>입니다. 민법은 유언에 엄격한 방식을 요구하므로(제1060조·제1065조), <b>단순 앱 기록만으로는 유언으로서 효력이 없습니다.</b> 다만 아래 <b>무료 가이드</b>처럼 민법이 정한 방식으로 직접 효력 있는 유언을 만들 수도 있고, 분실·분쟁·검인 부담 없이 확실하게 남기려면 제휴 법무사의 <b>공정증서 유언</b>(제1068조) 또는 은행의 <b>유언대용신탁</b> 연결로 완성됩니다.</p>
+          <p class="law-body">다온노트는 내 뜻을 미리 적어 두는 <b>'메모'</b>입니다. 민법은 유언에 엄격한 방식을 요구하므로(제1060조·제1065조), <b>단순 앱 기록만으로는 유언으로서 효력이 없습니다.</b></p>
+          <details class="more">
+            <summary>자세히 보기</summary>
+            <p class="law-body">다만 아래 <b>무료 가이드</b>처럼 민법이 정한 방식으로 직접 효력 있는 유언을 만들 수도 있고, 분실·분쟁·검인 부담 없이 확실하게 남기려면 제휴 법무사의 <b>공정증서 유언</b>(제1068조) 또는 은행의 <b>유언대용신탁</b> 연결로 완성됩니다.</p>
+          </details>
           <p class="law-foot">다온노트는 법률·금융 업무를 직접 대행하지 않으며, 자격을 갖춘 제휴 전문가에게 연결만 담당합니다.</p>
         </div>
           </div>
@@ -2863,7 +3213,11 @@ h4.section-title,
           <div class="sector-body sector-surface sector-panel">
         <section class="will-free" aria-labelledby="willFreeTitle">
           <h4 class="section-title" id="willFreeTitle">무료로 법적 효력 갖추는 2가지 방법</h4>
-          <p class="section-desc">공증·신탁 없이도 민법이 정한 방식을 그대로 지키면 <b>0원</b>으로 효력 있는 유언을 만들 수 있어요. 하나라도 빠지면 무효가 될 수 있으니 아래에서 하나씩 확인하세요. 다온노트에는 <b>진행 확인과 원본 보관 위치만</b> 기록하면 됩니다.</p>
+          <p class="section-desc">공증·신탁 없이도 민법이 정한 방식을 그대로 지키면 <b>0원</b>으로 효력 있는 유언을 만들 수 있어요.</p>
+          <details class="more">
+            <summary>자세히 보기</summary>
+            <p class="section-desc">하나라도 빠지면 무효가 될 수 있으니 아래에서 하나씩 확인하세요. 다온노트에는 <b>진행 확인과 원본 보관 위치만</b> 기록하면 됩니다.</p>
+          </details>
 
           <!-- 1. 자필증서 유언 -->
           <article class="will-card" id="willHandwritten" aria-labelledby="willHwName">
@@ -2945,11 +3299,18 @@ h4.section-title,
               </div>
               <span class="will-progress" id="willAudioProgress" role="status">0 / 5</span>
             </div>
-            <p class="will-lead">스마트폰으로 녹음·촬영할 수 있지만 <b class="will-em">혼자 찍으면 무효</b>예요. 처음부터 끝까지 <b>증인 1명 이상이 함께</b>하고, 증인의 목소리로 "유언이 정확하다"는 확인과 성명이 반드시 녹음에 들어가야 합니다.</p>
-            <div class="will-warn">
-              <b>증인은 이렇게 골라요</b>
-              미성년자, 피성년후견인·피한정후견인, 유언으로 이익을 받는 사람과 그 배우자·직계혈족은 증인이 될 수 없어요(제1072조). 이해관계 없는 사람을 여유 있게 세워 두면 더 안전해요.
-            </div>
+            <p class="will-lead">스마트폰으로 녹음·촬영할 수 있지만 <b class="will-em">혼자 찍으면 무효</b>예요. <b>증인 1명 이상이 함께</b>해야 합니다.</p>
+            <details class="more">
+              <summary>자세히 보기</summary>
+              <p class="will-lead">처음부터 끝까지 <b>증인 1명 이상이 함께</b>하고, 증인의 목소리로 "유언이 정확하다"는 확인과 성명이 반드시 녹음에 들어가야 합니다.</p>
+            </details>
+            <details class="more will-warn-more">
+              <summary>증인 자격 확인하기</summary>
+              <div class="will-warn">
+                <b>증인은 이렇게 골라요</b>
+                미성년자, 피성년후견인·피한정후견인, 유언으로 이익을 받는 사람과 그 배우자·직계혈족은 증인이 될 수 없어요(제1072조). 이해관계 없는 사람을 여유 있게 세워 두면 더 안전해요.
+              </div>
+            </details>
             <div class="field-row-2 will-inputs">
               <label class="field">
                 <span class="field-label">유언자 이름 <span class="saved-flag" data-flag="will.audio.name">저장됨</span></span>
@@ -2965,7 +3326,8 @@ h4.section-title,
               <input class="input" type="date" data-save="will.audio.date" data-will-date>
             </label>
 
-            <div class="will-script" role="group" aria-label="유언자·증인용 대본">
+            <details class="more will-script" role="group" aria-label="유언자·증인용 대본">
+              <summary>유언 대본 · 그대로 읽어 보기</summary>
               <p class="will-script-label">화면을 보며 그대로 읽어 보세요</p>
               <div class="will-script-block">
                 <p class="will-speaker">유언자</p>
@@ -2978,7 +3340,7 @@ h4.section-title,
                 <p class="will-line">"저는 이 녹음에 참여한 증인 <b data-script-witness>○○○</b>입니다. 방금 유언자가 말씀하신 유언 내용이 정확함을 확인했습니다. 제 성명은 <b data-script-witness>○○○</b>입니다."</p>
               </div>
               <p class="will-script-note">유언자와 증인의 목소리가 같은 녹음 안에 모두 들어가야 해요. 중간에 멈추거나 편집하지 말고 처음부터 끝까지 한 번에 이어서 녹음·촬영하세요. 사망 후에는 원본을 가정법원에 내어 검인을 받아야 하니(제1091조) 원본 파일을 지우지 말고 안전하게 보관하세요.</p>
-            </div>
+            </details>
 
             <ul class="will-checklist" aria-label="영상·녹음 유언 준비 체크">
               <li>
@@ -3037,7 +3399,11 @@ h4.section-title,
           <!-- 분실·분쟁 부담 → 유료 공증·신탁 연결 브리지 -->
           <div class="will-bridge">
             <h4 class="will-bridge-title">분실·분쟁 걱정 없이 확실하게 끝내고 싶다면?</h4>
-            <p class="will-bridge-body">자필·녹음 유언은 0원이지만, 원본을 잃어버리거나 사망 후 가정법원 검인, 상속인 사이 분쟁으로 번질 수 있어요. 공증인이 직접 보관해 검인 절차가 없는 <b>공정증서 유언</b>(제1068조)과 생전 이전으로 치매까지 대비하는 <b>유언대용신탁</b>은 제휴 법무사·은행 연결로 도와드려요.</p>
+            <p class="will-bridge-body">자필·녹음 유언은 0원이지만, 원본을 잃어버리거나 사망 후 가정법원 검인, 상속인 사이 분쟁으로 번질 수 있어요.</p>
+            <details class="more">
+              <summary>자세히 보기</summary>
+              <p class="will-bridge-body">공증인이 직접 보관해 검인 절차가 없는 <b>공정증서 유언</b>(제1068조)과 생전 이전으로 치매까지 대비하는 <b>유언대용신탁</b>은 제휴 법무사·은행 연결로 도와드려요.</p>
+            </details>
             <div class="will-bridge-actions">
               <button class="btn btn-primary btn-sm" type="button" data-open-expert="legal_will">공정증서 유언 상담 신청</button>
               <button class="btn btn-line btn-sm" type="button" data-open-expert="bank_trust">유언대용신탁 상담 신청</button>
@@ -3091,15 +3457,18 @@ h4.section-title,
             <span class="dk-seal" aria-hidden="true">도깨비</span>
             <div class="dk-body">
               <h4 class="dk-title" id="legalDokTitle">도깨비 제도 — 사망·유고가 확인되면 전담 메신저 「도깨비」가 직접 움직입니다</h4>
-              <p class="dk-sub">안부 체크인 주기 <b>3일·7일·14일</b> 중 고른 기간 동안 미응답이 이어지고 실제 사망·유고가 확인되면, 단순 자동 문자로 끝나지 않아요. 다온노트 전담 메신저 <b>「도깨비」</b>가 직접 확인하고 지정인에게 먼저 연락해 고인의 뜻을 1차 인계합니다.</p>
+              <p class="dk-sub">안부 체크인 주기 <b>3일·7일·14일</b> 중 고른 기간 동안 미응답이 이어지고 실제 사망·유고가 확인되면, <b>「도깨비」</b>가 직접 확인하고 지정인에게 먼저 연락해 고인의 뜻을 1차 인계합니다.</p>
             </div>
           </div>
-          <ol class="dk-roles">
-            <li><span aria-hidden="true">1</span><p><b>사망·사고 사실 1차 확인</b> — 지정인·공적 절차와 함께 확인해 오발동 없이 움직여요.</p></li>
-            <li><span aria-hidden="true">2</span><p><b>각 지정인(전달자)에게 직접 먼저 연락</b> — 미리 등록된 지정인 한 명 한 명에게 「도깨비」가 먼저 전화·메시지로 닿아요.</p></li>
-            <li><span aria-hidden="true">3</span><p><b>고인의 뜻을 직접 전달·1차 인계</b> — "고인께서 생전에 이런 유언을 남기셨고, 이런 재산·물품·영업 비밀을 남기셨으며, 반려동물을 이렇게 보살피길 원하셨고, 이런 못다 한 이야기를 전해달라고 하셨습니다"를 따뜻하고 정확하게 직접 전해요.</p></li>
-          </ol>
-          <p class="dk-foot">「도깨비 팀」 직접 확인·연락·전달 대행은 <b>도깨비 팀 전담 멤버십(월 10,000원)</b>의 핵심 가치예요. 기본 무료에서는 앱 자체 시스템으로 지정인에게 전달돼요.</p>
+          <details class="more more--dk">
+            <summary>도깨비가 하는 일 자세히 보기</summary>
+            <ol class="dk-roles">
+              <li><span aria-hidden="true">1</span><p><b>사망·사고 사실 1차 확인</b> — 지정인·공적 절차와 함께 확인해 오발동 없이 움직여요.</p></li>
+              <li><span aria-hidden="true">2</span><p><b>각 지정인(전달자)에게 직접 먼저 연락</b> — 미리 등록된 지정인 한 명 한 명에게 「도깨비」가 먼저 전화·메시지로 닿아요.</p></li>
+              <li><span aria-hidden="true">3</span><p><b>고인의 뜻을 직접 전달·1차 인계</b> — "고인께서 생전에 이런 유언을 남기셨고, 이런 재산·물품·영업 비밀을 남기셨으며, 반려동물을 이렇게 보살피길 원하셨고, 이런 못다 한 이야기를 전해달라고 하셨습니다"를 따뜻하고 정확하게 직접 전해요.</p></li>
+            </ol>
+            <p class="dk-foot">「도깨비 팀」 직접 확인·연락·전달 대행은 <b>도깨비 팀 전담 멤버십(월 10,000원)</b>의 핵심 가치예요. 기본 무료에서는 앱 자체 시스템으로 지정인에게 전달돼요.</p>
+          </details>
         </section>
           </div>
         </div>
@@ -3145,7 +3514,11 @@ h4.section-title,
           <div class="sector-tag"><span class="sector-pill"><span class="sector-no">09</span><span class="sector-dot">·</span> 멤버십 요금제</span></div>
           <div class="sector-body sector-surface sector-panel is-tone-b">
         <p class="section-label" id="plansSection">멤버십 — 기본 무료 + 도깨비 팀 전담 멤버십</p>
-        <p class="section-desc">모든 기록·안부 체크인(3일·7일·14일)·지정인 등록(전체 통합 / 영역별 맞춤)은 물론, <b>앱 자체 시스템으로 지정인에게 전달되는 것까지 100% 무료</b>예요. 실제 유고 시 <b>다온노트 도깨비 팀이 직접 움직여</b> 사망 사실을 확인하고 지정인에게 먼저 연락해 1차 전달·상황 정리를 대행하는 <b>도깨비 팀 전담 멤버십(월 10,000원)</b>만 유료예요.</p>
+        <p class="section-desc">모든 기록·안부 체크인(3일·7일·14일)·지정인 등록은 물론, <b>앱 자체 시스템으로 지정인에게 전달되는 것까지 100% 무료</b>예요.</p>
+        <details class="more">
+          <summary>자세히 보기</summary>
+          <p class="section-desc">실제 유고 시 <b>다온노트 도깨비 팀이 직접 움직여</b> 사망 사실을 확인하고 지정인에게 먼저 연락해 1차 전달·상황 정리를 대행하는 <b>도깨비 팀 전담 멤버십(월 10,000원)</b>만 유료예요.</p>
+        </details>
 
         <div class="plans" id="plans">
           <article class="plan" data-plan="free">
@@ -5719,9 +6092,10 @@ h4.section-title,
   var modalSheet = $('modalSheet');
   var lastFocus = null;
 
-  function openModal(html){
+  function openModal(html, opts){
     var wasOpen = !modal.hidden;
     lastFocus = document.activeElement;
+    modalSheet.classList.toggle('is-wide', !!(opts && opts.wide));
     modalBody.innerHTML = html;
     modal.hidden = false;
     document.body.classList.add('no-scroll');
@@ -5739,6 +6113,7 @@ h4.section-title,
     if (modal.hidden) return;
     modal.hidden = true;
     modalBody.innerHTML = '';
+    modalSheet.classList.remove('is-wide');
     document.body.classList.remove('no-scroll');
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
     renderNavBack();
@@ -5818,6 +6193,521 @@ h4.section-title,
   }
 
   /* ============================================================
+     유고 시 전달 리포트 · 저장 내용 확인함 (시연)
+     - 고객이 각 탭에 저장한 실제 localStorage 기록을 실시간으로 모아
+       지정인별 / 영역별로 보여 주고, 도깨비 팀 확인 체크와 전달문 복사를 제공한다.
+     - 확인 체크는 daon.report.check.<항목id> = "1" 로 저장한다.
+     ============================================================ */
+  var RP_METHOD_LABELS = {
+    family: '가족·친지와 조촐한 가족장',
+    quiet: '장례식 없이 조용히',
+    religion: '종교 의식에 따라',
+    nature: '자연장·수목장 등 생각해 둔 곳',
+    undecided: '아직 정하지 못했어요'
+  };
+  var RP_WILL_HW_LABELS = {
+    'will.handwritten.selfText': '전문 직접 자필',
+    'will.handwritten.date': '연월일',
+    'will.handwritten.address': '주소',
+    'will.handwritten.name': '성명',
+    'will.handwritten.seal': '날인 / 지장'
+  };
+  var RP_WILL_AUDIO_LABELS = {
+    'will.audio.witnessPresent': '증인 1명 이상 동반',
+    'will.audio.intentSpoken': '유언의 취지 구술',
+    'will.audio.nameDateSpoken': '성명·연월일 구술',
+    'will.audio.witnessConfirm': '증인 확인 멘트',
+    'will.audio.originalKept': '원본 파일 보관'
+  };
+  var rpState = { view: 'recipient' };
+
+  function rpTxt(key){ return String(lsGet(key, '') || '').trim(); }
+  function rpChecked(id){ return lsGet('report.check.' + id, '') === '1'; }
+
+  function rpAreasData(){
+    var map = { asset: [], care: [], life: [], legal: [] };
+
+    listItems('asset.').forEach(function(a){
+      map.asset.push({
+        id: 'asset:' + a._key, tag: (a.kind || '기타') + (a.sample ? ' · 예시' : ''), sample: !!a.sample,
+        title: a.name || '이름 없는 자산',
+        meta: [['대략적 비중', a.share || '-'], ['전달하고 싶은 사람', a.to || '-']],
+        body: a.memo || ''
+      });
+    });
+
+    listItems('person.').forEach(function(p){
+      map.care.push({
+        id: 'person:' + p._key, tag: '소중한 사람' + (p.relation ? ' · ' + p.relation : '') + (p.sample ? ' · 예시' : ''), sample: !!p.sample,
+        title: p.name || '이름 없는 사람',
+        meta: p.phone ? [['연락처', p.phone]] : [],
+        body: p.note || ''
+      });
+    });
+    listItems('pet.').forEach(function(p){
+      map.care.push({
+        id: 'pet:' + p._key, tag: '반려동물 · ' + (p.species || '기타') + (p.sample ? ' · 예시' : ''), sample: !!p.sample,
+        title: p.name || '이름 없는 반려동물',
+        meta: [['돌봄인', p.caretaker || '-'], ['돌봄비 의향', (p.cost || '-') + (p.costMemo ? ' · ' + p.costMemo : '')]],
+        body: p.note ? '특이사항: ' + p.note : ''
+      });
+    });
+
+    [['story.letter', '못다 한 이야기 · 편지'], ['story.business', '사업 · 영업 비밀 · 거래처 인수인계'], ['story.mystory', '나만의 스토리 · 삶의 기록']].forEach(function(d){
+      var v = rpTxt(d[0]);
+      if (v) map.life.push({ id: d[0], tag: '이야기 · 영업 비밀', title: d[1], meta: [], body: v });
+    });
+    var method = lsGet('funeral.method', '');
+    if (method) map.life.push({ id: 'funeral.method', tag: '장례 희망', title: '장례 방식 희망', meta: [], body: RP_METHOD_LABELS[method] || method });
+    [['funeral.memo', '장례 희망', '장례·추모에 바라는 점'],
+     ['digital.phoneNote', '디지털 정리', '휴대폰 처리 의향'],
+     ['digital.snsNote', '디지털 정리', 'SNS·온라인 계정 처리 의향'],
+     ['belongings.memo', '유품 정리', '유품 정리 요청 메모']].forEach(function(d){
+      var v = rpTxt(d[0]);
+      if (v) map.life.push({ id: d[0], tag: d[1], title: d[2], meta: [], body: v });
+    });
+
+    var storage = rpTxt('will.handwritten.storageMemo');
+    if (storage) map.legal.push({ id: 'will.handwritten.storageMemo', tag: '자필 유언장', title: '자필증서 유언장 원본 보관 위치', meta: [], body: storage });
+    var hwDone = WILL_HW_KEYS.filter(function(k){ return lsGet(k, '') === '1'; });
+    if (hwDone.length) {
+      map.legal.push({
+        id: 'will.handwritten', tag: '자필 유언 준비',
+        title: '자필증서 유언 5요소 중 ' + hwDone.length + '가지 확인',
+        meta: [], body: hwDone.map(function(k){ return RP_WILL_HW_LABELS[k]; }).join(' · ')
+      });
+    }
+    var audioBits = [];
+    if (rpTxt('will.audio.name')) audioBits.push('유언자 ' + rpTxt('will.audio.name'));
+    if (rpTxt('will.audio.witness')) audioBits.push('증인 ' + rpTxt('will.audio.witness'));
+    if (rpTxt('will.audio.date')) audioBits.push(koDateLabel(rpTxt('will.audio.date')) || rpTxt('will.audio.date'));
+    var auDone = WILL_AUDIO_KEYS.filter(function(k){ return lsGet(k, '') === '1'; });
+    if (audioBits.length || auDone.length) {
+      var audioBody = audioBits.join(' · ');
+      if (auDone.length) audioBody += (audioBody ? ' | ' : '') + auDone.map(function(k){ return RP_WILL_AUDIO_LABELS[k]; }).join(' · ');
+      map.legal.push({
+        id: 'will.audio', tag: '영상·녹음 유언',
+        title: '영상·녹음 유언 대본 정보',
+        meta: [['준비 체크', auDone.length + ' / 5']],
+        body: audioBody
+      });
+    }
+    listItems('request.').forEach(function(r){
+      var t = REQ_TYPES[r.type] || { label: '전문가 상담' };
+      map.legal.push({
+        id: 'request:' + r._key, tag: '전문가 연결', title: t.label,
+        meta: [['접수번호', r.no || '-'], ['신청자', (r.name || '') + (r.phone ? ' · ' + r.phone : '')]],
+        body: r.memo || ''
+      });
+    });
+    var ms = getMembership();
+    if (ms) {
+      map.legal.push({
+        id: 'membership', tag: '멤버십', title: '도깨비 팀 전담 멤버십 이용 중',
+        meta: [['결제 수단', (ms.methodLabel || '-') + (ms.cardLast4 ? ' (끝 ' + ms.cardLast4 + ')' : '')], ['다음 결제 예정일', ms.nextBillingAt || '-']],
+        body: '유고 시 도깨비 팀이 직접 확인·연락·전달·상황 정리를 대행합니다.'
+      });
+    }
+    return map;
+  }
+
+  function rpRecipients(){
+    var list = listRecipients();
+    if (list.length) {
+      return list.map(function(r){
+        var areas = recipientAreas(r);
+        return {
+          key: r._key, name: r.name, priority: r.priority === '2' ? '2순위' : '1순위',
+          relation: r.relation || '', phone: r.phone || '', email: r.email || '',
+          triggers: r.triggers || [], areas: areas,
+          allAreas: (r.areaMode === 'all') || areas.length === AREA_IDS.length,
+          complete: recipientComplete(r), legacy: false
+        };
+      });
+    }
+    var legacy = legacyContact();
+    if (legacy.name) {
+      return [{
+        key: 'legacy', name: legacy.name, priority: '1순위', relation: legacy.relation,
+        phone: legacy.phone, email: '', triggers: [], areas: AREA_IDS.slice(),
+        allAreas: true, complete: false, legacy: true
+      }];
+    }
+    return [];
+  }
+
+  function rpAreaMeta(id){
+    for (var i = 0; i < AREAS.length; i++) if (AREAS[i].id === id) return AREAS[i];
+    return null;
+  }
+  function rpAreaAccent(id){
+    return id === 'asset' ? 'sky' : id === 'care' ? 'rose' : id === 'life' ? 'violet' : 'coral';
+  }
+  function rpItemsInAreas(data, areas){
+    var out = [];
+    (areas || []).forEach(function(a){ (data[a] || []).forEach(function(it){ out.push(it); }); });
+    return out;
+  }
+  function rpRecItems(rec, data){ return rpItemsInAreas(data, rec.areas); }
+  function rpCount(items){
+    var done = 0;
+    items.forEach(function(it){ if (rpChecked(it.id)) done++; });
+    return { done: done, total: items.length };
+  }
+  function rpRecTriggerText(r){
+    return (r.triggers || []).length ? shortJoin(TRIGGERS, r.triggers) : '미설정';
+  }
+
+  function rpItemHtml(it){
+    var on = rpChecked(it.id);
+    return '<article class="rp-item' + (on ? ' is-done' : '') + '">' +
+      '<div class="rp-item-top">' +
+        '<span class="rp-tag' + (it.sample ? ' is-sample' : '') + '">' + esc(it.tag || '기록') + '</span>' +
+        '<button class="rp-check" type="button" data-rp-check="' + esc(it.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(it.title) + ' 확인 완료">확인 완료</button>' +
+      '</div>' +
+      '<h4 class="rp-item-title">' + esc(it.title) + '</h4>' +
+      (it.meta && it.meta.length
+        ? '<dl class="rp-meta">' + it.meta.map(function(m){ return '<div><dt>' + esc(m[0]) + '</dt><dd>' + esc(m[1]) + '</dd></div>'; }).join('') + '</dl>'
+        : '') +
+      (it.body ? '<p class="rp-body">' + esc(it.body) + '</p>' : '') +
+    '</article>';
+  }
+
+  function rpEmptyHtml(msg, desc, tab){
+    return '<div class="rp-empty">' +
+      '<p class="rp-empty-title">' + esc(msg) + '</p>' +
+      '<p class="rp-empty-desc">' + esc(desc) + '</p>' +
+      '<button class="btn btn-primary btn-sm" type="button" data-rp-goto="' + esc(tab || 'recipient') + '">기록하러 가기 →</button>' +
+    '</div>';
+  }
+
+  function rpScenarioInfo(){
+    var alertDays = getAlertDays();
+    var st = checkinStats();
+    var lastDate = null;
+    Object.keys(st.set).sort().forEach(function(d){ lastDate = d; });
+    var daysSince = 0;
+    if (lastDate) {
+      var p = lastDate.split('-');
+      var lastD = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+      var todayD = new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate());
+      daysSince = Math.max(0, Math.round((todayD - lastD) / 86400000));
+    }
+    var ms = getMembership();
+    return {
+      alertDays: alertDays,
+      daysSince: daysSince,
+      todayDone: st.todayDone,
+      membership: ms,
+      step1Sub: (lastDate ? '마지막 도장 ' + koDateLabel(lastDate) + (st.todayDone ? ' (오늘)' : ' · ' + daysSince + '일째 미응답') : '아직 도장 기록이 없어요') + ' · 미응답 기준 ' + alertDays + '일'
+    };
+  }
+
+  function rpRecViewHtml(data, recs){
+    if (!recs.length) {
+      return '<section class="rp-card">' +
+        '<div class="rp-empty">' +
+          '<p class="rp-empty-title">아직 등록된 지정인이 없어요</p>' +
+          '<p class="rp-empty-desc">지정인을 등록하면 맡은 영역의 저장 내용이 이곳에 지정인별로 정리되어 전달됩니다.</p>' +
+          '<button class="btn btn-primary btn-sm" type="button" data-rp-goto="recipient">지정인 등록하러 가기 →</button>' +
+        '</div>' +
+        rpAreaGroupsHtml(data, []) +
+      '</section>';
+    }
+    var html = '';
+    recs.forEach(function(r){
+      var items = rpRecItems(r, data);
+      var cnt = rpCount(items);
+      var areasHtml = '';
+      if (!r.areas.length) {
+        areasHtml = '<div class="rp-area"><div class="rp-empty"><p class="rp-empty-title">맡은 영역이 아직 없어요</p><p class="rp-empty-desc">지정인 등록 절차의 3단계에서 이 지정인에게 전달할 영역을 골라 주세요.</p><button class="btn btn-primary btn-sm" type="button" data-rp-goto="recipient">지정인 설정하러 가기 →</button></div></div>';
+      } else {
+        r.areas.forEach(function(a){
+          areasHtml += rpAreaBlockHtml(a, data[a] || [], 'rp-area');
+        });
+      }
+      html += '<section class="rp-card" aria-label="' + esc(r.name) + ' 지정인 전달 내용">' +
+        '<div class="rp-card-head">' +
+          '<div class="rp-who">' +
+            '<span class="rp-prio">' + esc(r.priority) + '</span>' +
+            '<p class="rp-name">' + esc(r.name) + (r.relation ? '<span class="rp-rel">' + esc(r.relation) + '</span>' : '') + '</p>' +
+            '<p class="rp-line">' + (r.phone ? '휴대폰 ' + esc(r.phone) : '휴대폰 미등록') + (r.email ? ' · 이메일 ' + esc(r.email) : '') + '</p>' +
+            '<p class="rp-line">발동 조건: ' + esc(rpRecTriggerText(r)) + '</p>' +
+            '<div class="rp-chips">' + (r.allAreas ? '<span class="rp-chip is-all">전체 통합 전달 · 4개 영역</span>' : '') + r.areas.map(function(a){ var d = rpAreaMeta(a); return '<span class="rp-chip">' + esc(d ? d.short : a) + '</span>'; }).join('') + '</div>' +
+            '<p class="rp-mini-progress">도깨비 팀 확인 완료 ' + cnt.done + ' / ' + cnt.total + '항목</p>' +
+          '</div>' +
+          '<div class="rp-card-acts"><button class="btn btn-line btn-sm" type="button" data-rp-copy="rec:' + esc(r.key) + '">📋 이 지정인 전달문 복사</button></div>' +
+        '</div>' +
+        (r.legacy ? '<p class="rp-note">기존 비상 연락처로 등록된 지정인이에요. 지정인 등록 절차를 마치면 발동 조건과 맡은 영역이 정해집니다.</p>' : '') +
+        areasHtml +
+      '</section>';
+    });
+    return html;
+  }
+
+  function rpAreaBlockHtml(a, areaItems, wrapCls){
+    var def = rpAreaMeta(a) || { short: a, label: a, desc: '' };
+    var ac = rpCount(areaItems);
+    return '<div class="' + wrapCls + '" style="--acc:var(--sec-' + rpAreaAccent(a) + ')">' +
+      '<div class="rp-area-head"><span class="rp-area-name">' + esc(def.short || def.label) + '</span><span class="rp-area-count">' + areaItems.length + '건 · 확인 ' + ac.done + '</span></div>' +
+      (areaItems.length ? '<div class="rp-items">' + areaItems.map(rpItemHtml).join('') + '</div>' : rpEmptyHtml('이 영역에 저장된 기록이 없어요', '지금 저장하면 유고 시 이 영역의 지정인에게 전달되는 내용으로 바로 정리됩니다.', def.tab || a)) +
+    '</div>';
+  }
+
+  function rpAreaGroupsHtml(data, recs){
+    var total = 0;
+    AREA_IDS.forEach(function(a){ total += (data[a] || []).length; });
+    if (!total) {
+      return '<div class="rp-area"><div class="rp-empty"><p class="rp-empty-title">아직 저장된 기록이 없어요</p><p class="rp-empty-desc">자산·보험, 사람·반려동물, 이야기·영업 비밀, 유언 정보를 저장하면 이곳에 정리됩니다.</p><button class="btn btn-primary btn-sm" type="button" data-rp-goto="asset">기록하러 가기 →</button></div></div>';
+    }
+    var html = '';
+    AREA_IDS.forEach(function(a){ html += rpAreaBlockHtml(a, data[a] || [], 'rp-area'); });
+    return html;
+  }
+
+  function rpAreaViewHtml(data, recs){
+    var html = '';
+    AREA_IDS.forEach(function(a){
+      var def = rpAreaMeta(a) || { short: a, desc: '' };
+      var items = data[a] || [];
+      var cnt = rpCount(items);
+      var people = recs.filter(function(r){ return r.areas.indexOf(a) >= 0; });
+      html += '<section class="rp-card is-area" style="--acc:var(--sec-' + rpAreaAccent(a) + ')" aria-label="' + esc(def.short) + ' 영역">' +
+        '<div class="rp-card-head">' +
+          '<div class="rp-who">' +
+            '<p class="rp-name">' + esc(def.short) + '</p>' +
+            '<p class="rp-line">' + esc(def.desc || '') + '</p>' +
+            '<div class="rp-chips">' + (people.length ? people.map(function(r){ return '<span class="rp-chip' + (r.priority === '1순위' ? ' is-all' : '') + '">' + esc(r.name) + ' · ' + esc(r.priority) + '</span>'; }).join('') : '<span class="rp-chip">지정인 미배정</span>') + '</div>' +
+            '<p class="rp-mini-progress">저장 ' + items.length + '건 · 도깨비 팀 확인 ' + cnt.done + ' / ' + cnt.total + '</p>' +
+          '</div>' +
+          '<div class="rp-card-acts"><button class="btn btn-line btn-sm" type="button" data-rp-copy="area:' + a + '">📋 이 영역 전달문 복사</button></div>' +
+        '</div>' +
+        (items.length ? '<div class="rp-items">' + items.map(rpItemHtml).join('') + '</div>' : rpEmptyHtml('이 영역에 저장된 기록이 없어요', '지금 저장하면 유고 시 이 영역의 지정인에게 전달됩니다.', def.tab || a)) +
+        (!people.length && items.length ? '<p class="rp-note">이 영역을 맡은 지정인이 아직 없어요. 지정인 등록 3단계에서 이 영역을 배정해 주세요.</p>' : '') +
+      '</section>';
+    });
+    return html;
+  }
+
+  function rpModalHtml(){
+    var data = rpAreasData();
+    var recs = rpRecipients();
+    var sc = rpScenarioInfo();
+    var now = new Date();
+    var issued = now.getFullYear() + '.' + pad2(now.getMonth() + 1) + '.' + pad2(now.getDate()) + ' ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+    var u = getUser();
+
+    var seen = {};
+    var allItems = [];
+    function addAll(list){ list.forEach(function(it){ if (!seen[it.id]) { seen[it.id] = 1; allItems.push(it); } }); }
+    if (recs.length) recs.forEach(function(r){ addAll(rpRecItems(r, data)); });
+    else AREA_IDS.forEach(function(a){ addAll(data[a] || []); });
+    var allCnt = rpCount(allItems);
+    var pct = allCnt.total ? Math.round(allCnt.done / allCnt.total * 100) : 0;
+
+    return '<h2 id="modalTitle" class="modal-title">유고 시 전달 리포트 확인함</h2>' +
+      '<p class="modal-sub">저장된 모든 기록을 <b>도깨비 팀(관리자)</b>이 1차 확인하고 <b>지정인</b>에게 전달하는 최종 확인 화면이에요. 지금 저장된 내용을 실시간으로 불러왔습니다. <b>(시연)</b></p>' +
+
+      '<section class="rp-scenario" aria-label="시나리오 상태">' +
+        '<div class="rp-scenario-head">' +
+          '<span class="rp-scenario-title">시나리오 상태</span>' +
+          '<span class="rp-plan-pill' + (sc.membership ? '' : ' is-free') + '">' + (sc.membership ? '도깨비 팀 전담 멤버십' : '기본 무료 플랜') + '</span>' +
+        '</div>' +
+        '<ol class="rp-flow">' +
+          '<li class="rp-step"><span class="rp-step-num" aria-hidden="true">1</span><div class="rp-step-body"><p class="rp-step-title">안부 미응답 (' + sc.alertDays + '일 기준)<span class="rp-step-badge">확인</span></p><p class="rp-step-sub">' + esc(sc.step1Sub) + '</p></div></li>' +
+          '<li class="rp-step"><span class="rp-step-num" aria-hidden="true">2</span><div class="rp-step-body"><p class="rp-step-title">사망·유고 확인 완료<span class="rp-step-badge">확인</span></p><p class="rp-step-sub">지정인·공적 절차와 함께 확인 (시연 화면)</p></div></li>' +
+          '<li class="rp-step is-current"><span class="rp-step-num" aria-hidden="true">3</span><div class="rp-step-body"><p class="rp-step-title">도깨비 팀 1차 확인 및 지정인 전달 준비<span class="rp-step-badge">현재 단계</span></p><p class="rp-step-sub">' + (sc.membership ? '도깨비 팀이 직접 확인·연락·전달' : '앱 자체 시스템으로 지정인에게 전달') + ' · 확인 ' + allCnt.done + ' / ' + allCnt.total + '항목</p></div></li>' +
+        '</ol>' +
+        '<p class="rp-note">발급 ' + esc(issued) + ' · 이용자 ' + esc(u ? u.name : '미가입(체험)') + ' · 열람: 도깨비 팀(관리자) 1차 확인 / 지정인 전달용</p>' +
+      '</section>' +
+
+      '<div class="rp-toolbar">' +
+        '<div class="rp-progress-box"><span>도깨비 팀 확인 완료 <b>' + allCnt.done + ' / ' + allCnt.total + '</b>항목' + (allCnt.total ? ' (' + pct + '%)' : '') + '</span><div class="rp-progress-bar"><span style="width:' + pct + '%"></span></div></div>' +
+        '<button class="btn btn-primary rp-copy-all" type="button" data-rp-copy="all">📋 전달 리포트 텍스트 복사</button>' +
+      '</div>' +
+
+      '<div class="rp-tabs" role="tablist" aria-label="전달 내용 분류">' +
+        '<button class="rp-tab" type="button" role="tab" aria-selected="' + (rpState.view === 'recipient' ? 'true' : 'false') + '" data-rp-view="recipient">👤 지정인별' + (recs.length ? ' (' + recs.length + '명)' : '') + '</button>' +
+        '<button class="rp-tab" type="button" role="tab" aria-selected="' + (rpState.view === 'area' ? 'true' : 'false') + '" data-rp-view="area">🗂 영역별 (4개)</button>' +
+      '</div>' +
+
+      '<div class="rp-content">' + (rpState.view === 'area' ? rpAreaViewHtml(data, recs) : rpRecViewHtml(data, recs)) + '</div>' +
+      '<details class="more rp-text-box" id="rpTextBox">' +
+        '<summary>전달문 텍스트 직접 보기 · 길게 눌러 복사</summary>' +
+        '<textarea class="rp-text-area" id="rpTextArea" readonly rows="12" aria-label="전달 리포트 텍스트">' + esc(rpBuildReportText('all')) + '</textarea>' +
+        '<p class="rp-note">복사 버튼이 동작하지 않는 화면(일부 휴대폰 앱)에서는 위 텍스트를 길게 눌러 전체 선택 후 복사해 주세요.</p>' +
+      '</details>' +
+      '<p class="rp-note">※ 이 화면은 시연·검토용으로, 입력한 내용은 서버가 아닌 이 브라우저(로컬 저장소)에만 보관되며 실제 알림·전달은 발송되지 않아요.</p>';
+  }
+
+  function rpItemText(it){
+    var mark = rpChecked(it.id) ? '[✓ 확인 완료]' : '[ 미확인 ]';
+    var s = mark + ' ' + it.title;
+    if (it.tag) s += ' (' + it.tag + ')';
+    if (it.meta && it.meta.length) s += ' — ' + it.meta.map(function(m){ return m[0] + ': ' + m[1]; }).join(' / ');
+    if (it.body) s += '\n      ' + it.body.replace(/\n/g, '\n      ');
+    return s;
+  }
+  function rpHeaderLines(){
+    var sc = rpScenarioInfo();
+    var u = getUser();
+    var now = new Date();
+    return [
+      '[다온노트 유고 시 전달 리포트 · 시연]',
+      '발급 시각: ' + now.getFullYear() + '.' + pad2(now.getMonth() + 1) + '.' + pad2(now.getDate()) + ' ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes()),
+      '이용자: ' + (u ? u.name : '미가입(체험)'),
+      '플랜: ' + (sc.membership ? '도깨비 팀 전담 멤버십 (월 10,000원)' : '기본 무료 (앱 자체 시스템 전달)'),
+      '상태: 안부 미응답(' + sc.alertDays + '일) → 사망·유고 확인 완료 → 도깨비 팀 1차 확인 및 지정인 전달 준비',
+      '열람: 도깨비 팀(관리자) 1차 확인 · 지정인 전달용',
+      ''
+    ];
+  }
+  function rpRecBlocks(r, data){
+    var lines = [];
+    var items = rpRecItems(r, data);
+    var cnt = rpCount(items);
+    lines.push('■ 지정인: ' + r.name + ' (' + r.priority + (r.relation ? ' · ' + r.relation : '') + ')');
+    if (r.phone) lines.push('  연락처: ' + r.phone + (r.email ? ' / ' + r.email : ''));
+    lines.push('  발동 조건: ' + rpRecTriggerText(r));
+    lines.push('  맡은 영역: ' + (r.allAreas ? '전체 통합 전달 (4개 영역)' : r.areas.map(function(a){ var d = rpAreaMeta(a); return d ? d.short : a; }).join(', ') || '미설정'));
+    lines.push('  도깨비 팀 확인: ' + cnt.done + ' / ' + cnt.total + '항목');
+    lines.push('');
+    if (!r.areas.length) {
+      lines.push('  (맡은 영역이 아직 설정되지 않았습니다)');
+      lines.push('');
+    }
+    r.areas.forEach(function(a){
+      var def = rpAreaMeta(a) || { short: a };
+      var areaItems = data[a] || [];
+      var ac = rpCount(areaItems);
+      lines.push('  [' + def.short + '] ' + areaItems.length + '건 (확인 ' + ac.done + '/' + ac.total + ')');
+      if (!areaItems.length) lines.push('   · 저장된 항목이 없습니다.');
+      areaItems.forEach(function(it){ lines.push('   ' + rpItemText(it)); });
+      lines.push('');
+    });
+    return lines;
+  }
+  function rpAreaBlocks(a, data, recs){
+    var def = rpAreaMeta(a) || { short: a };
+    var items = data[a] || [];
+    var cnt = rpCount(items);
+    var people = recs.filter(function(r){ return r.areas.indexOf(a) >= 0; });
+    var lines = [];
+    lines.push('■ 영역: ' + def.short + (def.desc ? ' (' + def.desc + ')' : ''));
+    lines.push('  전달 지정인: ' + (people.length ? people.map(function(r){ return r.name + '(' + r.priority + ')'; }).join(', ') : '미배정'));
+    lines.push('  저장 ' + items.length + '건 · 도깨비 팀 확인 ' + cnt.done + ' / ' + cnt.total + '항목');
+    lines.push('');
+    if (!items.length) lines.push('  · 저장된 항목이 없습니다.');
+    items.forEach(function(it){ lines.push('  ' + rpItemText(it)); });
+    lines.push('');
+    return lines;
+  }
+  function rpBuildReportText(kind){
+    var data = rpAreasData();
+    var recs = rpRecipients();
+    var lines = rpHeaderLines();
+    if (!kind || kind === 'all') {
+      lines.push('==================================================');
+      if (recs.length) {
+        recs.forEach(function(r){ lines = lines.concat(rpRecBlocks(r, data)); });
+      } else {
+        lines.push('아직 등록된 지정인이 없어 저장된 기록을 영역별로 정리했습니다.');
+        lines.push('');
+        AREA_IDS.forEach(function(a){ lines = lines.concat(rpAreaBlocks(a, data, recs)); });
+      }
+    } else if (kind.indexOf('rec:') === 0) {
+      var key = kind.slice(4);
+      var rec = recs.filter(function(r){ return r.key === key; })[0];
+      if (rec) lines = lines.concat(rpRecBlocks(rec, data));
+    } else if (kind.indexOf('area:') === 0) {
+      lines = lines.concat(rpAreaBlocks(kind.slice(5), data, recs));
+    }
+    lines.push('※ 본 리포트는 다온노트 시연 화면에서 로컬 저장 내용으로 생성한 미리보기입니다.');
+    return lines.join('\n');
+  }
+  function rpOpenTextBox(text){
+    var d = $('rpTextBox'), ta = $('rpTextArea');
+    if (!d || !ta) return;
+    ta.value = text;
+    d.open = true;
+    try { ta.focus({ preventScroll: true }); ta.select(); ta.setSelectionRange(0, text.length); } catch (e) {}
+    if (d.scrollIntoView) d.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  function rpCopyText(kind){
+    var text = rpBuildReportText(kind);
+    var ok = '전달 리포트 텍스트를 복사했어요.';
+    var ta = $('rpTextArea');
+    if (ta) ta.value = text;
+    function done(){ toast(ok); }
+    function fallback(){
+      try {
+        var tmp = document.createElement('textarea');
+        tmp.value = text; tmp.setAttribute('readonly', '');
+        tmp.style.position = 'fixed'; tmp.style.left = '-9999px'; tmp.style.top = '0';
+        document.body.appendChild(tmp); tmp.select(); tmp.setSelectionRange(0, text.length);
+        var okExec = document.execCommand('copy');
+        document.body.removeChild(tmp);
+        if (okExec) { done(); return; }
+      } catch (e) {}
+      rpOpenTextBox(text);
+      toast('이 화면에서는 자동 복사가 안 돼요. 펼쳐진 텍스트를 길게 눌러 복사해 주세요.');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+    } else fallback();
+  }
+
+  function rpRenderModal(){
+    var body = $('modalBody');
+    if (!body) return;
+    body.innerHTML = rpModalHtml();
+  }
+  function openReportModal(){
+    rpState.view = 'recipient';
+    openModal(rpModalHtml(), { wide: true });
+  }
+  function rpGotoTab(tabName){
+    if (TAB_NAMES.indexOf(tabName) < 0) tabName = 'asset';
+    closeModal();
+    activateTab(tabName);
+    setTimeout(function(){
+      var el = $('panel-' + tabName) || $('tab-' + tabName);
+      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 90);
+  }
+  if (modalBody){
+    modalBody.addEventListener('click', function(e){
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var vbtn = t.closest('[data-rp-view]');
+      if (vbtn) {
+        rpState.view = (vbtn.dataset.rpView === 'area') ? 'area' : 'recipient';
+        var keep = modalSheet.scrollTop;
+        rpRenderModal();
+        modalSheet.scrollTop = keep;
+        return;
+      }
+      var chk = t.closest('[data-rp-check]');
+      if (chk) {
+        var id = chk.dataset.rpCheck;
+        var nowOn = !rpChecked(id);
+        if (nowOn) lsSet('report.check.' + id, '1'); else lsDel('report.check.' + id);
+        var top = modalSheet.scrollTop;
+        rpRenderModal();
+        modalSheet.scrollTop = top;
+        var again = modalBody.querySelector('[data-rp-check="' + id + '"]');
+        if (again) again.focus({ preventScroll: true });
+        toast(nowOn ? '확인 완료로 표시했어요.' : '확인 완료를 해제했어요.');
+        return;
+      }
+      var cp = t.closest('[data-rp-copy]');
+      if (cp) { rpCopyText(cp.dataset.rpCopy); return; }
+      var go = t.closest('[data-rp-goto]');
+      if (go) { rpGotoTab(go.dataset.rpGoto || 'asset'); return; }
+    });
+  }
+
+  /* ============================================================
      공통 클릭 위임
      ============================================================ */
   document.addEventListener('click', function(e){
@@ -5836,6 +6726,7 @@ h4.section-title,
     var key = btn.dataset.key || '';
 
     if (act === 'open-delivery') { openDeliveryModal(); }
+    else if (act === 'open-report') { openReportModal(); }
     else if (act === 'goto-recipient') { activateTab('recipient'); openRegistrationArea(); }
     else if (act === 'add-recipient') { gotoRecipientTab(); openRecipientWizard(null); }
     else if (act === 'assign-area') { gotoRecipientTab(); openRecipientWizard(null, btn.dataset.area || ''); }
