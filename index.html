@@ -1345,6 +1345,189 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
 }
+
+/* ============================================================
+   2026-12-19 피드백 반영 — 요란함 제거 · 글씨 가독성 강화
+   ① 별빛·글로우·쉬머·빛 스침을 절제한 차분한 수준으로 낮춘다.
+   ② 글씨가 들어가는 모든 카드·섹션·안내 블록에 불투명한 짙은 배경
+      (#13161D 계열)과 밝은 본문 글씨(#F5F7FA / #DCE2EC)를 준다.
+   ③ 첫 화면 최상단 인트로 영상 프레임.
+   ============================================================ */
+:root{
+  --bg:#0B0D12;
+  --bg-2:#12151C;
+  --panel:#13161D;
+  --item-bg:#181D27;
+  --input-bg:#0E1117;
+  --ivory:#F7F9FC;
+  --ink:#F5F7FA;
+  --ink-2:#DCE2EC;
+  --ink-3:#B3BBC8;
+  --placeholder:#98A1AF;
+  --danger:#FFB4A0;
+}
+body{color:var(--ink)}
+
+/* ---------- 배경: 별가루·빛무리 절제 ---------- */
+.desk{
+  background:
+    radial-gradient(900px 620px at 86% -6%, rgba(214,179,106,.05), transparent 66%),
+    radial-gradient(760px 540px at -8% 40%, rgba(214,179,106,.022), transparent 70%),
+    var(--bg);
+}
+.desk::after{opacity:.16}
+.cover{
+  background:linear-gradient(180deg,#07090E 0%, #0C0F16 46%, #0B0D12 100%);
+}
+.cover::before{border-color:rgba(214,179,106,.10)}
+.brand{text-shadow:none}
+.cover-tag em,.cover-core em,.cover-promise-text em,.delivery-title em,.cta-promise em{text-shadow:none}
+.emblem{filter:none}
+
+/* ---------- 첫 화면 인트로 영상 ---------- */
+.intro-film{
+  margin:14px 4px 0;padding:11px 10px 12px;border-radius:18px;
+  background:#090B10;border:1px solid rgba(235,211,153,.52);
+  box-shadow:0 14px 28px rgba(0,0,0,.45);text-align:center;
+}
+.intro-film-kicker{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin:2px 0 9px;font-size:12px;font-weight:700;letter-spacing:.03em;
+  color:var(--gold-2);line-height:1.4;
+}
+.intro-film-kicker::before,.intro-film-kicker::after{
+  content:"";width:22px;height:1px;background:rgba(235,211,153,.5);flex:none;
+}
+.intro-video{
+  display:block;width:auto;max-width:100%;height:auto;
+  max-height:460px;aspect-ratio:9 / 16;object-fit:contain;
+  margin:0 auto;border-radius:13px;background:#000;
+  border:1px solid rgba(214,179,106,.38);
+}
+.intro-caption{
+  margin:10px 2px 0;font-size:13.5px;font-weight:700;line-height:1.55;
+  color:var(--ivory);word-break:keep-all;
+}
+.intro-caption b{color:var(--gold-2)}
+@media (max-width:380px){ .intro-video{max-height:400px} }
+
+/* ---------- 표지 첫 화면: 고대비 다크 배경 블록 ---------- */
+.cover-promise{
+  background:#12161E;
+  border:1px solid rgba(235,211,153,.58);
+  box-shadow:0 10px 22px rgba(0,0,0,.38);
+}
+.cover-promise::before{display:none}
+.cover-promise-text{text-shadow:none;color:var(--ivory)}
+.cover-core{
+  background:#12161E;border:1px solid var(--hair-2);border-radius:15px;
+  margin:12px 4px 0;padding:12px 14px;text-shadow:none;
+}
+.cover-desc{
+  background:#12161E;border:1px solid var(--hair-2);border-radius:12px;
+  margin:8px 4px 0;padding:8px 12px;color:var(--ink-2);opacity:1;letter-spacing:.02em;
+}
+.cover-guide{background:#12161E;border-color:rgba(214,179,106,.45)}
+.recipient-badge{background:#12161E;border-color:rgba(214,179,106,.45)}
+.recipient-badge.is-empty{
+  background:#161C28;border-color:var(--gold-2);color:var(--ivory);box-shadow:none;
+}
+.recipient-badge.is-empty .rb-dot{animation:none;box-shadow:0 0 0 4px rgba(235,211,153,.16)}
+.plan-badge{background:#12161E;border-color:rgba(214,179,106,.45)}
+.sound-toggle{background:#12161E}
+.cover-dokkaebi{background:#141926;border-color:rgba(235,211,153,.42)}
+
+/* ---------- 카드·섹션: 불투명 짙은 배경 ---------- */
+.checkin-card{background:#13161D;border-color:var(--hair);box-shadow:0 10px 22px rgba(0,0,0,.36)}
+.stamp-btn{box-shadow:inset 0 0 0 5px rgba(214,179,106,.06), 0 8px 18px rgba(0,0,0,.45)}
+.stamp-btn:not(.is-done)::after{animation:none;opacity:.28}
+.card{background:#13161D;border-color:var(--hair);box-shadow:0 10px 22px rgba(0,0,0,.36)}
+.page{background:#0E1117;border-color:var(--hair);box-shadow:0 10px 24px rgba(0,0,0,.36)}
+.prep{background:#11151D}
+.prep-seg.on{box-shadow:none}
+
+/* 탭 — 고른 탭도 불투명 배경 */
+.tab{background:#12161E;border-color:rgba(214,179,106,.2);color:var(--ink-2)}
+.tab[aria-selected="true"]{
+  background:#1B2130;border-color:var(--gold);color:var(--gold-2);
+  box-shadow:0 4px 10px rgba(0,0,0,.3);
+}
+.tab .tab-count{background:#0B0E14;color:var(--ink-2)}
+
+/* 핵심 CTA 「지정인 등록」 — 빛 번짐·쉬머를 줄인 단정한 골드 3D */
+.tabs .tab.tab-primary,
+.tabs .tab.tab-primary[aria-selected="true"]{
+  background:linear-gradient(180deg,#F6E7B8 0%,#E9CE8C 26%,#D8B46A 58%,#BE9650 84%,#A77F3B 100%);
+  border:1px solid #F1DFA9;color:#1A1204;
+  box-shadow:
+    inset 0 1px 0 rgba(255,253,244,.9),
+    inset 0 -4px 0 rgba(122,86,28,.42),
+    0 3px 0 #7C5A22,
+    0 6px 12px rgba(0,0,0,.42);
+}
+.tabs .tab.tab-primary::before{display:none}
+.tabs .tab.tab-primary.is-flash{filter:brightness(1.05)}
+.tabs .tab.tab-primary.is-flash::before{display:none}
+.tabs .tab.tab-primary:active{
+  box-shadow:
+    inset 0 1px 0 rgba(255,253,244,.85),
+    inset 0 3px 8px rgba(94,64,16,.36),
+    0 1px 0 #7C5A22,
+    0 3px 8px rgba(0,0,0,.45);
+}
+
+.cta-promise{
+  background:#12161E;border-color:rgba(235,211,153,.45);text-shadow:none;
+  box-shadow:none;
+}
+
+.delivery{background:#13161D;border-color:rgba(214,179,106,.42);box-shadow:0 10px 22px rgba(0,0,0,.3)}
+.delivery-step{background:#181D27;border-color:rgba(214,179,106,.2)}
+.assign-board{background:#13161D;border-color:var(--hair-2)}
+.assign-row{background:#181D27;border-color:rgba(214,179,106,.2)}
+.rcard{background:#181D27}
+.rcard.is-primary{background:#1B2231;border-color:var(--gold-dim)}
+.rcard.is-legacy{border-style:dashed}
+.item{background:#181D27}
+.partners{background:#13161D;border-color:var(--gold-dim)}
+.partner-card{background:#181D27}
+.partners-lead{background:#1B2231}
+.dokkaebi{background:#141A25;border-color:rgba(235,211,153,.42)}
+.notice{background:#161C27}
+.empty{background:#10141B}
+.sample-bar{background:#161C27}
+.contact-empty{background:#11151D}
+.contact-card{background:#1B2231}
+.will-card{background:#13161D}
+.will-script{background:#11151D}
+.will-bridge{background:#13161D}
+.law-box{background:#13161D}
+.plan{background:#13161D}
+.plan.is-current{box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.points-membership{background:#13161D}
+.points-panel{background:#11151D}
+.quiz-explain{background:#161C27}
+.expert-box{background:#13161D}
+.cmp{background:#181D27}
+.cmp.is-main{background:#1B2231}
+.quiz-opt.is-correct{box-shadow:none}
+.points-item{background:#161B24}
+
+/* 지정인 등록 절차·완료 카드 */
+.rstep{background:#13161D;box-shadow:0 10px 22px rgba(0,0,0,.3)}
+.rstep-dots li{background:#181D27}
+.rstep-dots li.is-current{background:#20283A}
+.rstep-dots li.is-done{background:#181D27}
+.will-check{background:#0E1117}
+.will-check.is-checked{background:#1D2535}
+.rconfirm{background:#13161D}
+.success-summary{background:#0E1117}
+
+/* 모달 */
+.modal-sheet{background:#13161D}
+
+/* 푸터 */
+.foot{color:var(--ink-3)}
 </style>
 </head>
 <body>
@@ -1397,6 +1580,16 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
           <span class="st-label">소리 켜짐</span>
         </button>
       </header>
+      <figure class="intro-film" aria-label="다온노트 도깨비 팀 인트로 영상">
+        <div class="intro-film-kicker">다온노트 · 도깨비 팀 인트로</div>
+        <video id="introVideo" class="intro-video" poster="img/intro-poster.jpg" playsinline controls preload="metadata" aria-label="혼자 사는 내가 사라진다면? — 다온노트 도깨비 팀 인트로 영상">
+          <!-- 미니앱 폴더는 mp4를 포함하지 않으므로 GitHub Pages 영상 주소를 먼저 두고, 같은 사이트에서는 상대 경로로도 한 번 더 받는다 -->
+          <source src="https://sooplus76.github.io/daon-note/video/intro.mp4" type="video/mp4">
+          <source src="video/intro.mp4" type="video/mp4">
+          이 브라우저에서는 인트로 영상을 재생할 수 없어요.
+        </video>
+        <p class="intro-caption">혼자 사는 내가 <b>갑자기 사라진다면?</b><br>내 재산은, 내 가족은, 내 강아지는 어떡하지</p>
+      </figure>
       <section class="cover-promise" aria-label="다온노트의 핵심 약속">
         <p class="cover-promise-text">갑작스럽게 <em>죽음을 맞이했을 때</em>,<br>다온노트 <em>도깨비 팀</em>이<br>지정하신 분께 <em>재산·물품·영업 비밀·못다 한 이야기</em>까지<br>모든 사항을 안전하게 전달해 드립니다</p>
       </section>
@@ -1788,7 +1981,7 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
           <div class="form-actions">
             <button class="btn btn-ghost btn-sm" type="button" id="rwPrev" hidden>← 이전 단계</button>
             <button class="btn btn-primary btn-sm" type="button" id="rwNext">다음 단계 →</button>
-            <button class="btn btn-primary btn-sm" type="submit" id="rwSubmit" data-no-sfx hidden>지정인 등록 완료</button>
+            <button class="btn btn-primary btn-sm" type="button" id="rwSubmit" data-no-sfx hidden>지정인 등록 완료</button>
             <button class="btn btn-ghost btn-sm" type="button" id="rwCancel">취소</button>
           </div>
         </form>
@@ -2475,7 +2668,7 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
     } catch (e) { return fallback === undefined ? null : fallback; }
   }
   function lsSet(key, value){
-    try { localStorage.setItem(PREFIX + key, String(value)); } catch (e) {}
+    try { localStorage.setItem(PREFIX + key, String(value)); return true; } catch (e) { return false; }
   }
   function lsDel(key){
     try { localStorage.removeItem(PREFIX + key); } catch (e) {}
@@ -2695,9 +2888,26 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
     return !!(r && (r.triggers || []).length > 0 && recipientAreas(r).length > 0);
   }
 
+  /* 휴대폰 번호 정리 — 하이픈·공백·점·괄호·국가번호(+82/82)를 숫자로 바꾼다.
+     예: "+82 10-9887-0397" → "01098870397" */
+  function phoneDigits(v){
+    var s = String(v || '').replace(/[^0-9+]/g, '');
+    if (s.indexOf('+82') === 0) s = '0' + s.slice(3);
+    else if (s.indexOf('+') === 0) s = s.slice(1);
+    s = s.replace(/[^0-9]/g, '');
+    if (s.length === 12 && s.indexOf('82') === 0) s = '0' + s.slice(2);
+    return s;
+  }
   function phoneOk(v){
-    var digits = String(v || '').replace(/[^0-9]/g, '');
-    return digits.length >= 8 && digits.length <= 11;
+    var d = phoneDigits(v);
+    return d.length >= 8 && d.length <= 11;
+  }
+  function formatPhone(v){
+    var d = phoneDigits(v);
+    if (d.length === 11) return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+    if (d.length === 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    if (d.length === 9) return d.slice(0, 2) + '-' + d.slice(2, 5) + '-' + d.slice(5);
+    return d;
   }
   function emailOk(v){
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v || '').trim());
@@ -2967,12 +3177,14 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
     var e = $('rwError');
     e.textContent = msg;
     e.hidden = false;
-    if (focusEl) focusEl.focus();
+    if (e.scrollIntoView) { try { e.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) {} }
+    if (focusEl) { try { focusEl.focus({ preventScroll: true }); } catch (err2) { focusEl.focus(); } }
   }
   function rwClearError(){ var e = $('rwError'); if (e) e.hidden = true; }
 
   function setRwStep(n){
     rwState.step = Math.max(1, Math.min(4, n));
+    if (rwState.step !== 4) rwState.submitted = false;
     document.querySelectorAll('#recipientWizard .rstep-pane').forEach(function(p){
       p.hidden = (parseInt(p.dataset.step, 10) !== rwState.step);
     });
@@ -2997,7 +3209,8 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
     if (confirmEl) confirmEl.hidden = true;
     var legacy = legacyContact();
     var editing = !!rec;
-    rwState.key = editing ? rec._key : null;
+    rwState.key = editing ? (rec._key || rec.id || null) : null;
+    rwState.submitted = false;
     var prefill = editing ? rec : null;
     if (!editing) {
       var list = listRecipients();
@@ -3051,7 +3264,7 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
       var email = $('rwEmail').value.trim();
       ['rwName', 'rwPhone', 'rwEmail'].forEach(function(id){ $(id).removeAttribute('aria-invalid'); });
       if (!name) { $('rwName').setAttribute('aria-invalid', 'true'); rwShowError('지정인 성함을 적어 주세요.', $('rwName')); return false; }
-      if (!phoneOk(phone)) { $('rwPhone').setAttribute('aria-invalid', 'true'); rwShowError('휴대폰 번호를 숫자 8~11자리로 적어 주세요. (예: 010-0000-0000)', $('rwPhone')); return false; }
+      if (!phoneOk(phone)) { $('rwPhone').setAttribute('aria-invalid', 'true'); rwShowError('휴대폰 번호를 숫자 8~11자리로 적어 주세요. (예: 010-0000-0000 · +82로 시작해도 돼요)', $('rwPhone')); return false; }
       if (email && !emailOk(email)) { $('rwEmail').setAttribute('aria-invalid', 'true'); rwShowError('이메일 형식을 확인해 주세요. (예: name@example.com)', $('rwEmail')); return false; }
       return true;
     }
@@ -3073,7 +3286,7 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
       priority: rwState.priority,
       name: $('rwName').value.trim(),
       relation: $('rwRel').value.trim(),
-      phone: $('rwPhone').value.trim(),
+      phone: formatPhone($('rwPhone').value.trim()),
       email: $('rwEmail').value.trim(),
       triggers: rwChecked('data-rw-trigger'),
       areaMode: mode,
@@ -3139,7 +3352,13 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
       createdAt: (prev && prev.createdAt) || Date.now(),
       updatedAt: Date.now()
     };
-    lsSet(key, JSON.stringify(rec));
+    var recJson = JSON.stringify(rec);
+    if (!lsSet(key, recJson) || lsGet(key) !== recJson){
+      /* 저장 공간이 막혀 있으면 성공한 척하지 않고 이유를 알려 준다 */
+      rwState.submitted = false;
+      rwShowError('이 브라우저에 저장하지 못했어요. 시크릿(비공개) 모드나 저장 공간을 확인한 뒤 다시 눌러 주세요.');
+      return;
+    }
     syncLegacyContact();
     closeRecipientWizard();
     renderRecipients();
@@ -3157,6 +3376,17 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
     activateTab('recipient');
     var target = $('tab-recipient');
     if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  /* 「지정인 등록」 진입 동선 — 등록된 지정인이 없으면 곧바로 1단계 등록 절차를 연다 */
+  function openRegistrationArea(){
+    var wf = $('recipientWizard');
+    if (wf && !wf.hidden) { scrollWizardTop(); return; }
+    if (!listRecipients().length) {
+      openRecipientWizard(null);
+    } else {
+      var box = $('recipientList');
+      if (box && box.scrollIntoView) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
   }
 
   function bindRecipientWizard(){
@@ -3182,25 +3412,36 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
       if (t && t.hasAttribute && t.hasAttribute('aria-invalid')) t.removeAttribute('aria-invalid');
       rwClearError();
     });
-    $('rwNext').addEventListener('click', function(){
+    function rwSaveOnce(){
+      if (rwState.submitted) return;               /* 연타로 두 번 저장되지 않게 */
+      rwState.submitted = true;
+      try { saveRecipient(); } catch (err) { rwState.submitted = false; throw err; }
+    }
+    function rwGoNext(){
       if (!rwValidateStep(rwState.step)) return;
+      if (rwState.step >= 4) { rwSaveOnce(); return; }
       setRwStep(rwState.step + 1);
       scrollWizardTop();
-    });
+    }
+    $('rwNext').addEventListener('click', rwGoNext);
+    $('rwSubmit').addEventListener('click', rwSaveOnce);
     $('rwPrev').addEventListener('click', function(){
       setRwStep(rwState.step - 1);
       scrollWizardTop();
     });
     $('rwCancel').addEventListener('click', closeRecipientWizard);
+    /* 휴대폰 키보드의 완료·Enter 로도 막히지 않게: 1~3단계는 다음 단계, 4단계는 저장 */
     form.addEventListener('submit', function(e){
       e.preventDefault();
-      if (rwState.step !== 4) return;
-      saveRecipient();
+      if (rwState.step >= 4) rwSaveOnce(); else rwGoNext();
     });
   }
   bindRecipientWizard();
   var recipientBadgeEl = $('recipientBadge');
-  if (recipientBadgeEl) recipientBadgeEl.addEventListener('click', gotoRecipientTab);
+  if (recipientBadgeEl) recipientBadgeEl.addEventListener('click', function(){
+    activateTab('recipient');
+    if (recipientReady()) gotoRecipientTab(); else openRegistrationArea();
+  });
 
   /* ============================================================
      항목 목록 공통
@@ -3218,7 +3459,11 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
     return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   }
   function getItem(key){
-    try { return JSON.parse(lsGet(key)); } catch (e) { return null; }
+    try {
+      var o = JSON.parse(lsGet(key));
+      if (o && typeof o === 'object') o._key = key;   /* 수정(편집) 시 같은 키에 덮어쓰도록 키를 붙인다 */
+      return o;
+    } catch (e) { return null; }
   }
   function editBtn(act, key, label){
     return '<button class="icon-btn" type="button" data-act="' + act + '" data-key="' + esc(key) + '" aria-label="' + esc(label) + ' 수정">' + ICON.edit + '</button>';
@@ -3413,12 +3658,12 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
       if (phone && !phoneOk(phone)) {
         var pf = form.querySelector('[name="phone"]');
         pf.setAttribute('aria-invalid', 'true'); pf.focus();
-        var pe = form.querySelector('[data-err="phone"]'); pe.textContent = '연락처를 숫자 8~11자리로 적어 주세요.'; pe.hidden = false; return;
+        var pe = form.querySelector('[data-err="phone"]'); pe.textContent = '연락처를 숫자 8~11자리로 적어 주세요. (+82로 시작해도 돼요)'; pe.hidden = false; return;
       }
       var rec = {
         name: name,
         relation: String(fd.get('relation') || '').trim(),
-        phone: phone,
+        phone: formatPhone(phone),
         note: String(fd.get('note') || '').trim(),
         createdAt: isEdit ? (item.createdAt || Date.now()) : Date.now()
       };
@@ -4127,12 +4372,12 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
       if (!phoneOk(phone)) {
         var pf = form.querySelector('[name="phone"]');
         pf.setAttribute('aria-invalid', 'true'); pf.focus();
-        var pe = form.querySelector('[data-err="phone"]'); pe.textContent = '연락처를 숫자 8~11자리로 적어 주세요.'; pe.hidden = false; return;
+        var pe = form.querySelector('[data-err="phone"]'); pe.textContent = '연락처를 숫자 8~11자리로 적어 주세요. (+82로 시작해도 돼요)'; pe.hidden = false; return;
       }
       var rec = {
         type: type,
         name: name,
-        phone: phone,
+        phone: formatPhone(phone),
         memo: String(fd.get('memo') || '').trim(),
         no: makeRequestNo(),
         createdAt: Date.now()
@@ -4186,6 +4431,7 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
         b._flashTimer = setTimeout(function(){ b.classList.remove('is-flash'); }, 600);
       }
       activateTab(b.dataset.tab);
+      if (b.dataset.tab === 'recipient') openRegistrationArea();
     });
     b.addEventListener('keydown', function(e){
       var idx = i;
@@ -4365,7 +4611,7 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
     var key = btn.dataset.key || '';
 
     if (act === 'open-delivery') { openDeliveryModal(); }
-    else if (act === 'goto-recipient') { gotoRecipientTab(); }
+    else if (act === 'goto-recipient') { activateTab('recipient'); openRegistrationArea(); }
     else if (act === 'add-recipient') { gotoRecipientTab(); openRecipientWizard(null); }
     else if (act === 'assign-area') { gotoRecipientTab(); openRecipientWizard(null, btn.dataset.area || ''); }
     else if (act === 'edit-recipient') { var rc = getItem(key); if (rc) { gotoRecipientTab(); openRecipientWizard(rc); } }
@@ -4465,10 +4711,10 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
   var meteors = [];
   var sparks = [];
   var t = 0;
-  var nextSpawn = 1.6;             /* 로드 잠시 뒤 첫 별똥별 1개가 은은하게 지나갑니다 */
+  var nextSpawn = 12;              /* 로드 후 한참 지나 첫 별똥별 1개가 아주 은은하게 지나갑니다 */
   var rafId = 0, lastTs = 0;
   var running = false, onScreen = true;
-  var MAX_SPARKS = 150;
+  var MAX_SPARKS = 44;
 
   var RGB_WHITE = "244,241,234";
   var RGB_GOLD = "235,211,153";     /* #EBD399 샴페인 골드 */
@@ -4550,23 +4796,24 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
   function buildStars(){
     stars = [];
     band = Math.min(H * 0.62, 560);
-    var count = Math.round(Math.max(52, Math.min(150, W * 0.29)));
+    /* 차분하게: 별 개수를 크게 줄이고 밝은 별·광채 별·깊은 명멸을 드물게 */
+    var count = Math.round(Math.max(16, Math.min(40, W * 0.09)));
     for (var i = 0; i < count; i++){
       var y = Math.pow(Math.random(), 1.35) * band;
       var edge = 1 - Math.pow(y / band, 1.6);       /* 위는 또렷, 아래로 갈수록 옅게 */
-      var r = 0.46 + Math.pow(Math.random(), 2.1) * 2.0;
-      var isGold = Math.random() < 0.42;
-      var bright = Math.random() < 0.30;
-      var cross = Math.random() < (bright ? 0.72 : 0.30);   /* 밝은 별은 높은 비율로 광채 별 */
-      var deep = Math.random() < 0.5;                /* 깊게 명멸하는 별(약 0.15 ↔ 1.0) */
+      var r = 0.42 + Math.pow(Math.random(), 2.1) * 1.5;
+      var isGold = Math.random() < 0.38;
+      var bright = Math.random() < 0.08;
+      var cross = Math.random() < (bright ? 0.45 : 0.07);   /* 밝은 별은 높은 비율로 광채 별 */
+      var deep = Math.random() < 0.22;               /* 깊게 명멸하는 별은 드물게 */
       stars.push({
         x: Math.random() * W,
         y: y,
         r: r,
         color: isGold ? "gold" : "white",
-        base: (0.56 + Math.random() * 0.44) * (0.56 + 0.44 * edge),
-        fade: 0.46 + 0.54 * edge,
-        amp: deep ? 0.80 + Math.random() * 0.08 : 0.46 + Math.random() * 0.30,
+        base: (0.30 + Math.random() * 0.30) * (0.55 + 0.45 * edge),
+        fade: 0.40 + 0.60 * edge,
+        amp: deep ? 0.34 + Math.random() * 0.08 : 0.18 + Math.random() * 0.16,
         spd: (0.6 + Math.random() * 1.9) * (deep ? 1.15 : 1),
         ph: Math.random() * 6.2832,
         sharp: deep ? 1.35 + Math.random() * 0.45 : 1.1 + Math.random() * 0.3,
@@ -4587,15 +4834,15 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
       if (a <= 0.004) continue;
       var size = s.r * 11;
       /* 밝은 별 주위의 샴페인 골드·웜 화이트 빛무리: 반짝임에 맞춰 숨쉬듯 커졌다 작아짐 */
-      if (s.halo){
-        var hs = size * (1.7 + 1.5 * tw) * (s.bright ? 1.12 : 0.92);
-        ctx.globalAlpha = Math.min(1, a * (0.20 + 0.48 * tw));
+      if (s.halo && s.bright){
+        var hs = size * (1.15 + 0.65 * tw) * (s.bright ? 1.1 : 0.9);
+        ctx.globalAlpha = Math.min(1, a * (0.08 + 0.22 * tw));
         ctx.drawImage(SPR[s.color], s.x - hs * 0.5, s.y - hs * 0.5, hs, hs);
       }
       if (s.cross){
-        /* 십자·다이아 광채 별: 반짝임에 맞춰 광채가 커지고 밝아짐 */
-        var cs = s.r * (15.5 + 6.5 * tw);
-        ctx.globalAlpha = Math.min(1, a * (0.86 + 0.42 * tw));
+        /* 십자·다이아 광채 별: 반짝임에 맞춰 광채가 조금 커지고 밝아짐 */
+        var cs = s.r * (8.5 + 3.5 * tw);
+        ctx.globalAlpha = Math.min(1, a * (0.44 + 0.26 * tw));
         ctx.drawImage(s.color === "gold" ? SPR.sparkGold : SPR.sparkWhite, s.x - cs * 0.5, s.y - cs * 0.5, cs, cs);
       }
       ctx.globalAlpha = Math.min(1, a);
@@ -4629,7 +4876,7 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
     var bx = 0.34 + Math.random() * 0.62;
     var by = 0.05 + Math.random() * 0.30;
     spawnMeteor(small, ang, bx, by, 0);
-    if (Math.random() < 0.12){
+    if (Math.random() < 0.05){
       var bx2 = Math.min(1, Math.max(0.3, bx + (Math.random() - 0.5) * 0.22));
       var by2 = Math.min(0.44, Math.max(0.02, by + (Math.random() - 0.5) * 0.18));
       spawnMeteor(small, ang + (Math.random() - 0.5) * 6, bx2, by2, 0.32 + Math.random() * 0.42);
@@ -4637,7 +4884,7 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
   }
 
   function emitSparks(m, dt, tx, ty, hx, hy, fade){
-    var rate = m.small ? 18 : 24;
+    var rate = m.small ? 5 : 7;
     m.emit += dt * rate * Math.min(1, fade * 1.4);
     while (m.emit >= 1){
       m.emit -= 1;
@@ -4694,6 +4941,7 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
       /* 빠르게 나타나 천천히 사라지는 밝기 곡선 */
       var a = Math.min(1, p / 0.14) * Math.min(1, (1 - p) / 0.5);
       a = a * a * (3 - 2 * a);
+      a *= 0.55;                                   /* 차분하게: 별똥별 밝기를 낮춘다 */
       if (a <= 0.003) continue;
 
       var head = p * m.dist;
@@ -4781,7 +5029,7 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
 
     if (t >= nextSpawn){
       spawnSingleMeteor();
-      nextSpawn = t + 5 + Math.random() * 4;       /* 5~9초 간격으로 단발 1개 */
+      nextSpawn = t + 16 + Math.random() * 14;     /* 16~30초 간격으로 단발 1개 — 아주 드물게 */
     }
 
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -4971,7 +5219,19 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
   }
 
   /* 다른 스크립트(퀴즈 정답/오답)에서 효과음을 부를 수 있게 열어 둔다 */
-  window.DaonNoteSound = { play: playSfx };
+  /* 인트로 영상이 재생되는 동안에는 밤하늘 배경음을 잠시 멈춘다 */
+  var introVideo = document.getElementById("introVideo");
+  function introPlaying(){ return !!(introVideo && !introVideo.paused && !introVideo.ended); }
+  window.DaonNoteSound = { play: playSfx, pauseBgm: pauseBgm, resumeBgm: startBgm };
+  if (introVideo){
+    introVideo.addEventListener("play", function(){ pauseBgm(140); });
+    introVideo.addEventListener("pause", function(){
+      if (!introVideo.ended && soundPref() === "on" && userGestureSeen && !document.hidden) startBgm();
+    });
+    introVideo.addEventListener("ended", function(){
+      if (soundPref() === "on" && userGestureSeen && !document.hidden) startBgm();
+    });
+  }
 
   /* 토글 UI */
   function renderToggle(){
@@ -4999,7 +5259,7 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
   /* 첫 사용자 터치·클릭에 배경음 시작 (재생이 막히면 다음 제스처에 재시도) */
   function onGesture(){
     userGestureSeen = true;
-    if (soundPref() === "on" && (!bgm || bgm.paused)) startBgm();
+    if (soundPref() === "on" && !introPlaying() && (!bgm || bgm.paused)) startBgm();
   }
   ["pointerdown", "touchstart", "touchend", "click", "keydown"].forEach(function(ev){
     document.addEventListener(ev, onGesture, { capture: true, passive: true });
@@ -5024,7 +5284,7 @@ h4.section-title{font-family:var(--serif);font-weight:700;font-size:20px;line-he
   document.addEventListener("visibilitychange", function(){
     if (document.hidden){
       pauseBgm(0);
-    } else if (soundPref() === "on" && userGestureSeen){
+    } else if (soundPref() === "on" && userGestureSeen && !introPlaying()){
       startBgm();
     }
   });
