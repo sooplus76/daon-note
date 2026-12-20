@@ -186,6 +186,34 @@ h1,h2,h3,h4,p,ul,ol,dl,dd,dt,figure{margin:0}
   color:var(--ivory);text-shadow:0 0 24px rgba(235,211,153,.38), 0 1px 0 rgba(0,0,0,.4);
 }
 .cover-promise-text em{font-style:normal;color:var(--gold-2);text-shadow:0 0 20px rgba(235,211,153,.58)}
+/* 첫 화면 등록특허 신뢰 배지 — 골드/실버 톤, 누르면 특허 정보 펼침 */
+.patent-badge{
+  margin:10px 4px 0;border-radius:14px;overflow:hidden;
+  background:linear-gradient(135deg, rgba(235,211,153,.15) 0%, rgba(203,213,225,.10) 52%, rgba(14,16,20,.42) 100%);
+  border:1px solid rgba(226,232,240,.36);
+  box-shadow:0 0 20px rgba(214,179,106,.12), inset 0 1px 0 rgba(255,248,220,.16);
+}
+.patent-badge > summary{
+  display:flex;align-items:center;gap:8px;min-height:46px;padding:9px 12px;
+  cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent;
+}
+.patent-badge > summary::-webkit-details-marker{display:none}
+.patent-badge > summary:focus-visible{outline:2px solid var(--gold-2);outline-offset:-3px;border-radius:14px}
+.pb-seal{flex:none;font-size:17px;line-height:1;filter:drop-shadow(0 0 6px rgba(235,211,153,.45))}
+.pb-text{min-width:0;flex:1;font-family:var(--sans);font-size:14.5px;font-weight:700;line-height:1.42;letter-spacing:-.005em;color:var(--ivory);overflow-wrap:anywhere}
+.pb-text b{color:var(--gold-2);font-weight:800}
+.pb-more{flex:none;display:inline-flex;align-items:center;gap:2px;font-family:var(--sans);font-size:12.5px;font-weight:600;color:#CBD5E1;white-space:nowrap}
+.pb-more i{font-style:normal;display:inline-block;transition:transform .2s ease}
+.patent-badge[open] .pb-more i{transform:rotate(180deg)}
+.patent-badge[open] > summary{border-bottom:1px solid rgba(226,232,240,.14)}
+.pb-panel{padding:8px 13px 12px}
+.pb-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0;padding:5px 0;border-bottom:1px dashed rgba(226,232,240,.12);font-family:var(--sans);font-size:14px;line-height:1.5}
+.pb-row:last-of-type{border-bottom:0}
+.pb-row span{flex:none;color:var(--ink-2)}
+.pb-row b{color:var(--ivory);font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.pb-foot{margin:6px 0 0;font-family:var(--sans);font-size:13.5px;line-height:1.58;color:var(--ink-2)}
+.pb-link{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin-top:2px;font-family:var(--sans);font-size:14px;font-weight:700;color:var(--gold-2);text-decoration:underline;text-underline-offset:3px}
+.pb-link:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px;border-radius:6px}
 .cover-guide{
   display:flex;align-items:center;gap:8px;width:calc(100% - 8px);min-height:46px;
   margin:9px 4px 0;padding:9px 12px;border-radius:13px;
@@ -897,6 +925,46 @@ textarea.input{min-height:92px;resize:vertical;line-height:1.6}
 .law-body{position:relative;font-size:16px;line-height:1.75;color:#E6ECF5}
 .law-body b{color:var(--ivory);font-weight:700}
 .law-foot{position:relative;font-size:14px;color:var(--ink-3);margin-top:10px;line-height:1.55;opacity:.95}
+/* 보유 등록특허 기반 안내 카드 */
+.patent-ip{
+  position:relative;overflow:hidden;border-radius:18px;padding:16px 15px 14px;margin:0 0 14px;
+  background:linear-gradient(150deg, rgba(235,211,153,.16) 0%, rgba(203,213,225,.10) 46%, #10131A 100%);
+  border:1px solid rgba(226,232,240,.36);
+  box-shadow:0 10px 26px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,248,220,.18);
+  color:var(--ivory);
+}
+.patent-ip::after{
+  content:"";position:absolute;right:-46px;top:-46px;width:170px;height:170px;border-radius:50%;
+  border:1px dashed rgba(226,232,240,.22);pointer-events:none;
+}
+.pi-head{display:flex;align-items:flex-start;gap:10px;position:relative}
+.pi-seal{
+  flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%, #F8F1DC, #D6B36A 58%, #9A783A 100%);
+  box-shadow:0 0 16px rgba(214,179,106,.36), inset 0 0 0 1px rgba(255,255,255,.4);
+  font-size:19px;line-height:1;
+}
+.pi-titles{min-width:0}
+.pi-kicker{margin:0;font-family:var(--sans);font-size:13.5px;font-weight:700;letter-spacing:.02em;color:var(--gold-2)}
+.pi-title{margin:3px 0 0;font-family:var(--serif);font-size:19.5px;font-weight:700;line-height:1.4;letter-spacing:-.005em;color:var(--ivory)}
+.pi-body{position:relative;margin:11px 0 0;font-size:15.5px;line-height:1.72;color:#DCE3EE}
+.pi-body b{color:var(--ivory);font-weight:700}
+.pi-meta{display:grid;gap:2px;margin:10px 0 4px;position:relative}
+.pi-meta > div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:5px 0;border-bottom:1px dashed rgba(226,232,240,.14);font-size:14.5px;line-height:1.45}
+.pi-meta > div:last-child{border-bottom:0}
+.pi-meta dt{flex:none;color:var(--ink-2)}
+.pi-meta dd{margin:0;color:var(--ivory);font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.pi-link{
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;margin-top:10px;padding:9px 13px;border-radius:12px;
+  border:1px solid rgba(235,211,153,.5);background:rgba(214,179,106,.10);color:var(--gold-2);
+  font-family:var(--sans);font-size:15px;font-weight:700;line-height:1.35;text-decoration:none;
+  transition:background .15s ease, border-color .15s ease;
+}
+.pi-link:hover{background:rgba(214,179,106,.18);border-color:var(--gold-2)}
+.pi-link:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+.pi-note{position:relative;margin:8px 0 0;font-size:13px;line-height:1.55;color:var(--ink-3)}
+.dk-patent{position:relative;margin:9px 0 0;font-size:14px;line-height:1.55;color:var(--ink-2)}
+.dk-patent b{color:var(--gold-2);font-weight:700}
 
 .compare{display:grid;gap:10px;margin:0 0 8px}
 @media (min-width:640px){ .compare{grid-template-columns:repeat(3,minmax(0,1fr))} }
@@ -2374,6 +2442,22 @@ details.will-script > .will-script-block:first-of-type{margin-top:8px}
       <section class="cover-promise" aria-label="다온노트의 핵심 약속">
         <p class="cover-promise-text">갑작스럽게 <em>죽음을 맞이했을 때</em>,<br>다온노트 <em>도깨비 팀</em>이<br>미리 지정하신 분께 <em>재산·물품·영업 비밀·못다 한 이야기</em>까지<br>모든 사항을 안전하게 전달해 드립니다</p>
       </section>
+      <details class="patent-badge" id="patentBadge" aria-label="등록특허 제10-2444921호 기반 안내">
+        <summary>
+          <span class="pb-seal" aria-hidden="true">📜</span>
+          <span class="pb-text"><b>등록특허 제10-2444921호</b> 기반 · 비밀정보 관리방법</span>
+          <span class="pb-more" aria-hidden="true">자세히 <i>▾</i></span>
+        </summary>
+        <div class="pb-panel">
+          <p class="pb-row"><span>발명의 명칭</span><b>비밀정보 관리방법</b></p>
+          <p class="pb-row"><span>등록번호</span><b>제10-2444921호</b></p>
+          <p class="pb-row"><span>출원번호</span><b>10-2021-0162897</b></p>
+          <p class="pb-row"><span>출원일 · 등록일</span><b>2021.11.24 · 2022.09.14</b></p>
+          <p class="pb-row"><span>특허권자</span><b>송영덕</b></p>
+          <p class="pb-foot">다온노트의 조건부 비밀 전달 · 지정인 공유 · 사후 정리 구조는 송영덕 대표의 이 등록특허에 기반합니다.</p>
+          <a class="pb-link" href="https://www.kipris.or.kr/khome/detail/newWindow.do?applno=1020210162897&amp;right=kpat" target="_blank" rel="noopener noreferrer">KIPRIS에서 등록특허 확인하기 <span aria-hidden="true">→</span></a>
+        </div>
+      </details>
       <p class="cover-core">갑작스러운 <em>사망·치매·사고·의식 불명</em>에 대비해, 미리 지정해 둔 사람에게 <em>내가 원하는 모든 것</em>이 정확히 전달되도록 4단계로 지킵니다</p>
       <p class="cover-desc">1인 가구 안전 전달 노트 · 지정인 등록이 서비스의 중심입니다</p>
       <button class="plan-badge" id="planBadge" type="button" aria-label="현재 플랜 — 요금제 보기">무료 플랜</button>
@@ -3204,6 +3288,32 @@ details.will-script > .will-script-block:first-of-type{margin-top:8px}
           </details>
           <p class="law-foot">다온노트는 법률·금융 업무를 직접 대행하지 않으며, 자격을 갖춘 제휴 전문가에게 연결만 담당합니다.</p>
         </div>
+
+        <!-- ===== 보유 등록특허(비밀정보 관리방법) 기반 안내 ===== -->
+        <article class="patent-ip sector-surface" id="patentIp" aria-labelledby="patentIpTitle">
+          <div class="pi-head">
+            <span class="pi-seal" aria-hidden="true">📜</span>
+            <div class="pi-titles">
+              <p class="pi-kicker">등록특허 제10-2444921호 · 비밀정보 관리방법</p>
+              <h3 class="pi-title" id="patentIpTitle">다온노트의 비밀 전달 구조는 보유 등록특허에 기반합니다</h3>
+            </div>
+          </div>
+          <p class="pi-body">평소에는 비공개로 보관하던 비밀·정보를 정해 둔 조건(안부 미응답·위기 확인)이 충족될 때 지정인에게만 공개·공유하고, 사후 정리 절차까지 잇는 <b>다온노트의 조건부 비밀 전달 · 지정인 공유 · 사후 정리 구조</b>는 송영덕 대표가 보유한 <b>등록특허 제10-2444921호 「비밀정보 관리방법」</b>에 기반하고 있습니다.</p>
+          <details class="more">
+            <summary>특허 정보 자세히 보기</summary>
+            <dl class="pi-meta">
+              <div><dt>발명의 명칭</dt><dd>비밀정보 관리방법</dd></div>
+              <div><dt>등록번호</dt><dd>제10-2444921호</dd></div>
+              <div><dt>출원번호</dt><dd>10-2021-0162897</dd></div>
+              <div><dt>출원일 · 등록일</dt><dd>2021.11.24 · 2022.09.14</dd></div>
+              <div><dt>출원인 · 특허권자</dt><dd>송영덕</dd></div>
+            </dl>
+          </details>
+          <a class="pi-link" href="https://www.kipris.or.kr/khome/detail/newWindow.do?applno=1020210162897&amp;right=kpat" target="_blank" rel="noopener noreferrer">
+            <span>KIPRIS에서 등록특허 상세 확인하기</span><span aria-hidden="true">→</span>
+          </a>
+          <p class="pi-note">※ 특허는 서비스 구조·방법에 대한 지식재산권이며, 개별 기록의 민법상 유언 효력과는 별개입니다.</p>
+        </article>
           </div>
         </div>
 
@@ -3469,6 +3579,7 @@ details.will-script > .will-script-block:first-of-type{margin-top:8px}
             </ol>
             <p class="dk-foot">「도깨비 팀」 직접 확인·연락·전달 대행은 <b>도깨비 팀 전담 멤버십(월 10,000원)</b>의 핵심 가치예요. 기본 무료에서는 앱 자체 시스템으로 지정인에게 전달돼요.</p>
           </details>
+          <p class="dk-patent">이 제도 역시 <b>등록특허 제10-2444921호 「비밀정보 관리방법」</b>의 조건부 비밀 전달 구조를 따릅니다.</p>
         </section>
           </div>
         </div>
