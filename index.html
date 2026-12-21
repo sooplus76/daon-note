@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>다온노트 | 지정인 등록 · 1인 가구 위기 대비 노트</title>
 <meta name="description" content="혼자 사는 내가 갑작스러운 사망·치매·사고·의식 불명 등 큰 위험에 처했을 때, 미리 지정해 둔 사람에게 내 재산·영업 비밀·못 다한 나만의 이야기를 안전하게 전합니다 — 다온노트.">
-<meta name="color-scheme" content="light only">
+<meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#FFFFFF">
 <style>
 /* ============================================================
@@ -18,7 +18,7 @@
    ============================================================ */
 
 :root{
-  color-scheme:light only;
+  color-scheme:only light;
   --bg:#0E1014;
   --bg-2:#151820;
   --bg-3:#0B0D11;
@@ -2626,8 +2626,8 @@ details.more{margin-top:10px}
    · 6 백색   .page.band-light 이어서 : 06 이후 섹터 ~ (푸터는 페이지 밖 백색 바탕)
    백색 테마 규칙은 모두 .band-light 안으로 한정 → 밤하늘 밴드는 A안 다크 스타일 유지
    ============================================================ */
-html{color-scheme:light only;forced-color-adjust:none}
-html,.band-light{color-scheme:light only;forced-color-adjust:none}
+html{color-scheme:only light;forced-color-adjust:none}
+html,body,.band-light,.cover-light,.page.band-light,.modal-sheet{color-scheme:only light;forced-color-adjust:none}
 html,body{background:#FFFFFF !important;color:#1A1D24 !important}
 body{line-height:1.65}
 .desk{display:none !important}
@@ -2660,7 +2660,9 @@ body{line-height:1.65}
   position:relative;
   margin:0;padding:16px 16px 24px;
   border-radius:0 0 28px 28px;
-  background:#FFFFFF;
+  color-scheme:only light;
+  background-color:#FFFFFF;
+  background-image:linear-gradient(#ffffff,#ffffff);
 }
 .cover-light::before{display:none !important}
 @media (min-width:920px){
@@ -2674,8 +2676,10 @@ body{line-height:1.65}
 
 /* ---------- 밴드 색 토큰: 백색(.band-light) / 밤하늘(.band-dark) ---------- */
 .band-light{
-  color-scheme:light only;
+  color-scheme:only light;
   forced-color-adjust:none;
+  background-color:#FFFFFF;
+  background-image:linear-gradient(#ffffff,#ffffff);
   color:#1A1D24;
   --bg:#FFFFFF; --bg-2:#FFFFFF; --bg-3:#F9FAFB;
   --panel:#FFFFFF; --item-bg:#FFFFFF; --input-bg:#FFFFFF;
@@ -2699,7 +2703,6 @@ body{line-height:1.65}
   --navy:#1C2B4B;
 }
 .band-dark{
-  color-scheme:dark;
   color:#F4F1EA;
   --bg:#0B101B; --bg-2:#161E2E; --bg-3:#080C14;
   --panel:#161E2E; --item-bg:#1D273A; --input-bg:#0F1624;
@@ -2808,6 +2811,11 @@ body{line-height:1.65}
   box-shadow:0 1px 2px rgba(16,24,40,.04), 0 14px 34px rgba(16,24,40,.07) !important;
   color:#1A1D24 !important;
 }
+.page.band-light{
+  color-scheme:only light;
+  background-color:#FFFFFF !important;
+  background-image:linear-gradient(#ffffff,#ffffff) !important;
+}
 .page::before{background:linear-gradient(90deg,#B8821D,transparent) !important}
 .band-light .checkin-card,
 .band-light .card,
@@ -2834,6 +2842,7 @@ body{line-height:1.65}
 .band-light .report-banner,
 .band-light .success-box{
   background:#FFFFFF !important;
+  background-image:linear-gradient(#ffffff,#ffffff) !important;
   border:1.5px solid #D8DEE6 !important;
   box-shadow:0 1px 2px rgba(16,24,40,.04), 0 10px 26px rgba(16,24,40,.06) !important;
   color:#1A1D24 !important;
@@ -2891,7 +2900,7 @@ body{line-height:1.65}
 .band-light .ds-desc,
 .band-light .success-no,
 .band-light .progress-box{
-  background:#FFFFFF !important;border:1px solid #D8DEE6 !important;box-shadow:none !important;color:#1A1D24 !important;
+  background:#FFFFFF !important;background-image:linear-gradient(#ffffff,#ffffff) !important;border:1px solid #D8DEE6 !important;box-shadow:none !important;color:#1A1D24 !important;
 }
 .band-light .rcard.is-legacy{border-style:dashed !important}
 .band-light .rcard.is-primary{border-color:#B8821D !important;background:#F9FAFB !important}
@@ -3309,7 +3318,7 @@ body{line-height:1.65}
 .page .cta-promise b{color:#1A1D24 !important}
 .cover .cover-core,.cover .cover-desc{display:none !important}
 .modal-backdrop{background:rgba(18,22,32,.52) !important}
-.modal-sheet{background:#FFFFFF !important;border:1.5px solid #D8DEE6 !important;color:#1A1D24 !important}
+.modal-sheet{color-scheme:only light;background-color:#FFFFFF !important;background-image:linear-gradient(#ffffff,#ffffff) !important;border:1.5px solid #D8DEE6 !important;color:#1A1D24 !important}
 .modal-x{background:#F9FAFB !important;border:1px solid #D8DEE6 !important;color:#1A1D24 !important}
 .modal-back{background:#FFFFFF !important;border:1.5px solid #D8DEE6 !important;color:#1A1D24 !important}
 .modal-title{color:#1A1D24 !important}
