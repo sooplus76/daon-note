@@ -2351,6 +2351,194 @@ details.will-script > .will-script-block:first-of-type{margin-top:8px}
 .pi-scene-link:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
 
 </style>
+<style id="hero-a">
+/* ============================================================
+   다온노트 A안 (2026-12-21 최종) — 밤하늘·샴페인 골드 유지
+   첫 화면 흐름: 공감 문구 → 인트로 영상(자동 재생) → 핵심 약속
+                → 지정인 등록 필요성 → CTA
+   · 박스 테두리 선명화 (샴페인 골드 계열 알파·두께 강화)
+   · 문단·박스 사이 세로 여백 확대
+   ============================================================ */
+.cover{padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:26px}
+.cover .cover-head{padding:0 4px}
+
+/* ① 공감 문구 — 밤하늘 위 가장 큰 글씨 */
+.cover .hero-quote{margin:18px 4px 0;font-family:var(--serif)}
+.hero-quote .hq-line{
+  margin:0;font-family:var(--serif);font-weight:700;
+  font-size:clamp(21px,5.6vw,25px);line-height:1.4;letter-spacing:-.014em;
+  word-break:keep-all;text-shadow:none;color:var(--ivory);
+}
+.hero-quote .hq-turn{margin-top:9px;color:var(--ivory)}
+.hero-quote .hq-last{margin-top:11px;color:var(--gold-2)}
+.hero-quote em{font-style:normal;color:var(--gold-2)}
+
+/* ② 인트로 영상 — 공감 문구 바로 아래, 열자마자 음소거 자동 재생(루프) */
+.cover .intro-film{
+  margin:20px 4px 0;padding:12px 10px 14px;border-radius:18px;
+  background:linear-gradient(180deg,#1D2638 0%,#131A29 100%);
+  border:1.5px solid rgba(235,211,153,.9);
+  box-shadow:0 12px 28px rgba(0,0,0,.46), inset 0 1px 0 rgba(255,248,220,.12);
+}
+.cover .intro-film-kicker{color:var(--gold-2);font-size:14.5px;margin:2px 0 10px}
+.cover .intro-video{
+  border:1.5px solid rgba(235,211,153,.72);
+  box-shadow:0 10px 24px rgba(0,0,0,.5);
+}
+.cover .intro-caption{margin-top:12px}
+
+/* ③ 핵심 약속 — 선명한 샴페인 골드 테두리 한 겹 */
+.cover .cover-promise{
+  margin:22px 4px 0;padding:14px 16px 14px;border-radius:18px;
+  background:linear-gradient(180deg,#1C2436 0%,#141B2A 100%);
+  border:1.5px solid rgba(235,211,153,.95);
+  box-shadow:0 0 0 1px rgba(235,211,153,.18), 0 14px 30px rgba(0,0,0,.46), inset 0 1px 0 rgba(255,248,220,.12);
+}
+.cover .cover-promise-text{
+  font-size:clamp(18px,4.85vw,20.5px);line-height:1.55;letter-spacing:-.012em;
+  text-shadow:none;color:var(--ivory);
+}
+.cover .cover-promise-text em{color:var(--gold-2)}
+
+/* ④ 지정인 등록 필요성 — 2px 골드 강조 단독 카드 */
+.cover .hero-necessity{
+  margin:18px 4px 0;padding:15px 16px 14px;border-radius:18px;
+  background:linear-gradient(180deg,#253048 0%,#161E2E 100%);
+  border:2px solid var(--gold-2);
+  box-shadow:0 0 0 1px rgba(235,211,153,.26), 0 0 26px rgba(235,211,153,.14), 0 14px 30px rgba(0,0,0,.44);
+}
+.hero-necessity .hn-main{
+  margin:0;font-family:var(--sans);font-size:18.5px;font-weight:800;
+  line-height:1.48;letter-spacing:-.012em;word-break:keep-all;color:var(--ivory);
+}
+.hero-necessity .hn-main em{font-style:normal;color:var(--gold-2)}
+.hero-necessity .hn-sub{
+  margin:7px 0 0;font-size:14.5px;font-weight:500;line-height:1.55;
+  word-break:keep-all;color:var(--ink-2);
+}
+
+/* ⑤ CTA — 골드 3D 버튼 하나만 또렷하게 */
+.cover .hero-cta{margin:22px 4px 0;display:grid;gap:6px}
+.hero-start{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  min-height:56px;padding:13px 18px;border-radius:16px;
+  border:1px solid #F1DFA9;color:#1A1204;
+  background:linear-gradient(180deg,#F6E7B8 0%,#E9CE8C 30%,#D8B46A 68%,#BE9650 100%);
+  box-shadow:0 10px 24px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,253,244,.9), inset 0 -3px 0 rgba(122,86,28,.35);
+  font-family:var(--sans);font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.2;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:transform .1s ease,filter .15s ease;
+}
+.hero-start:active{transform:translateY(1px);filter:brightness(.97)}
+.hero-start:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.hero-start .hs-arrow{font-size:20px;font-weight:800;line-height:1}
+.hero-tour{
+  width:100%;min-height:44px;padding:8px 12px;border:0;background:none;
+  color:var(--gold-2);font-family:var(--sans);font-size:15.5px;font-weight:600;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;text-decoration:underline;text-underline-offset:4px;
+}
+.hero-tour:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:10px}
+
+/* 상태 한 줄: 지정인 등록 상태 + 플랜 */
+.cover .hero-status{display:flex;align-items:center;gap:4px;margin:12px 4px 0}
+.cover .hero-status .recipient-badge{
+  flex:1;min-width:0;width:auto;margin:0;min-height:44px;padding:6px 4px;
+  border:0;background:transparent;color:var(--ink-2);box-shadow:none;border-radius:10px;
+  font-size:14.5px;font-weight:600;line-height:1.35;text-align:left;
+}
+.cover .hero-status .recipient-badge .rb-dot{width:8px;height:8px;background:var(--gold-2);box-shadow:none;animation:none}
+.cover .hero-status .recipient-badge .rb-arrow{font-size:14px}
+.cover .hero-status .plan-badge{
+  flex:none;margin:0;min-height:44px;padding:6px 12px;font-size:13.5px;border-radius:999px;
+  background:#12161E;border:1px solid var(--hair);color:var(--gold-2);box-shadow:none;animation:none;
+}
+.cover .hero-status .plan-badge::after{content:none}
+.cover .hero-status .plan-badge::before{display:none !important}
+
+/* 등록특허 한 줄 — 상자 없이 차분한 신뢰 표시 */
+.cover .patent-badge{
+  margin:16px 4px 0;border:0;border-top:1px solid var(--hair-2);border-radius:0;
+  background:transparent;box-shadow:none;
+}
+.cover .patent-badge > summary{min-height:46px;padding:10px 2px 6px;gap:7px}
+.cover .patent-badge .pb-seal{font-size:15px}
+.cover .patent-badge .pb-text{font-size:14px;font-weight:600;color:var(--ink-2)}
+.cover .patent-badge .pb-text b{color:var(--gold-2)}
+.cover .patent-badge .pb-more{color:var(--ink-3);font-size:13px}
+.cover .patent-badge .pb-panel{padding:8px 2px 10px}
+
+/* 보조 진입 — 차분한 2차 버튼 */
+.cover .report-open-btn{
+  margin:16px 4px 0;width:calc(100% - 8px);min-height:52px;padding:12px 14px;border-radius:14px;
+  border:1.5px solid rgba(124,194,255,.72);background:#121A26;color:#CFE8FF;
+  font-size:16px;font-weight:700;box-shadow:none;animation:none;
+}
+.cover .cover-guide{
+  margin:10px 4px 0;width:calc(100% - 8px);min-height:46px;padding:10px 4px;
+  border:0;background:transparent;color:var(--gold-2);font-size:14.5px;
+}
+.cover .cover-dokkaebi{
+  margin-top:18px;background:linear-gradient(180deg,#1A2334 0%,#121826 100%);
+  border:1.5px solid rgba(235,211,153,.55);
+  box-shadow:0 10px 24px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,248,220,.08);
+}
+
+/* 계정·멤버십 입구 — 히어로 아래 차분한 보조 버튼 */
+.cover .account-bar{margin:18px 4px 0;gap:8px}
+.cover .account-chip,.cover .account-member-btn{
+  min-height:44px;padding:8px 13px;border-radius:999px;
+  border:1px solid var(--hair);background:#12161E;color:var(--ink-2);
+  font-size:14px;font-weight:600;box-shadow:none;animation:none;
+}
+.cover .account-member-btn{color:var(--gold-2)}
+.cover .account-chip svg,.cover .account-member-btn svg{width:16px;height:16px}
+
+/* 중복·작은 문구 정리 (DOM은 유지, 화면에서만 감춤) */
+.cover .cover-core,.cover .cover-desc{display:none !important}
+
+/* 반짝임 스침 제거 — 첫 화면은 정지된 위계만 남긴다 */
+.cover .account-member-btn::before,.cover .account-chip::before{display:none !important;animation:none !important}
+.cover .account-member-btn:not(.is-active){animation:none !important}
+.cover .account-chip,.cover .account-member-btn{position:relative;overflow:visible}
+
+/* 본문 안 리포트 버튼도 같은 차분한 2차 스타일로 통일 */
+.report-banner .report-open-btn{
+  background:#121A26 !important;border:1.5px solid rgba(124,194,255,.72) !important;color:#CFE8FF !important;
+  box-shadow:none !important;animation:none !important;
+}
+
+/* ---------- 본문 섹터: 선명한 테두리 + 넉넉한 세로 여백 ---------- */
+.sector{margin-top:44px !important}
+.sector--first{margin-top:18px !important}
+.sector::before{display:none !important}
+.sector-body::before{display:none !important}
+.sector-tag{gap:8px !important;margin:0 4px 14px !important}
+.sector-tag::after{display:none !important}
+.sector .sector-pill{
+  background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important;
+  color:var(--gold) !important;
+  font-size:14.5px !important;font-weight:700 !important;letter-spacing:.02em !important;
+}
+.sector .sector-no{font-size:15px !important;color:var(--gold-2) !important}
+
+/* 본문 섹터 박스 — 섹터 포인트 색 테두리를 선명하게 */
+.sector .sector-surface{
+  background:#19212F;
+  border:1.5px solid rgba(var(--acc-rgb),.62);
+  box-shadow:0 12px 28px rgba(0,0,0,.42), 0 0 0 1px rgba(var(--acc-rgb),.12), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.sector .sector-surface.is-tone-b{background:#212B3F}
+
+/* 정리 노트 상단 약속 박스도 선명하게 */
+.page .cta-promise{
+  margin-top:22px;
+  background:#161D2B;border:1.5px solid rgba(235,211,153,.78);
+  box-shadow:0 10px 24px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,248,220,.08);
+}
+
+.tabs .tab.tab-primary,.tabs .tab.tab-primary[aria-selected="true"]{animation:none !important}
+
+</style>
 </head>
 <body>
 
@@ -2455,25 +2643,18 @@ details.will-script > .will-script-block:first-of-type{margin-top:8px}
           <span class="st-label">소리 켜짐</span>
         </button>
       </header>
-      <!-- 로그인 · 회원가입 · 도깨비 팀 멤버십 입구 (검토용 시연) -->
-      <div class="account-bar" id="accountBar" aria-label="회원가입 및 내 정보">
-        <button class="back-btn account-back" id="accountBackBtn" type="button" data-nav-back aria-label="이전 화면으로 돌아가기" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.6 5.4 7.8 12l6.8 6.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span>뒤로</span>
-        </button>
-        <button class="account-chip" id="accountBtn" type="button" aria-haspopup="dialog">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seal"/></svg>
-          <span id="accountBtnText">회원가입 · 내 정보</span>
-        </button>
-        <button class="account-member-btn" id="accountMemberBtn" type="button" aria-haspopup="dialog">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>
-          <span id="accountMemberText">도깨비 팀 멤버십 신청</span>
-        </button>
-      </div>
+      <!-- ===== 첫 화면 인트로 히어로 ===== -->
+      <section class="hero-quote" id="heroQuote" aria-label="다온노트를 시작하는 마음">
+        <p class="hq-line">내가 갑자기 죽으면,</p>
+        <p class="hq-line">그동안 내가 피땀 흘려 모아 놓은</p>
+        <p class="hq-line"><em>내 돈</em>은 다 어디로 가지?</p>
+        <p class="hq-line hq-turn">내 물품과 내 추억과<br>내 반려견과 내 모든 것은…</p>
+        <p class="hq-line hq-last">아, <em>미리 준비해 뒀더라면.</em></p>
+      </section>
       <figure class="intro-film" aria-label="다온노트 도깨비 팀 인트로 영상">
         <div class="intro-film-kicker">다온노트 · 도깨비 팀 인트로</div>
         <div class="intro-video-wrap">
-          <video id="introVideo" class="intro-video" poster="img/intro-poster.jpg" autoplay playsinline controls preload="auto" aria-label="혼자 사는 내가 사라진다면? — 다온노트 도깨비 팀 인트로 영상">
+          <video id="introVideo" class="intro-video" poster="img/intro-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="혼자 사는 내가 사라진다면? — 다온노트 도깨비 팀 인트로 영상">
             <!-- 웹(GitHub Pages)은 intro.mp4, 미니앱 폴더는 mp4를 싣지 않으므로 같은 영상을 담은 intro.m4a를 이어서 쓴다 -->
             <source src="video/intro.mp4" type="video/mp4">
             <source src="video/intro.m4a" type="video/mp4">
@@ -2496,10 +2677,26 @@ details.will-script > .will-script-block:first-of-type{margin-top:8px}
       <section class="cover-promise" aria-label="다온노트의 핵심 약속">
         <p class="cover-promise-text">갑작스럽게 <em>죽음을 맞이했을 때</em>,<br>다온노트 <em>도깨비 팀</em>이<br>미리 지정하신 분께 <em>재산·물품·영업 비밀·못다 한 이야기</em>까지<br>모든 사항을 안전하게 전달해 드립니다</p>
       </section>
+      <section class="hero-necessity" aria-label="지정인 등록이 필요한 이유">
+        <p class="hn-main">이 모든 건 <em>미리 지정해 둔 ‘지정인’</em>에게만 전달됩니다.</p>
+        <p class="hn-sub">지정인을 등록하지 않으면 기록은 아무에게도 전달되지 않아요.</p>
+      </section>
+      <div class="hero-cta">
+        <button class="hero-start" id="heroStart" type="button"><span>지정인 등록 시작하기</span><span class="hs-arrow" aria-hidden="true">→</span></button>
+        <button class="hero-tour" id="heroTour" type="button">먼저 둘러보기</button>
+      </div>
+      <div class="hero-status">
+      <button class="recipient-badge is-empty" id="recipientBadge" type="button" aria-label="지정인 등록 상태 — 지정인 등록 탭으로 이동">
+        <span class="rb-dot" aria-hidden="true"></span>
+        <span class="rb-text" id="recipientBadgeText">지정인 미등록 — 지금 1순위 지정인을 등록해 주세요</span>
+        <span class="rb-arrow" aria-hidden="true">→</span>
+      </button>
+      <button class="plan-badge" id="planBadge" type="button" aria-label="현재 플랜 — 요금제 보기">무료 플랜</button>
+      </div>
       <details class="patent-badge" id="patentBadge" aria-label="등록특허 제10-2444921호 기반 안내">
         <summary>
           <span class="pb-seal" aria-hidden="true">📜</span>
-          <span class="pb-text"><b>등록특허 제10-2444921호</b> 기반 · 비밀정보 관리방법</span>
+          <span class="pb-text"><b>등록특허 제10-2444921호</b> · 비밀정보 관리방법</span>
           <span class="pb-more" aria-hidden="true">자세히 <i>▾</i></span>
         </summary>
         <div class="pb-panel">
@@ -2512,24 +2709,18 @@ details.will-script > .will-script-block:first-of-type{margin-top:8px}
           <a class="pb-link" href="https://www.kipris.or.kr/khome/detail/newWindow.do?applno=1020210162897&amp;right=kpat" target="_blank" rel="noopener noreferrer">KIPRIS에서 등록특허 확인하기 <span aria-hidden="true">→</span></a>
         </div>
       </details>
-      <p class="cover-core">갑작스러운 <em>사망·치매·사고·의식 불명</em>에 대비해, 미리 지정해 둔 사람에게 <em>내가 원하는 모든 것</em>이 정확히 전달되도록 4단계로 지킵니다</p>
-      <p class="cover-desc">1인 가구 안전 전달 노트 · 지정인 등록이 서비스의 중심입니다</p>
-      <button class="plan-badge" id="planBadge" type="button" aria-label="현재 플랜 — 요금제 보기">무료 플랜</button>
-      <button class="recipient-badge is-empty" id="recipientBadge" type="button" aria-label="지정인 등록 상태 — 지정인 등록 탭으로 이동">
-        <span class="rb-dot" aria-hidden="true"></span>
-        <span class="rb-text" id="recipientBadgeText">지정인 미등록 — 지금 1순위 지정인을 등록해 주세요</span>
-        <span class="rb-arrow" aria-hidden="true">→</span>
-      </button>
       <button class="report-open-btn" id="reportOpenBtn" type="button" data-act="open-report" aria-haspopup="dialog">
         <span class="rob-ico" aria-hidden="true">📋</span>
         <span class="rob-text">유고 시 전달 리포트 확인함 <small>(시연)</small></span>
         <span class="rob-arrow" aria-hidden="true">→</span>
       </button>
+
       <button class="cover-guide" type="button" data-act="open-delivery">
         <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>
         <span class="cg-text">지정인에게 재산·영업 비밀·특수 물품이 전달되는 방식 보기</span>
         <span class="cg-arrow" aria-hidden="true">→</span>
       </button>
+
       <section class="cover-dokkaebi" aria-labelledby="coverDokTitle">
         <span class="dk-seal" aria-hidden="true">도깨비</span>
         <div style="min-width:0">
@@ -2541,7 +2732,23 @@ details.will-script > .will-script-block:first-of-type{margin-top:8px}
           </details>
         </div>
       </section>
-
+      <!-- 로그인 · 회원가입 · 도깨비 팀 멤버십 입구 (검토용 시연) -->
+      <div class="account-bar" id="accountBar" aria-label="회원가입 및 내 정보">
+        <button class="back-btn account-back" id="accountBackBtn" type="button" data-nav-back aria-label="이전 화면으로 돌아가기" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.6 5.4 7.8 12l6.8 6.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>뒤로</span>
+        </button>
+        <button class="account-chip" id="accountBtn" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seal"/></svg>
+          <span id="accountBtnText">회원가입 · 내 정보</span>
+        </button>
+        <button class="account-member-btn" id="accountMemberBtn" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>
+          <span id="accountMemberText">도깨비 팀 멤버십 신청</span>
+        </button>
+      </div>
+      <p class="cover-core">갑작스러운 <em>사망·치매·사고·의식 불명</em>에 대비해, 미리 지정해 둔 사람에게 <em>내가 원하는 모든 것</em>이 정확히 전달되도록 4단계로 지킵니다</p>
+      <p class="cover-desc">1인 가구 안전 전달 노트 · 지정인 등록이 서비스의 중심입니다</p>
       <div class="sector sector--gold">
         <div class="sector-tag"><span class="sector-pill"><span class="sector-no">01</span><span class="sector-dot">·</span> 오늘의 안부</span></div>
         <div class="sector-body">
@@ -7951,17 +8158,26 @@ details.will-script > .will-script-block:first-of-type{margin-top:8px}
     try { return introVideo.play(); } catch (e) { return null; }
   }
   function startIntroAutoplay(){
+    /* 모바일 브라우저 자동 재생 정책에 맞춰 음소거 상태로 바로 재생한다.
+       소리는 영상 위 「소리 켜기」 버튼이나 영상 컨트롤로 직접 켠다. */
     if (!introVideo) return;
-    var p = playIntroAudible();
+    introAwaitingUnmute = false;
+    introVideo.muted = true;
+    renderIntroSound();
+    var p = null;
+    try { p = introVideo.play(); } catch (e) {}
     if (p && typeof p.catch === "function"){
       p.catch(function(){
-        /* 소리 포함 자동 재생 거부 → 음소거 자동 재생으로 먼저 틀어 두고 첫 터치에 소리를 켠다 */
-        introAwaitingUnmute = true;
-        introVideo.muted = true;
-        renderIntroSound();
-        var p2;
-        try { p2 = introVideo.play(); } catch (e) { return; }
-        if (p2 && typeof p2.catch === "function") p2.catch(function(){ /* 첫 터치를 기다린다 */ });
+        /* 자동 재생이 막힌 환경(절전 모드 등) → 첫 터치·키 입력에 재생을 시작한다 */
+        function startOnGesture(){
+          document.removeEventListener("pointerdown", startOnGesture, true);
+          document.removeEventListener("touchstart", startOnGesture, true);
+          document.removeEventListener("keydown", startOnGesture, true);
+          try { introVideo.play(); } catch (e) {}
+        }
+        document.addEventListener("pointerdown", startOnGesture, true);
+        document.addEventListener("touchstart", startOnGesture, true);
+        document.addEventListener("keydown", startOnGesture, true);
       });
     }
   }
@@ -8097,6 +8313,22 @@ details.will-script > .will-script-block:first-of-type{margin-top:8px}
   };
 
   renderToggle();
+})();
+</script>
+<script>
+/* 히어로 CTA — 기존 탭·등록 절차를 그대로 호출한다 */
+(function(){
+  var start = document.getElementById('heroStart');
+  if (start) start.addEventListener('click', function(){
+    var tab = document.getElementById('tab-recipient');
+    if (tab) tab.click();
+  });
+  var tour = document.getElementById('heroTour');
+  if (tour) tour.addEventListener('click', function(){
+    var target = document.querySelector('.note-head') || document.getElementById('tab-recipient');
+    if (target && target.closest) target = target.closest('.sector') || target;
+    if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 })();
 </script>
 </body>
