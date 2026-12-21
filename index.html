@@ -2614,6 +2614,491 @@ details.more{margin-top:10px}
 .panel-desc{margin-top:8px}
 .panel-topbar{margin-bottom:16px}
 </style>
+<style id="hybrid-light">
+/* ============================================================
+   2026-12-21 하이브리드 — 상단 밤하늘·샴페인 골드 유지 / 하단 백색 전환
+   · 상단(.cover-hero): 헤더 → 공감 문구 → 인트로 영상 → 핵심 약속
+     → 지정인 등록 필요성 → 「지정인 등록 시작하기 →」 CTA 까지 원래 분위기 그대로
+   · 그 아래(.cover-light 부터 푸터까지): 환한 백색(#FFFFFF~#F8F9FA) 바탕
+     · 제목 #1A1D24 · 본문 #1A1D24 · 보조 #555B66 · 카드 #FFFFFF + 1.5px #DDE2EA
+     · 포인트 컬러: 딥 골드/앰버 #9A6B16 · #B8821D (+ 네이비 #1C2B4B)
+     · 문단(섹터) 시작마다 도깨비 마스코트 배지(.sector-mascot)
+   ============================================================ */
+
+/* ---------- 바탕: 상단 히어로 카드 / 하단 백색 ---------- */
+html{color-scheme:light}
+html,body{background:#FFFFFF !important;color:#1A1D24 !important}
+body{line-height:1.65}
+.desk{display:none !important}
+
+.cover{
+  background:transparent !important;border:0 !important;border-radius:0 !important;
+  box-shadow:none !important;overflow:visible !important;
+  padding:0 !important;margin:0 -12px !important;
+}
+@media (min-width:920px){ .cover{margin:0 !important} }
+.cover::before{display:none !important}
+
+.cover-hero{
+  position:relative;overflow:hidden;border-radius:0 0 28px 28px;
+  padding:calc(18px + env(safe-area-inset-top)) 16px 30px;
+  color:#F4F1EA;
+  background:linear-gradient(180deg,#04070C 0%, #0A121F 46%, #070C14 100%);
+  box-shadow:0 18px 40px rgba(8,10,16,.30);
+}
+.cover-hero::before{
+  content:"";position:absolute;inset:10px;border-radius:20px;
+  border:1px solid rgba(214,179,106,.14);pointer-events:none;z-index:1;
+}
+.cover-hero > :not(.hero-sky){position:relative;z-index:1}
+.cover-hero .hero-sky{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+@media (min-width:920px){
+  .cover-hero{border:1px solid rgba(214,179,106,.24);border-radius:28px;padding:calc(18px + env(safe-area-inset-top)) 20px 30px}
+}
+
+/* 전환 경계 — 히어로 카드 아래에서 따뜻한 샴페인 틴트가 백색으로 부드럽게 풀린다 */
+.cover-light{
+  position:relative;
+  margin:0;padding:16px 16px 24px;
+  background:linear-gradient(180deg,#F3EEE1 0%, #FAF8F3 22px, #FFFFFF 92px);
+}
+.cover-light::before{
+  content:"";position:absolute;left:24px;right:24px;top:0;height:1.5px;border-radius:2px;
+  background:linear-gradient(90deg, transparent, rgba(154,107,22,.38) 18%, rgba(184,130,29,.62) 50%, rgba(154,107,22,.38) 82%, transparent);
+  pointer-events:none;
+}
+@media (min-width:920px){
+  .cover-light{padding:20px 0 0;background:transparent}
+  .cover-light::before{left:0;right:0}
+}
+
+/* ---------- 백색 영역 공통 색 변수 ---------- */
+.cover-light,
+.cover-col > .sector,
+.page-col,
+.modal,
+.toast{
+  color-scheme:light;
+  --bg:#FFFFFF; --bg-2:#F8F9FA; --bg-3:#F1F3F6;
+  --panel:#FFFFFF; --item-bg:#F8F9FA; --input-bg:#FFFFFF;
+  --ivory:#1A1D24; --ink:#1A1D24; --ink-2:#555B66; --ink-3:#5B6370;
+  --gold:#8A5E10; --gold-2:#8A5E10; --gold-deep:#6F4C0C;
+  --gold-dim:rgba(154,107,22,.32); --gold-wash:rgba(154,107,22,.08);
+  --hair:#E3E7ED; --hair-2:#ECEFF3; --line:#DDE2EA; --line-2:#E8ECF1;
+  --placeholder:#8791A0; --focus:#9A6B16; --focus-ring:rgba(154,107,22,.20);
+  --danger:#B3261E; --danger-bg:#B3261E; --on-danger:#FFFFFF;
+  --toast-bg:#1A1D24; --toast-ink:#FFFFFF;
+  --shadow:0 1px 2px rgba(16,24,40,.04), 0 10px 26px rgba(16,24,40,.06);
+  --sec-gold:#9A6B16; --sec-gold-rgb:154,107,22;
+  --sec-sky:#1F5E8C; --sec-sky-rgb:31,94,140;
+  --sec-rose:#A83E61; --sec-rose-rgb:168,62,97;
+  --sec-violet:#5B46A3; --sec-violet-rgb:91,70,163;
+  --sec-mint:#1F6B56; --sec-mint-rgb:31,107,86;
+  --sec-coral:#A9572A; --sec-coral-rgb:169,87,42;
+  --card-bg:#FFFFFF; --card-bg-2:#F8F9FA;
+  --card-bd:1.5px solid #DDE2EA;
+  --sub-bg:#F8F9FA; --sub-bd:1px solid #E7EBF0;
+  --navy:#1C2B4B;
+}
+.cover-light ::selection,.cover-col > .sector ::selection,.page-col ::selection,.modal ::selection{background:#EBD399;color:#1A1D24}
+.cover-light :focus-visible,.cover-col > .sector :focus-visible,.page-col :focus-visible,.modal :focus-visible{outline:2px solid #9A6B16;outline-offset:3px}
+
+/* ============================================================
+   문단(섹터) 시작 도깨비 마스코트 배지
+   ============================================================ */
+.sector-tag{display:flex;align-items:center;gap:10px}
+.sector-mascot{
+  flex:none;display:block;width:44px;height:44px;border-radius:50%;overflow:hidden;
+  background:#FFF7E8;border:2px solid #D9B25E;
+  box-shadow:0 3px 10px rgba(154,107,22,.24), 0 0 0 3px rgba(235,211,153,.32);
+}
+.sector-mascot img{display:block;width:100%;height:100%;object-fit:cover}
+@media (max-width:380px){
+  .sector-mascot{width:38px;height:38px;border-width:1.5px}
+}
+
+/* ---------- 표지 아래(백색 시작): 상태·특허·리포트·도깨비·계정 ---------- */
+.cover .hero-status .recipient-badge{
+  background:transparent !important;border:0 !important;color:#555B66 !important;box-shadow:none !important;
+}
+.cover .hero-status .recipient-badge .rb-dot{background:#B8821D !important;box-shadow:0 0 0 4px rgba(184,130,29,.16) !important;animation:none !important}
+.cover .hero-status .recipient-badge .rb-text{color:#555B66 !important}
+.cover .hero-status .recipient-badge .rb-arrow{color:#8A5E10 !important}
+.cover .hero-status .recipient-badge:hover{background:#F8F9FA !important}
+.cover .hero-status .plan-badge{
+  background:#FFFFFF !important;border:1.5px solid #DDE2EA !important;color:#555B66 !important;
+  box-shadow:0 1px 2px rgba(16,24,40,.04) !important;animation:none !important;
+}
+.cover .patent-badge{
+  background:transparent !important;border:0 !important;border-top:1px solid #E3E7ED !important;
+  border-radius:0 !important;box-shadow:none !important;
+}
+.cover .patent-badge > summary{color:#555B66}
+.cover .patent-badge .pb-seal{filter:none !important}
+.cover .patent-badge .pb-text{color:#555B66 !important;font-weight:600}
+.cover .patent-badge .pb-text b{color:#8A5E10 !important}
+.cover .patent-badge .pb-more{color:#555B66 !important}
+.cover .patent-badge[open] > summary{border-bottom-color:#E3E7ED !important}
+.cover .patent-badge .pb-row{border-bottom-color:#E7EBF0 !important}
+.cover .patent-badge .pb-row span{color:#555B66 !important}
+.cover .patent-badge .pb-row b{color:#1A1D24 !important}
+.cover .patent-badge .pb-foot{color:#555B66 !important}
+.cover .patent-badge .pb-link{color:#8A5E10 !important}
+
+.cover .report-open-btn,
+.report-banner .report-open-btn{
+  background:#F4F9FF !important;border:1.5px solid #B9D4EE !important;color:#1C2B4B !important;
+  box-shadow:0 1px 2px rgba(16,24,40,.05) !important;animation:none !important;font-weight:700;
+}
+.cover .report-open-btn .rob-ico,.report-banner .report-open-btn .rob-ico{filter:none !important}
+.cover .report-open-btn .rob-text small,
+.report-banner .report-open-btn .rob-text small{color:#1F5E8C !important}
+.cover .report-open-btn .rob-arrow,.report-banner .report-open-btn .rob-arrow{color:#1F5E8C !important}
+
+.cover .cover-guide{
+  background:#FFFFFF !important;border:1.5px dashed #DCC995 !important;color:#8A5E10 !important;
+  box-shadow:none !important;
+}
+.cover .cover-guide:hover{background:#FBF6E9 !important;border-color:#B8821D !important}
+.cover .cover-guide svg{color:#8A5E10 !important}
+
+.cover .cover-dokkaebi{
+  background:#FFFFFF !important;border:1.5px solid #E3D5B0 !important;border-radius:16px;
+  box-shadow:0 1px 2px rgba(16,24,40,.04), 0 10px 24px rgba(16,24,40,.06) !important;
+}
+.cover .cover-dokkaebi .dk-seal,.dokkaebi .dk-seal{
+  background:linear-gradient(160deg,#9A6B16 0%,#875C10 60%,#6F4C0C 100%) !important;
+  color:#FFFFFF !important;box-shadow:none !important;text-shadow:none !important;
+}
+.cover .cover-dokkaebi .cdk-title{color:#1A1D24 !important;-webkit-text-fill-color:#1A1D24 !important}
+.cover .cover-dokkaebi .cdk-desc{color:#555B66 !important;-webkit-text-fill-color:#555B66 !important}
+.cover .cover-dokkaebi .cdk-desc b{color:#1A1D24 !important}
+
+.cover .account-chip,.cover .account-member-btn{
+  background:#FFFFFF !important;border:1.5px solid #DDE2EA !important;color:#555B66 !important;
+  box-shadow:0 1px 2px rgba(16,24,40,.04) !important;animation:none !important;
+}
+.cover .account-member-btn{color:#8A5E10 !important;border-color:#E3D5B0 !important}
+.cover .account-chip.is-on{background:#FBF4E4 !important;border-color:#B8821D !important;color:#7A5410 !important}
+.cover .account-back{background:#FFFFFF !important;border:1.5px solid #DDE2EA !important;color:#1A1D24 !important;box-shadow:none !important}
+.cover .account-member-btn::before,.cover .account-chip::before{display:none !important}
+
+/* ---------- 페이지·카드 표면 ---------- */
+.page{
+  background:#FFFFFF !important;
+  border:1.5px solid #DDE2EA !important;border-radius:26px;
+  box-shadow:0 1px 2px rgba(16,24,40,.04), 0 14px 34px rgba(16,24,40,.07) !important;
+  color:#1A1D24 !important;
+}
+.page::before{background:linear-gradient(90deg,#B8821D,transparent) !important}
+
+.checkin-card,.card,.sector .sector-surface,.sector .sector-surface.is-tone-b,
+.quiz-card,.rstep,.rconfirm,.membership-status,.modal-sheet,.delivery,.assign-board,
+.partners,.law-box,.plan,.plan.is-current,.points-membership,.will-bridge,.expert-box,
+.co-summary,.dokkaebi,.patent-scene,.patent-ip,.report-banner,.success-box{
+  background:#FFFFFF !important;
+  border:1.5px solid #DDE2EA !important;
+  box-shadow:0 1px 2px rgba(16,24,40,.04), 0 10px 26px rgba(16,24,40,.06) !important;
+  color:#1A1D24 !important;
+}
+.law-box::after,.will-card::before,.modal-sheet::before,.card::before{display:none !important}
+.panel-topbar{
+  background:linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 78%,rgba(255,255,255,0) 100%) !important;
+}
+
+/* 카드 안 서브 박스 */
+.delivery-step,.assign-row,.partner-card,.rcard,.rcard.is-primary,.item,.will-card,
+.will-script,.will-check,.quiz-explain,.points-panel,.pm-calc,.success-summary,
+.contact-card,.sample-bar,.notice,.empty,.req-item,.rstep-dots li,.points-item,
+.day,.co-benefits,.co-applicant,.co-applicant-on,.quiz-opt,.method-chip,.seg-btn,
+.chip span,.tab,.pm-balance,.pm-plan-fixed,.cmp,.expert-types li,.partners-lead,
+.contact-empty,.prep,.rp-card,.rp-scenario,.rp-progress-box,.rp-item,.rp-tab,.rp-empty,
+.req-opt-body,.ds-desc,.success-no,.progress-box{
+  background:#F8F9FA !important;border:1px solid #E7EBF0 !important;box-shadow:none !important;color:#1A1D24 !important;
+}
+.rcard.is-legacy{border-style:dashed !important}
+.rcard.is-primary{border-color:#E3D5B0 !important;background:#FBF6E9 !important}
+.cmp.is-main{background:#FBF6E9 !important;border:1.5px solid #D9BE83 !important}
+.will-check.is-checked{background:#FBF1D9 !important;border-color:#D9BE83 !important}
+.empty,.contact-empty,.sample-bar{border-style:dashed !important}
+.rp-card.is-area{border-left:4px solid var(--acc,#9A6B16) !important}
+.req-opt input:checked + .req-opt-body{border-color:#B8821D !important;background:#FBF4E4 !important}
+
+/* 도깨비 이야기 그림 카드 */
+.story-card{
+  background:#FFFFFF !important;border:1.5px solid #E3D5B0 !important;
+  box-shadow:0 1px 2px rgba(16,24,40,.04), 0 10px 22px rgba(16,24,40,.06) !important;
+}
+.story-card img{border-color:#E7EBF0 !important;background:#F8F9FA !important}
+.story-card figcaption{color:#1A1D24 !important}
+.story-card figcaption b{color:#8A5E10 !important}
+.story-num{
+  background:linear-gradient(160deg,#F6E3AE 0%,#E2C079 52%,#BC954B 100%) !important;
+  color:#1A1204 !important;box-shadow:inset 0 1px 0 rgba(255,252,240,.8), 0 2px 0 #7C5A22 !important;
+}
+
+/* ---------- 제목·본문 글씨 ---------- */
+.note-title,.checkin-top h2,.card h2,.modal-title,.panel-head h3,.sub-title,
+.delivery-title,.assign-title,.law-title,h4.section-title,.ps-title,.partners-title,
+.plan-name,.will-bridge-title,.expert-title,.pm-title,.cmp-title,.empty-title,
+.rp-name,.rp-step-title,.rcard-name,.item-title,.rp-item-title,.rp-area-name,
+.success-summary dd,.meta-grid dd,.contact-name,.field-label,.will-check-title,
+.quiz-q,.points-history-title,.notice-title,.will-bridge-body,.will-bridge-body b,
+.law-body,.law-body b,.ds-desc b,.ds-lead b,.will-lead strong,.rp-body,.rp-meta dd,
+.will-name,.rstep-title,.rconfirm-title,.dk-title,.ms-title,.inline-form .form-title,
+.contact-empty .ce-title,.cdk-title,.empty-desc,.section-title,.section-label,
+.partner-name,.expert-types li,.law-foot,.fine-print b,.agreeday,.quiz-explain-title,
+.success-title,.success-lead,.rp-empty-title,.rp-scenario-title,.prep-head b,.prep-next{
+  color:#1A1D24 !important;-webkit-text-fill-color:#1A1D24 !important;text-shadow:none !important;
+}
+.delivery-title em{color:#8A5E10 !important;-webkit-text-fill-color:#8A5E10 !important;text-decoration-color:#D9BE83 !important}
+.rp-progress-box b,.item-memo,.rcard-line,.rcard-meta,.meta-grid dt,.delivery-lead,
+.delivery-note,.hint,.panel-desc,.sub-desc,.quiz-explain-body,.modal-sub,.rp-meta dt,
+.rp-line,.note-sub,.checkin-say,.ds-lead,.ds-desc,.demo-note,.points-bar-note,
+.points-rule,.points-empty,.points-history-count,.empty-desc,.partners-sub,.partners-note,
+.expert-desc,.law-foot,.plan-for,.pm-note,.will-script-note,.will-lead,.will-warn,
+.will-sample,.signup-next-hint,.profile-ms-hint,.co-demo-note,.co-points-note,.co-simple,
+.pi-meta,.pi-note,.pi-body,.ps-lead,.rp-step-sub,.rp-empty-desc,.rp-area-count,.rp-note,
+.rp-who,.rp-flow,.rp-progress-box,.days-label,.stamp-reward span,.quiz-meta,.quiz-feedback,
+.rcard-areas,.rcard-area-label,.rconfirm-sub,.rstep-kicker,.rstep-sub,.req-meta,.req-main,
+.wait,.foot,.foot span,.days-label span{
+  color:#555B66 !important;-webkit-text-fill-color:#555B66 !important;
+}
+
+/* 강조색 글씨 */
+.today-date,.quiz-reward,.delivery-kicker,.ps-kicker,.section-label,.cmp-kicker,.ds-title,
+.ps-title .ps-title-nowrap,.quiz-feedback.is-correct,.quiz-explain-title,.text-link,
+.streak-line b,.prep-head b,.plan-price b,.points-total,.will-script-label,
+.will-check.is-checked .will-check-title,.points-go,.rp-scenario-title,.rp-plan-pill,
+.pm-result dd,.reward,.saved-flag,.signup-next-link,.pi-link,.pi-kicker,.ps-kicker,
+.co-benefits-title,.co-total,.co-total strong,.stamp-reward b,.today-date,.rp-prio-label,
+.story-card figcaption b,.step-kicker,.entry-kicker{
+  color:#8A5E10 !important;-webkit-text-fill-color:#8A5E10 !important;
+}
+.delivery-kicker svg,.sub-title svg,.notice svg,.panel-head svg,.rp-scenario svg{color:#8A5E10 !important}
+.foot strong{color:#8A5E10 !important}
+.will-bridge-body b,.partners-lead b,.plan-feats em,.dk-sub b,.dk-roles b,.dk-foot b,
+.dk-patent b,.pi-body b,.pi-meta b,.co-benefits-title b,.law-body b,.ds-desc b,.ds-lead b{color:#1A1D24 !important}
+.partners-lead b,.plan-feats em,.will-bridge-body b{color:#7A5410 !important}
+
+/* ---------- 「지정인 등록」 탭·탭들 ---------- */
+.tab{background:#FFFFFF !important;border:1.5px solid #DDE2EA !important;color:#555B66 !important}
+.tab svg{color:#8A5E10 !important;opacity:.85 !important}
+.tab[aria-selected="true"]{background:#FBF4E4 !important;border-color:#B8821D !important;color:#7A5410 !important;box-shadow:none !important}
+.tab[aria-selected="true"] svg{color:#8A5E10 !important;opacity:1 !important}
+.tab .tab-count{background:#F1F3F6 !important;border:1px solid #DDE2EA !important;color:#555B66 !important}
+.tab[aria-selected="true"] .tab-count{background:#FFFFFF !important;border-color:#D9BE83 !important;color:#7A5410 !important}
+
+.tabs .tab.tab-primary,
+.tabs .tab.tab-primary[aria-selected="true"]{
+  background:linear-gradient(180deg,#9A6B16 0%,#8A5E10 55%,#77510D 100%) !important;
+  border:1.5px solid #7E560E !important;color:#FFFFFF !important;
+  box-shadow:0 6px 16px rgba(122,84,16,.26), inset 0 1px 0 rgba(255,246,214,.35) !important;
+  animation:none !important;
+}
+.tabs .tab.tab-primary::before{display:none !important;animation:none !important}
+.tabs .tab.tab-primary .tab-label{color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF !important;text-shadow:none !important}
+.tabs .tab.tab-primary svg{color:#FFF3D0 !important;filter:none !important;opacity:1 !important}
+.tabs .tab.tab-primary .tab-count,
+.tabs .tab.tab-primary[aria-selected="true"] .tab-count{
+  background:#FFFFFF !important;border-color:#FFFFFF !important;color:#7A5410 !important;box-shadow:none !important;
+}
+
+/* ---------- 상단바·뒤로 버튼 ---------- */
+.back-btn{background:#FFFFFF !important;border:1.5px solid #DDE2EA !important;color:#1A1D24 !important;box-shadow:0 1px 2px rgba(16,24,40,.05) !important;font-weight:700}
+.back-btn:hover{background:#F3F5F8 !important;border-color:#CBD2DC !important;color:#1A1D24 !important}
+.panel-crumb{background:#F1F3F6 !important;border:1px solid #DDE2EA !important;color:#555B66 !important}
+
+/* ---------- 버튼 ---------- */
+.btn-primary{background:#9A6B16 !important;border-color:#8A5E10 !important;color:#FFFFFF !important;box-shadow:0 4px 12px rgba(122,84,16,.22) !important}
+.btn-primary:hover{filter:brightness(.95) !important}
+.btn-line{background:#FFFFFF !important;border-color:#D3BC8A !important;color:#7A5410 !important}
+.btn-line:hover{background:#FBF4E4 !important;border-color:#B8821D !important}
+.btn-ghost{background:transparent !important;color:#555B66 !important}
+.btn-ghost:hover{background:#F1F3F6 !important;color:#1A1D24 !important}
+.btn-navy{background:#1C2B4B !important;border-color:#1C2B4B !important;color:#FFFFFF !important;box-shadow:none !important}
+.btn-navy:hover{background:#263A63 !important}
+.btn:disabled{background:#EEF1F5 !important;border-color:#E3E7ED !important;color:#5B6370 !important}
+.btn-danger{background:#B3261E !important;border-color:#B3261E !important;color:#FFFFFF !important;box-shadow:none !important}
+.btn-text-danger{color:#B3261E !important}
+
+/* ---------- 입력·선택 ---------- */
+.input,.select-wrap select,textarea.input{
+  background:#FFFFFF !important;border:1.5px solid #CBD2DC !important;color:#1A1D24 !important;
+}
+.input::placeholder,textarea.input::placeholder{color:#727C8A !important}
+.input:focus,textarea.input:focus,.select-wrap select:focus{border-color:#8A5E10 !important;box-shadow:0 0 0 3px rgba(154,107,22,.16) !important}
+.select-wrap select option{background:#FFFFFF !important;color:#1A1D24 !important}
+.seg-btn{background:#FFFFFF !important;border:1.5px solid #DDE2EA !important;color:#555B66 !important}
+.seg-btn[aria-pressed="true"],.method-chip[aria-pressed="true"],.chip input:checked + span{
+  background:#9A6B16 !important;border-color:#8A5E10 !important;color:#FFFFFF !important;font-weight:700;
+}
+.method-chip::before{border-color:#B9C0CC !important}
+.method-chip[aria-pressed="true"]::before{border-color:#FFFFFF !important;background:radial-gradient(circle,#FFFFFF 0 44%,transparent 50%) !important}
+.switch{background:#FFFFFF !important;border-color:#DDE2EA !important;color:#555B66 !important}
+.switch-track{background:#D5DAE2 !important}
+.switch.is-on{border-color:#8A5E10 !important;color:#7A5410 !important}
+.switch.is-on .switch-track{background:#9A6B16 !important}
+.switch.is-on .switch-thumb{background:#FFFFFF !important}
+.will-check input:checked ~ .will-check-box{background:#9A6B16 !important;border-color:#8A5E10 !important}
+.will-check-box::after{border-color:#FFFFFF !important}
+.field-label .req,.req{background:#FBF1D9 !important;border-color:#E3D5B0 !important;color:#7A5410 !important}
+.field-err,.form-error{color:#B3261E !important}
+.agree-row input{accent-color:#8A5E10 !important}
+
+/* ---------- 접기(자세히 보기) ---------- */
+details.more > summary{
+  background:#F8F9FA !important;border:1px solid #E3E7ED !important;color:#7A5410 !important;
+}
+details.more[open] > summary{background:#FBF4E4 !important;border-color:#D9BE83 !important}
+details.more > :not(summary){color:#555B66}
+details.more > :not(summary) b{color:#1A1D24}
+
+/* ---------- 오늘의 안부 ---------- */
+.stamp-btn{
+  background:#FBF8F0 !important;border:2px dashed #CDB782 !important;box-shadow:none !important;animation:none !important;
+  color:#7A5410 !important;
+}
+.stamp-btn:not(.is-done)::before,.stamp-btn:not(.is-done)::after{display:none !important}
+.stamp-btn:not(.is-done) .stamp-text{color:#7A5410 !important;text-shadow:none !important}
+.stamp-btn .stamp-house{color:#8A5E10 !important}
+.stamp-btn.is-done{background:#9A6B16 !important;border:2px solid #9A6B16 !important;color:#FFFFFF !important;box-shadow:0 6px 16px rgba(122,84,16,.24) !important}
+.stamp-btn.is-done .stamp-house,.stamp-btn.is-done .stamp-text{color:#FFFFFF !important}
+.stamp-btn .fx-sweep{display:none !important}
+.day .d-seal{background:#9A6B16 !important;color:#FFFFFF !important;box-shadow:none !important}
+.day.is-today{border-color:#B8821D !important;background:#FBF4E4 !important}
+.day.is-today .d-num{color:#7A5410 !important}
+.day.is-done{background:#FBF1D9 !important}
+.day .d-num{color:#1A1D24 !important}
+.day .d-wd{color:#555B66 !important}
+.days-wrap,.points-history{border-top-color:#E7EBF0 !important}
+.days-label span{color:#555B66 !important}
+
+/* ---------- 퀴즈·포인트 ---------- */
+.points-bar{background:#E7EBF0 !important;border-color:#E7EBF0 !important}
+.points-bar span{background:linear-gradient(90deg,#B8821D,#9A6B16) !important}
+.points-total span{color:#8A5E10 !important}
+.prep-seg{background:#E3E7ED !important}
+.prep-seg.on{background:linear-gradient(90deg,#B8821D,#9A6B16) !important;box-shadow:none !important}
+.quiz-opt-num{color:#8A5E10 !important}
+.quiz-opt.is-correct{background:#FBF1D9 !important;border-color:#B8821D !important;box-shadow:none !important}
+.quiz-opt.is-wrong{background:#F9E9E6 !important;border-color:#DBB0A6 !important;color:#6E4B45 !important}
+.quiz-opt.is-wrong .quiz-opt-text{color:#6E4B45 !important}
+.quiz-opt.is-wrong .quiz-opt-num{color:#B3261E !important}
+.person-chip{background:#FBF1D9 !important;border:1px solid #D9BE83 !important;color:#5E4209 !important}
+.person-chip small{color:#555B66 !important}
+.person-chip.is-second{background:#F8F9FA !important;border-color:#DDE2EA !important;color:#1A1D24 !important}
+.quiz-opt:not(:disabled):hover{background:#F3F5F8 !important;border-color:#CBD2DC !important}
+.quiz-feedback.is-wrong{color:#B3261E !important}
+.quiz-explain{background:#F8F9FA !important}
+
+/* ---------- 배지·강조 칩 ---------- */
+.sector .sector-pill{color:#8A5E10 !important}
+.sector .sector-no{color:#8A5E10 !important;background:transparent !important;border:0 !important}
+.rprio,.rp-plan-pill,.rp-chip.is-all,.ds-num,.contact-avatar,.rp-step-num,
+.success-seal,.rstep-dots li.is-current span{
+  background:#9A6B16 !important;border-color:#8A5E10 !important;color:#FFFFFF !important;box-shadow:none !important;
+}
+.rprio.is-second{background:transparent !important;border:1px solid #D9BE83 !important;color:#7A5410 !important}
+.rp-step.is-current .rp-step-num{background:#1C2B4B !important;border-color:#1C2B4B !important;color:#FFFFFF !important}
+.rp-plan-pill.is-free{background:#F1F3F6 !important;border:1px solid #DDE2EA !important;color:#555B66 !important}
+.rp-chip{background:#FBF4E4 !important;border-color:#D9BE83 !important;color:#7A5410 !important}
+.rp-tag{background:#EEF4FA !important;border-color:#C5D8EA !important;color:#1F5E8C !important}
+.rp-tag.is-sample{background:transparent !important;border-style:dashed !important;color:#555B66 !important;border-color:#CBD2DC !important}
+.rp-step-badge{background:#EAF5F0 !important;color:#1F6B56 !important;border-color:#BBD8CB !important}
+.rp-tab{background:#FFFFFF !important;border:1.5px solid #DDE2EA !important;color:#555B66 !important}
+.rp-tab[aria-selected="true"]{background:#1C2B4B !important;border-color:#1C2B4B !important;color:#FFFFFF !important;box-shadow:none !important}
+.rp-check{background:#FFFFFF !important;border-color:#CBD2DC !important;color:#555B66 !important}
+.rp-check[aria-pressed="true"]{background:#EAF5F0 !important;border-color:#1F6B56 !important;color:#1A5545 !important}
+.rp-check[aria-pressed="true"]::before{background:#1F6B56 !important;border-color:#1F6B56 !important;color:#FFFFFF !important}
+.rp-item.is-done{background:#EAF5F0 !important;border-color:#9BC4B2 !important}
+.rp-progress-bar{background:#E7EBF0 !important}
+.rp-progress-bar span{background:linear-gradient(90deg,#B8821D,#9A6B16) !important}
+.rp-text-area,.rp-text-box textarea,#rpTextArea{background:#FFFFFF !important;border:1.5px solid #CBD2DC !important;color:#1A1D24 !important}
+.rp-scenario-title{color:#7A5410 !important}
+.rp-who .rp-rel{color:#1F5E8C !important;border-color:#C5D8EA !important}
+.area-chip{background:#FFFFFF !important;border:1.5px solid #DDE2EA !important;color:#555B66 !important}
+.area-chip.is-all,.area-chip[aria-pressed="true"]{background:#9A6B16 !important;border-color:#8A5E10 !important;color:#FFFFFF !important}
+
+/* ---------- 퀴즈 강조 칩·토글 ---------- */
+.quiz-card h2 .quiz-reward,.area-chip.is-all,.will-progress.is-done{
+  background:#7A5410 !important;border-color:#7A5410 !important;color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;box-shadow:none !important;animation:none !important;text-shadow:none !important;
+}
+.quiz-reward{background:#7A5410 !important;color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF !important}
+.partner-btn.is-call{background:#1C2B4B !important;border-color:#1C2B4B !important;color:#FFFFFF !important;box-shadow:none !important}
+.co-points-toggle input:checked + .co-check{background:#9A6B16 !important;border-color:#8A5E10 !important}
+
+/* ---------- 파트너·유언·요금 안쪽 ---------- */
+.plan-feats li::before{border-color:#8A5E10 !important}
+.plan.is-current .plan-name::after{color:#8A5E10 !important}
+.contact-rel{background:#FBF4E4 !important;border-color:#D9BE83 !important;color:#7A5410 !important}
+.tag-kind{background:#FBF4E4 !important;border-color:#D9BE83 !important;color:#7A5410 !important}
+.tag-sample{background:transparent !important;border-color:#CBD2DC !important;color:#555B66 !important}
+.co-benefits{background:#FBF6E9 !important;border-color:#E3D5B0 !important}
+.co-applicant-on span:first-child{color:#7A5410 !important}
+.success-no{background:#FFFFFF !important;border-color:#D9BE83 !important;color:#555B66 !important}
+.success-no b{color:#7A5410 !important}
+.pm-calc .pm-result{background:#FBF4E4 !important}
+.pm-calc .pm-result dd,.pm-calc .pm-result.is-zero dd{color:#7A5410 !important;text-shadow:none !important}
+.will-script{background:#F8F9FA !important}
+.membership-status .success-summary{background:#F8F9FA !important}
+.will-progress.is-done{background:#1F6B56 !important;border-color:#1F6B56 !important;color:#FFFFFF !important}
+.status-pill{background:#FBF4E4 !important;border-color:#D9BE83 !important;color:#7A5410 !important}
+
+/* ---------- 특허 구조도 (SVG 글씨를 먹빛으로) ---------- */
+.ps-diagram text{fill:#1A1D24 !important}
+.ps-diagram .ps-arrow-label--key{fill:#7A5410 !important}
+.ps-diagram > g[fill="#F7D98C"]{display:none !important}
+.ps-designee{background:#EEF6F2 !important;border-color:#BBD6C9 !important}
+.ps-designee-title{color:#1A5545 !important}
+.ps-designee-list li{color:#294F42 !important}
+.ps-designee-list li::before,.ps-dot--green{background:#1F6B56 !important;box-shadow:none !important}
+.ps-designee-list b{color:#123A2F !important}
+.patent-scene .ps-lead{color:#555B66 !important}
+.patent-scene .ps-lead b{color:#1A1D24 !important}
+.pi-body{color:#555B66 !important}
+.pi-kicker,.pi-title{color:#1A1D24 !important}
+.pi-link{color:#8A5E10 !important}
+
+/* ---------- 유고 시 전달 리포트 배너 ---------- */
+.report-banner .rbanner-kicker{color:#8A5E10 !important}
+.report-banner .rbanner-title{color:#1A1D24 !important;-webkit-text-fill-color:#1A1D24 !important}
+.report-banner .rbanner-desc{color:#555B66 !important}
+
+/* ---------- 표지 아래 안내 박스(CTA 약속) ---------- */
+.page .cta-promise{
+  background:#FBF6E9 !important;border:1.5px solid #E3D5B0 !important;
+  box-shadow:none !important;color:#555B66 !important;text-shadow:none !important;
+}
+.page .cta-promise em{color:#8A5E10 !important}
+.page .cta-promise b{color:#1A1D24 !important}
+
+/* ---------- 표지 첫 화면 아래 남는 작은 문구(숨김 유지) ---------- */
+.cover .cover-core,.cover .cover-desc{display:none !important}
+
+/* ---------- 모달 ---------- */
+.modal-backdrop{background:rgba(18,22,32,.52) !important}
+.modal-sheet{background:#FFFFFF !important;border:1.5px solid #DDE2EA !important;color:#1A1D24 !important}
+.modal-x{background:#F1F3F6 !important;border:1px solid #DDE2EA !important;color:#1A1D24 !important}
+.modal-back{background:#FFFFFF !important;border:1.5px solid #DDE2EA !important;color:#1A1D24 !important}
+.modal-title{color:#1A1D24 !important}
+.modal-sub{color:#555B66 !important}
+
+/* ---------- 토스트 ---------- */
+.toast{background:#1A1D24 !important;color:#FFFFFF !important;box-shadow:0 10px 26px rgba(16,24,40,.28) !important}
+
+/* ---------- 표지 아래 계정·멤버십 계열 안내 ---------- */
+.dk-sub,.dk-roles,.dk-foot,.dk-patent{color:#555B66 !important}
+.dk-sub b,.dk-roles b,.dk-foot b,.dk-patent b{color:#1A1D24 !important}
+.dk-roles li > span{background:#9A6B16 !important;color:#FFFFFF !important}
+.dk-foot{border-top-color:#E7EBF0 !important}
+
+/* 남은 장식 정리 */
+.stamp-btn{animation:none !important}
+.account-member-btn:not(.is-active),.plan-badge{animation:none !important}
+.plan-badge::before,.plan-badge::after{display:none !important}
+</style>
 </head>
 <body>
 
@@ -2641,6 +3126,7 @@ details.more{margin-top:10px}
   <aside class="cover-col" aria-label="표지와 오늘의 안부">
 
     <div class="cover">
+      <div class="cover-hero">
       <canvas class="hero-sky" id="heroSky" aria-hidden="true"></canvas>
       <header class="cover-head">
         <svg class="emblem" viewBox="0 0 64 64" aria-hidden="true">
@@ -2760,6 +3246,8 @@ details.more{margin-top:10px}
         <button class="hero-start" id="heroStart" type="button"><span>지정인 등록 시작하기</span><span class="hs-arrow" aria-hidden="true">→</span></button>
         <button class="hero-tour" id="heroTour" type="button">먼저 둘러보기</button>
       </div>
+      </div><!-- /.cover-hero -->
+      <div class="cover-light">
       <div class="hero-status">
       <button class="recipient-badge is-empty" id="recipientBadge" type="button" aria-label="지정인 등록 상태 — 지정인 등록 탭으로 이동">
         <span class="rb-dot" aria-hidden="true"></span>
@@ -2825,7 +3313,7 @@ details.more{margin-top:10px}
       <p class="cover-core">갑작스러운 <em>사망·치매·사고·의식 불명</em>에 대비해, 미리 지정해 둔 사람에게 <em>내가 원하는 모든 것</em>이 정확히 전달되도록 4단계로 지킵니다</p>
       <p class="cover-desc">1인 가구 안전 전달 노트 · 지정인 등록이 서비스의 중심입니다</p>
       <div class="sector sector--gold">
-        <div class="sector-tag"><span class="sector-pill"><span class="sector-no">01</span><span class="sector-dot">·</span> 오늘의 안부</span></div>
+        <div class="sector-tag"><span class="sector-mascot" aria-hidden="true"><img src="img/dokkaebi-mascot.png" alt="" width="40" height="40" decoding="async"></span><span class="sector-pill"><span class="sector-no">01</span><span class="sector-dot">·</span> 오늘의 안부</span></div>
         <div class="sector-body">
       <section class="checkin-card sector-surface" aria-labelledby="checkinTitle">
         <div class="checkin-top">
@@ -2858,11 +3346,12 @@ details.more{margin-top:10px}
       </section>
         </div>
       </div>
+      </div><!-- /.cover-light -->
     </div>
 
     <!-- 오늘의 추억 퀴즈 · 포인트 -->
     <div class="sector sector--sky">
-      <div class="sector-tag"><span class="sector-pill"><span class="sector-no">02</span><span class="sector-dot">·</span> 오늘의 추억 퀴즈</span></div>
+      <div class="sector-tag"><span class="sector-mascot" aria-hidden="true"><img src="img/dokkaebi-mascot.png" alt="" width="40" height="40" decoding="async"></span><span class="sector-pill"><span class="sector-no">02</span><span class="sector-dot">·</span> 오늘의 추억 퀴즈</span></div>
       <div class="sector-body">
     <section class="card quiz-card sector-surface is-tone-b" id="quizCard" aria-labelledby="quizTitle">
       <div class="quiz-head">
@@ -2908,7 +3397,7 @@ details.more{margin-top:10px}
     </div>
 
     <div class="sector sector--violet">
-      <div class="sector-tag"><span class="sector-pill"><span class="sector-no">03</span><span class="sector-dot">·</span> 안부 지킴 설정</span></div>
+      <div class="sector-tag"><span class="sector-mascot" aria-hidden="true"><img src="img/dokkaebi-mascot.png" alt="" width="40" height="40" decoding="async"></span><span class="sector-pill"><span class="sector-no">03</span><span class="sector-dot">·</span> 안부 지킴 설정</span></div>
       <div class="sector-body">
     <section class="card settings-card sector-surface" aria-labelledby="settingsTitle">
       <h2 id="settingsTitle">안부 지킴 설정</h2>
@@ -2940,7 +3429,7 @@ details.more{margin-top:10px}
     <div class="page">
 
       <div class="sector sector--gold sector--first">
-        <div class="sector-tag"><span class="sector-pill"><span class="sector-no">04</span><span class="sector-dot">·</span> 나의 정리 노트</span></div>
+        <div class="sector-tag"><span class="sector-mascot" aria-hidden="true"><img src="img/dokkaebi-mascot.png" alt="" width="40" height="40" decoding="async"></span><span class="sector-pill"><span class="sector-no">04</span><span class="sector-dot">·</span> 나의 정리 노트</span></div>
         <div class="sector-body sector-plain">
       <header class="note-head">
         <div>
@@ -3012,7 +3501,7 @@ details.more{margin-top:10px}
         </section>
 
         <div class="sector sector--gold sector--first">
-          <div class="sector-tag"><span class="sector-pill"><span class="sector-no">05</span><span class="sector-dot">·</span> 지정인 전달 방식</span></div>
+          <div class="sector-tag"><span class="sector-mascot" aria-hidden="true"><img src="img/dokkaebi-mascot.png" alt="" width="40" height="40" decoding="async"></span><span class="sector-pill"><span class="sector-no">05</span><span class="sector-dot">·</span> 지정인 전달 방식</span></div>
           <div class="sector-body">
         <!-- ===== 등록특허 제10-2444921호 「비밀정보 관리방법」 비밀 전달 구조도 ===== -->
         <section class="patent-scene" id="patentScene" aria-labelledby="patentSceneTitle">
@@ -3218,7 +3707,7 @@ details.more{margin-top:10px}
 
         <!-- 영역별 지정인 배정 현황 -->
         <div class="sector sector--sky">
-          <div class="sector-tag"><span class="sector-pill"><span class="sector-no">06</span><span class="sector-dot">·</span> 영역별 지정인 현황</span></div>
+          <div class="sector-tag"><span class="sector-mascot" aria-hidden="true"><img src="img/dokkaebi-mascot.png" alt="" width="40" height="40" decoding="async"></span><span class="sector-pill"><span class="sector-no">06</span><span class="sector-dot">·</span> 영역별 지정인 현황</span></div>
           <div class="sector-body">
         <section class="assign-board sector-surface is-tone-b" id="assignBoard" aria-labelledby="assignBoardTitle">
           <div class="assign-head">
@@ -3232,7 +3721,7 @@ details.more{margin-top:10px}
         </div>
 
         <div class="sector sector--rose">
-          <div class="sector-tag"><span class="sector-pill"><span class="sector-no">07</span><span class="sector-dot">·</span> 등록된 지정인</span></div>
+          <div class="sector-tag"><span class="sector-mascot" aria-hidden="true"><img src="img/dokkaebi-mascot.png" alt="" width="40" height="40" decoding="async"></span><span class="sector-pill"><span class="sector-no">07</span><span class="sector-dot">·</span> 등록된 지정인</span></div>
           <div class="sector-body sector-surface sector-panel">
         <div class="panel-head">
           <h3>등록된 지정인</h3>
@@ -3413,7 +3902,7 @@ details.more{margin-top:10px}
           <span class="panel-crumb">자산·보험</span>
         </div>
         <div class="sector sector--sky sector--first">
-          <div class="sector-tag"><span class="sector-pill"><span class="sector-no">05</span><span class="sector-dot">·</span> 자산·보험 목록</span></div>
+          <div class="sector-tag"><span class="sector-mascot" aria-hidden="true"><img src="img/dokkaebi-mascot.png" alt="" width="40" height="40" decoding="async"></span><span class="sector-pill"><span class="sector-no">05</span><span class="sector-dot">·</span> 자산·보험 목록</span></div>
           <div class="sector-body sector-surface sector-panel">
         <div class="notice">
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg>
@@ -3452,7 +3941,7 @@ details.more{margin-top:10px}
 
         <!-- 영역별 추천 연결처 -->
         <div class="sector sector--mint">
-          <div class="sector-tag"><span class="sector-pill"><span class="sector-no">06</span><span class="sector-dot">·</span> 추천 연결처</span></div>
+          <div class="sector-tag"><span class="sector-mascot" aria-hidden="true"><img src="img/dokkaebi-mascot.png" alt="" width="40" height="40" decoding="async"></span><span class="sector-pill"><span class="sector-no">06</span><span class="sector-dot">·</span> 추천 연결처</span></div>
           <div class="sector-body">
         <section class="partners sector-surface" aria-labelledby="partnersAssetTitle">
           <h4 class="partners-title" id="partnersAssetTitle">바로 연락 가능한 추천 연결처</h4>
@@ -3492,7 +3981,7 @@ details.more{margin-top:10px}
         </div>
 
         <div class="sector sector--rose sector--first">
-          <div class="sector-tag"><span class="sector-pill"><span class="sector-no">05</span><span class="sector-dot">·</span> 소중한 사람</span></div>
+          <div class="sector-tag"><span class="sector-mascot" aria-hidden="true"><img src="img/dokkaebi-mascot.png" alt="" width="40" height="40" decoding="async"></span><span class="sector-pill"><span class="sector-no">05</span><span class="sector-dot">·</span> 소중한 사람</span></div>
           <div class="sector-body">
         <div class="sub sector-surface sector-panel">
           <div class="sub-head">
@@ -3520,7 +4009,7 @@ details.more{margin-top:10px}
         </div>
 
         <div class="sector sector--mint">
-          <div class="sector-tag"><span class="sector-pill"><span class="sector-no">06</span><span class="sector-dot">·</span> 함께 사는 반려동물</span></div>
+          <div class="sector-tag"><span class="sector-mascot" aria-hidden="true"><img src="img/dokkaebi-mascot.png" alt="" width="40" height="40" decoding="async"></span><span class="sector-pill"><span class="sector-no">06</span><span class="sector-dot">·</span> 함께 사는 반려동물</span></div>
           <div class="sector-body">
         <div class="sub sector-surface sector-panel is-tone-b">
           <div class="sub-head">
@@ -3554,7 +4043,7 @@ details.more{margin-top:10px}
 
         <!-- 영역별 추천 연결처 -->
         <div class="sector sector--sky">
-          <div class="sector-tag"><span class="sector-pill"><span class="sector-no">07</span><span class="sector-dot">·</span> 추천 연결처</span></div>
+          <div class="sector-tag"><span class="sector-mascot" aria-hidden="true"><img src="img/dokkaebi-mascot.png" alt="" width="40" height="40" decoding="async"></span><span class="sector-pill"><span class="sector-no">07</span><span class="sector-dot">·</span> 추천 연결처</span></div>
           <div class="sector-body">
         <section class="partners sector-surface" aria-labelledby="partnersCareTitle">
           <h4 class="partners-title" id="partnersCareTitle">바로 연락 가능한 추천 연결처</h4>
@@ -3607,7 +4096,7 @@ details.more{margin-top:10px}
 
         <!-- 못 다한 나만의 이야기 · 영업 비밀 · 나만의 스토리 -->
         <div class="sector sector--violet sector--first">
-          <div class="sector-tag"><span class="sector-pill"><span class="sector-no">05</span><span class="sector-dot">·</span> 이야기·영업 비밀</span></div>
+          <div class="sector-tag"><span class="sector-mascot" aria-hidden="true"><img src="img/dokkaebi-mascot.png" alt="" width="40" height="40" decoding="async"></span><span class="sector-pill"><span class="sector-no">05</span><span class="sector-dot">·</span> 이야기·영업 비밀</span></div>
           <div class="sector-body">
         <div class="sub story-block sector-surface sector-panel" id="storyBlock">
           <div class="sub-head">
@@ -3642,7 +4131,7 @@ details.more{margin-top:10px}
         </div>
 
         <div class="sector sector--gold">
-          <div class="sector-tag"><span class="sector-pill"><span class="sector-no">06</span><span class="sector-dot">·</span> 장례·유품·디지털 정리</span></div>
+          <div class="sector-tag"><span class="sector-mascot" aria-hidden="true"><img src="img/dokkaebi-mascot.png" alt="" width="40" height="40" decoding="async"></span><span class="sector-pill"><span class="sector-no">06</span><span class="sector-dot">·</span> 장례·유품·디지털 정리</span></div>
           <div class="sector-body">
         <div class="sub sector-surface sector-panel is-tone-b">
         <div class="write-field">
@@ -3686,7 +4175,7 @@ details.more{margin-top:10px}
 
         <!-- 영역별 추천 연결처 -->
         <div class="sector sector--coral">
-          <div class="sector-tag"><span class="sector-pill"><span class="sector-no">07</span><span class="sector-dot">·</span> 추천 연결처</span></div>
+          <div class="sector-tag"><span class="sector-mascot" aria-hidden="true"><img src="img/dokkaebi-mascot.png" alt="" width="40" height="40" decoding="async"></span><span class="sector-pill"><span class="sector-no">07</span><span class="sector-dot">·</span> 추천 연결처</span></div>
           <div class="sector-body">
         <section class="partners sector-surface" aria-labelledby="partnersLifeTitle">
           <h4 class="partners-title" id="partnersLifeTitle">바로 연락 가능한 추천 연결처</h4>
@@ -3733,7 +4222,7 @@ details.more{margin-top:10px}
           <span class="panel-crumb">법률·멤버십</span>
         </div>
         <div class="sector sector--coral sector--first">
-          <div class="sector-tag"><span class="sector-pill"><span class="sector-no">05</span><span class="sector-dot">·</span> 법적 효력 안내</span></div>
+          <div class="sector-tag"><span class="sector-mascot" aria-hidden="true"><img src="img/dokkaebi-mascot.png" alt="" width="40" height="40" decoding="async"></span><span class="sector-pill"><span class="sector-no">05</span><span class="sector-dot">·</span> 법적 효력 안내</span></div>
           <div class="sector-body">
         <div class="law-box sector-surface">
           <div class="law-head">
@@ -3783,7 +4272,7 @@ details.more{margin-top:10px}
 
         <!-- ===== 무료 유언 가이드 (0원 · 자필증서 / 영상·녹음) ===== -->
         <div class="sector sector--gold">
-          <div class="sector-tag"><span class="sector-pill"><span class="sector-no">06</span><span class="sector-dot">·</span> 무료 유언 가이드</span></div>
+          <div class="sector-tag"><span class="sector-mascot" aria-hidden="true"><img src="img/dokkaebi-mascot.png" alt="" width="40" height="40" decoding="async"></span><span class="sector-pill"><span class="sector-no">06</span><span class="sector-dot">·</span> 무료 유언 가이드</span></div>
           <div class="sector-body sector-surface sector-panel">
         <section class="will-free" aria-labelledby="willFreeTitle">
           <h4 class="section-title" id="willFreeTitle">무료로 법적 효력 갖추는 2가지 방법</h4>
@@ -4024,7 +4513,7 @@ details.more{margin-top:10px}
 
         <!-- ===== 「도깨비」 전담 전달 제도 ===== -->
         <div class="sector sector--violet">
-          <div class="sector-tag"><span class="sector-pill"><span class="sector-no">07</span><span class="sector-dot">·</span> 도깨비 제도</span></div>
+          <div class="sector-tag"><span class="sector-mascot" aria-hidden="true"><img src="img/dokkaebi-mascot.png" alt="" width="40" height="40" decoding="async"></span><span class="sector-pill"><span class="sector-no">07</span><span class="sector-dot">·</span> 도깨비 제도</span></div>
           <div class="sector-body">
         <section class="dokkaebi sector-surface is-tone-b" aria-labelledby="legalDokTitle">
           <div class="dk-head">
@@ -4050,7 +4539,7 @@ details.more{margin-top:10px}
 
         <!-- 보유 포인트로 월 이용료 대체·할인 -->
         <div class="sector sector--mint">
-          <div class="sector-tag"><span class="sector-pill"><span class="sector-no">08</span><span class="sector-dot">·</span> 포인트</span></div>
+          <div class="sector-tag"><span class="sector-mascot" aria-hidden="true"><img src="img/dokkaebi-mascot.png" alt="" width="40" height="40" decoding="async"></span><span class="sector-pill"><span class="sector-no">08</span><span class="sector-dot">·</span> 포인트</span></div>
           <div class="sector-body">
         <article class="points-membership sector-surface" id="pointsMembership" aria-labelledby="pmTitle">
           <div class="pm-head">
@@ -4086,7 +4575,7 @@ details.more{margin-top:10px}
         </div>
 
         <div class="sector sector--sky">
-          <div class="sector-tag"><span class="sector-pill"><span class="sector-no">09</span><span class="sector-dot">·</span> 멤버십 요금제</span></div>
+          <div class="sector-tag"><span class="sector-mascot" aria-hidden="true"><img src="img/dokkaebi-mascot.png" alt="" width="40" height="40" decoding="async"></span><span class="sector-pill"><span class="sector-no">09</span><span class="sector-dot">·</span> 멤버십 요금제</span></div>
           <div class="sector-body sector-surface sector-panel is-tone-b">
         <p class="section-label" id="plansSection">멤버십 — 기본 무료 + 도깨비 팀 전담 멤버십</p>
         <p class="section-desc">모든 기록·안부 체크인·지정인 등록은 물론, <b>앱 시스템으로 지정인에게 전달되는 것까지 100% 무료</b>예요.</p>
@@ -4149,7 +4638,7 @@ details.more{margin-top:10px}
         </div>
 
         <div class="sector sector--rose">
-          <div class="sector-tag"><span class="sector-pill"><span class="sector-no">10</span><span class="sector-dot">·</span> 전문가 연결</span></div>
+          <div class="sector-tag"><span class="sector-mascot" aria-hidden="true"><img src="img/dokkaebi-mascot.png" alt="" width="40" height="40" decoding="async"></span><span class="sector-pill"><span class="sector-no">10</span><span class="sector-dot">·</span> 전문가 연결</span></div>
           <div class="sector-body sector-surface sector-panel">
         <h4 class="section-title">전문가 연결</h4>
         <p class="section-desc">제휴 전문가에게 바로 연결해 드려요. 다온노트는 업무를 직접 대행하지 않고 연결만 담당합니다.</p>
@@ -4175,7 +4664,7 @@ details.more{margin-top:10px}
 
         <!-- 영역별 추천 연결처 -->
         <div class="sector sector--gold">
-          <div class="sector-tag"><span class="sector-pill"><span class="sector-no">11</span><span class="sector-dot">·</span> 추천 연결처</span></div>
+          <div class="sector-tag"><span class="sector-mascot" aria-hidden="true"><img src="img/dokkaebi-mascot.png" alt="" width="40" height="40" decoding="async"></span><span class="sector-pill"><span class="sector-no">11</span><span class="sector-dot">·</span> 추천 연결처</span></div>
           <div class="sector-body">
         <section class="partners sector-surface" aria-labelledby="partnersLegalTitle">
           <h4 class="partners-title" id="partnersLegalTitle">바로 연락 가능한 추천 연결처</h4>
