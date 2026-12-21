@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>다온노트 | 지정인 등록 · 1인 가구 위기 대비 노트</title>
 <meta name="description" content="혼자 사는 내가 갑작스러운 사망·치매·사고·의식 불명 등 큰 위험에 처했을 때, 미리 지정해 둔 사람에게 내 재산·영업 비밀·못 다한 나만의 이야기를 안전하게 전합니다 — 다온노트.">
-<meta name="theme-color" content="#0E1014">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#FFFFFF">
 <style>
 /* ============================================================
    Look: 옵시디언 밤하늘과 샴페인 골드 — 럭셔리 밤하늘 노트
@@ -17,7 +18,7 @@
    ============================================================ */
 
 :root{
-  color-scheme:dark;
+  color-scheme:light only;
   --bg:#0E1014;
   --bg-2:#151820;
   --bg-3:#0B0D11;
@@ -2625,7 +2626,8 @@ details.more{margin-top:10px}
    · 6 백색   .page.band-light 이어서 : 06 이후 섹터 ~ (푸터는 페이지 밖 백색 바탕)
    백색 테마 규칙은 모두 .band-light 안으로 한정 → 밤하늘 밴드는 A안 다크 스타일 유지
    ============================================================ */
-html{color-scheme:light}
+html{color-scheme:light only;forced-color-adjust:none}
+html,.band-light{color-scheme:light only;forced-color-adjust:none}
 html,body{background:#FFFFFF !important;color:#1A1D24 !important}
 body{line-height:1.65}
 .desk{display:none !important}
@@ -2672,7 +2674,8 @@ body{line-height:1.65}
 
 /* ---------- 밴드 색 토큰: 백색(.band-light) / 밤하늘(.band-dark) ---------- */
 .band-light{
-  color-scheme:light;
+  color-scheme:light only;
+  forced-color-adjust:none;
   color:#1A1D24;
   --bg:#FFFFFF; --bg-2:#FFFFFF; --bg-3:#F9FAFB;
   --panel:#FFFFFF; --item-bg:#FFFFFF; --input-bg:#FFFFFF;
