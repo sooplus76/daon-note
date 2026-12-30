@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>다온노트 | 지정인 등록 · 1인 가구 위기 대비 노트</title>
-<meta name="description" content="혼자 사는 내가 갑작스러운 사망·치매·사고·의식 불명 등 큰 위험에 처했을 때, 미리 지정해 둔 사람에게 내 재산·영업 비밀·못 다한 나만의 이야기를 안전하게 전합니다 — 다온노트.">
+<title>헬로키퍼 | 지정인 등록 · 1인 가구 위기 대비 노트</title>
+<meta name="description" content="혼자 사는 내가 갑작스러운 사망·치매·사고·의식 불명 등 큰 위험에 처했을 때, 미리 지정해 둔 사람에게 내 재산·영업 비밀·못 다한 나만의 이야기를 안전하게 전합니다 — 헬로키퍼.">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#FFFFFF">
 <style>
@@ -2354,7 +2354,7 @@ details.will-script > .will-script-block:first-of-type{margin-top:8px}
 </style>
 <style id="hero-a">
 /* ============================================================
-   다온노트 A안 (2026-12-21 최종) — 밤하늘·샴페인 골드 유지
+   헬로키퍼 A안 (2026-12-21 최종) — 밤하늘·샴페인 골드 유지
    첫 화면 흐름: 공감 문구 → 인트로 영상(자동 재생) → 핵심 약속
                 → 지정인 등록 필요성 → CTA
    · 박스 테두리 선명화 (샴페인 골드 계열 알파·두께 강화)
@@ -2373,6 +2373,19 @@ details.will-script > .will-script-block:first-of-type{margin-top:8px}
 .hero-quote .hq-turn{margin-top:9px;color:var(--ivory)}
 .hero-quote .hq-last{margin-top:11px;color:var(--gold-2)}
 .hero-quote em{font-style:normal;color:var(--gold-2)}
+/* 헬로키퍼 핵심 인사 — 메인 헤드라인(H1) "당신의 안부를 늘 묻습니다." + 서브 카피 */
+.hero-quote .hq-head{
+  margin:0 0 12px;font-family:var(--serif);font-weight:700;
+  font-size:clamp(30px,8.2vw,38px);line-height:1.34;letter-spacing:-.02em;
+  word-break:keep-all;color:var(--ivory);text-shadow:0 0 24px rgba(235,211,153,.22);
+}
+.hero-quote .hq-head em{color:var(--gold-2)}
+.hero-quote .hq-sub{
+  margin:0;font-family:var(--serif);font-weight:600;
+  font-size:clamp(17.5px,4.7vw,20px);line-height:1.56;letter-spacing:-.012em;
+  word-break:keep-all;color:var(--ivory);
+}
+.hero-quote .hq-sub.hq-last{margin-top:8px;color:var(--ivory)}
 
 /* ② 인트로 영상 — 공감 문구 바로 아래, 열자마자 음소거 자동 재생(루프) */
 .cover .intro-film{
@@ -2617,7 +2630,7 @@ details.more{margin-top:10px}
 </style>
 <style id="band-theme">
 /* ============================================================
-   2026-12-21 다온노트 — 밤하늘 ↔ 백색 교차 밴드(zebra)
+   2026-12-21 헬로키퍼 — 밤하늘 ↔ 백색 교차 밴드(zebra)
    · 1 밤하늘 .cover-hero            : 헤더 → 공감 문구 → 인트로 영상 → 핵심 약속 → 필요성 → CTA
    · 2 백색   .cover-light           : 상태줄 · 등록특허 · 리포트 · 전달 방식 보기 · 도깨비 제도 · 회원가입/멤버십
    · 3 밤하늘 .band-dark#dailyBand   : 01 오늘의 안부 · 02 추억 퀴즈 · 03 안부 지킴 설정
@@ -3555,7 +3568,7 @@ body{line-height:1.65}
       <header class="cover-head">
         <img class="emblem emblem-logo" src="img/dokkaebi-logo.png" alt="" width="56" height="56" decoding="async" aria-hidden="true">
         <div style="min-width:0">
-          <h1 class="brand">다온노트</h1>
+          <p class="brand">헬로키퍼</p>
         </div>
         <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true" aria-label="소리 켜짐 — 배경음과 효과음 끄기">
           <svg class="st-ico st-ico-on" viewBox="0 0 24 24" aria-hidden="true">
@@ -3570,17 +3583,16 @@ body{line-height:1.65}
         </button>
       </header>
       <!-- ===== 첫 화면 인트로 히어로 ===== -->
-      <section class="hero-quote" id="heroQuote" aria-label="다온노트를 시작하는 마음">
-        <p class="hq-line">내가 갑자기 죽으면,</p>
-        <p class="hq-line">그동안 내가 피땀 흘려 모아 놓은</p>
-        <p class="hq-line"><em>내 돈</em>은 다 어디로 가지?</p>
-        <p class="hq-line hq-turn">내 물품과 내 추억과<br>내 반려견과 내 모든 것은…</p>
-        <p class="hq-line hq-last">아, <em>미리 준비해 뒀더라면.</em></p>
+      <section class="hero-quote" id="heroQuote" aria-label="헬로키퍼의 핵심 인사">
+        <h1 class="hq-head">당신의 안부를<br><em>늘 묻습니다.</em></h1>
+        <p class="hq-sub">매일의 안부를 다정하게 살피고,</p>
+        <p class="hq-sub">혹시 답이 없을 때면 미리 정해 둔</p>
+        <p class="hq-sub hq-last"><em>지정인</em>에게<br>마음을 온전히 전해 드립니다.</p>
       </section>
-      <figure class="intro-film" aria-label="다온노트 도깨비 팀 인트로 영상">
-        <div class="intro-film-kicker">다온노트 · 도깨비 팀 인트로</div>
+      <figure class="intro-film" aria-label="헬로키퍼 도깨비 팀 인트로 영상">
+        <div class="intro-film-kicker">헬로키퍼 · 도깨비 팀 인트로</div>
         <div class="intro-video-wrap">
-          <video id="introVideo" class="intro-video" poster="img/intro-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="혼자 사는 내가 사라진다면? — 다온노트 도깨비 팀 인트로 영상">
+          <video id="introVideo" class="intro-video" poster="img/intro-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="혼자 사는 내가 사라진다면? — 헬로키퍼 도깨비 팀 인트로 영상">
             <!-- 웹(GitHub Pages)은 intro.mp4, 미니앱 폴더는 mp4를 싣지 않으므로 같은 영상을 담은 intro.m4a를 이어서 쓴다 -->
             <source src="video/intro.mp4" type="video/mp4">
             <source src="video/intro.m4a" type="video/mp4">
@@ -3600,8 +3612,8 @@ body{line-height:1.65}
         </div>
         <p class="intro-caption">혼자 사는 내가 <b>갑자기 사라진다면?</b><br>내 재산은, 내 가족은, 내 강아지는 어떡하지</p>
       </figure>
-      <section class="cover-promise" aria-label="다온노트의 핵심 약속">
-        <p class="cover-promise-text">갑작스럽게 <em>죽음을 맞이했을 때</em>,<br>다온노트 <em>도깨비 팀</em>이 미리 지정하신 분께<br><em>모든 사항</em>을 안전하게 전달해 드립니다</p>
+      <section class="cover-promise" aria-label="헬로키퍼의 핵심 약속">
+        <p class="cover-promise-text"><em>안부가 닿지 않는 순간에도</em>,<br>헬로키퍼 <em>도깨비 팀</em>이 미리 정하신 분께<br><em>모든 것</em>을 안전하게 전달해 드립니다</p>
       </section>
       <section class="hero-necessity" aria-label="지정인 등록이 필요한 이유">
         <p class="hn-main">이 모든 건 <em>미리 지정해 둔 ‘지정인’</em>에게만 전달됩니다.</p>
@@ -3633,7 +3645,7 @@ body{line-height:1.65}
           <p class="pb-row"><span>출원번호</span><b>10-2021-0162897</b></p>
           <p class="pb-row"><span>출원일 · 등록일</span><b>2021.11.24 · 2022.09.14</b></p>
           <p class="pb-row"><span>특허권자</span><b>송영덕</b></p>
-          <p class="pb-foot">다온노트의 조건부 비밀 전달 · 지정인 공유 · 사후 정리 구조는 송영덕 대표의 이 등록특허에 기반합니다.</p>
+          <p class="pb-foot">헬로키퍼의 조건부 비밀 전달 · 지정인 공유 · 사후 정리 구조는 송영덕 대표의 이 등록특허에 기반합니다.</p>
           <a class="pb-link" href="https://www.kipris.or.kr/khome/detail/newWindow.do?applno=1020210162897&amp;right=kpat" target="_blank" rel="noopener noreferrer">KIPRIS에서 등록특허 확인하기 <span aria-hidden="true">→</span></a>
         </div>
       </details>
@@ -3814,7 +3826,7 @@ body{line-height:1.65}
         </div>
       </div>
 
-      <p class="cta-promise"><em>갑작스럽게 죽음을 맞이했을 때</em>, 다온노트 <b>도깨비 팀</b>이 미리 지정하신 분께 <b>모든 사항</b>을 안전하게 전달해 드립니다</p>
+      <p class="cta-promise"><em>안부가 닿지 않는 순간에도</em>, 헬로키퍼 <b>도깨비 팀</b>이 미리 정하신 분께 <b>모든 것</b>을 안전하게 전달해 드립니다</p>
 
       <!-- 인덱스 탭 -->
       <div class="tabs" role="tablist" aria-label="정리 노트 목차">
@@ -4048,7 +4060,7 @@ body{line-height:1.65}
                 </div>
                 <details class="more">
                   <summary>자세히 보기</summary>
-                  <p class="ds-desc"><b>이야기·영업 비밀·자산 위치 안내서</b>는 다온노트가 즉시 전달하고, <b>예금·부동산 등 법적 재산 처분</b>은 등록해 둔 <b>자필 유언장 원본·제휴 공증/신탁 절차</b>와 연결되어 안전하게 집행되도록 도와요.</p>
+                  <p class="ds-desc"><b>이야기·영업 비밀·자산 위치 안내서</b>는 헬로키퍼가 즉시 전달하고, <b>예금·부동산 등 법적 재산 처분</b>은 등록해 둔 <b>자필 유언장 원본·제휴 공증/신탁 절차</b>와 연결되어 안전하게 집행되도록 도와요.</p>
                 </details>
               </li>
             </ol>
@@ -4446,7 +4458,7 @@ body{line-height:1.65}
               </div>
             </li>
           </ul>
-          <p class="partners-note">※ 위 연결처는 제휴 안내용 추천 파트너이며, 실제 이용 조건·요금은 해당 기관에 확인해 주세요. 다온노트는 돌봄·장례 업무를 직접 대행하지 않습니다.</p>
+          <p class="partners-note">※ 위 연결처는 제휴 안내용 추천 파트너이며, 실제 이용 조건·요금은 해당 기관에 확인해 주세요. 헬로키퍼는 돌봄·장례 업무를 직접 대행하지 않습니다.</p>
         </section>
           </div>
         </div>
@@ -4578,7 +4590,7 @@ body{line-height:1.65}
               </div>
             </li>
           </ul>
-          <p class="partners-note">※ 위 연결처는 제휴 안내용 추천 파트너이며, 실제 이용 조건·요금은 해당 기관에 확인해 주세요. 다온노트는 장례·유품정리 업무를 직접 대행하지 않습니다.</p>
+          <p class="partners-note">※ 위 연결처는 제휴 안내용 추천 파트너이며, 실제 이용 조건·요금은 해당 기관에 확인해 주세요. 헬로키퍼는 장례·유품정리 업무를 직접 대행하지 않습니다.</p>
         </section>
           </div>
         </div>
@@ -4601,12 +4613,12 @@ body{line-height:1.65}
             <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-seal"/></svg>
             <h3 class="law-title">기록만으로는 법적 효력이 없어요</h3>
           </div>
-          <p class="law-body">다온노트는 내 뜻을 미리 적어 두는 <b>'메모'</b>입니다. 민법은 유언에 엄격한 방식을 요구하므로(제1060조·제1065조), <b>단순 앱 기록만으로는 유언으로서 효력이 없습니다.</b></p>
+          <p class="law-body">헬로키퍼는 내 뜻을 미리 적어 두는 <b>'메모'</b>입니다. 민법은 유언에 엄격한 방식을 요구하므로(제1060조·제1065조), <b>단순 앱 기록만으로는 유언으로서 효력이 없습니다.</b></p>
           <details class="more">
             <summary>자세히 보기</summary>
             <p class="law-body">다만 아래 <b>무료 가이드</b>처럼 민법이 정한 방식으로 직접 효력 있는 유언을 만들 수도 있고, 분실·분쟁·검인 부담 없이 확실하게 남기려면 제휴 법무사의 <b>공정증서 유언</b>(제1068조) 또는 은행의 <b>유언대용신탁</b> 연결로 완성됩니다.</p>
           </details>
-          <p class="law-foot">다온노트는 법률·금융 업무를 직접 대행하지 않으며, 자격을 갖춘 제휴 전문가에게 연결만 담당합니다.</p>
+          <p class="law-foot">헬로키퍼는 법률·금융 업무를 직접 대행하지 않으며, 자격을 갖춘 제휴 전문가에게 연결만 담당합니다.</p>
         </div>
 
         <!-- ===== 보유 등록특허(비밀정보 관리방법) 기반 안내 ===== -->
@@ -4615,10 +4627,10 @@ body{line-height:1.65}
             <span class="pi-seal" aria-hidden="true">📜</span>
             <div class="pi-titles">
               <p class="pi-kicker">등록특허 제10-2444921호 · 비밀정보 관리방법</p>
-              <h3 class="pi-title" id="patentIpTitle">다온노트의 비밀 전달 구조는 보유 등록특허에 기반합니다</h3>
+              <h3 class="pi-title" id="patentIpTitle">헬로키퍼의 비밀 전달 구조는 보유 등록특허에 기반합니다</h3>
             </div>
           </div>
-          <p class="pi-body">평소에는 비공개로 보관하던 비밀·정보를 정해 둔 조건(안부 미응답·위기 확인)이 충족될 때 지정인에게만 공개·공유하고, 사후 정리 절차까지 잇는 <b>다온노트의 조건부 비밀 전달 · 지정인 공유 · 사후 정리 구조</b>는 송영덕 대표가 보유한 <b>등록특허 제10-2444921호 「비밀정보 관리방법」</b>에 기반하고 있습니다.</p>
+          <p class="pi-body">평소에는 비공개로 보관하던 비밀·정보를 정해 둔 조건(안부 미응답·위기 확인)이 충족될 때 지정인에게만 공개·공유하고, 사후 정리 절차까지 잇는 <b>헬로키퍼의 조건부 비밀 전달 · 지정인 공유 · 사후 정리 구조</b>는 송영덕 대표가 보유한 <b>등록특허 제10-2444921호 「비밀정보 관리방법」</b>에 기반하고 있습니다.</p>
           <button class="pi-scene-link" type="button" data-act="goto-patent-scene">
             <span class="psl-ico" aria-hidden="true">📜</span>
             <span class="psl-text">비밀 전달 구조도 한눈에 보기<small>지정인 등록 탭 · 05 지정인 전달 방식</small></span>
@@ -4651,7 +4663,7 @@ body{line-height:1.65}
           <p class="section-desc">공증·신탁 없이도 민법이 정한 방식을 그대로 지키면 <b>0원</b>으로 효력 있는 유언을 만들 수 있어요.</p>
           <details class="more">
             <summary>자세히 보기</summary>
-            <p class="section-desc">하나라도 빠지면 무효가 될 수 있으니 아래에서 하나씩 확인하세요. 다온노트에는 <b>진행 확인과 원본 보관 위치만</b> 기록하면 됩니다.</p>
+            <p class="section-desc">하나라도 빠지면 무효가 될 수 있으니 아래에서 하나씩 확인하세요. 헬로키퍼에는 <b>진행 확인과 원본 보관 위치만</b> 기록하면 됩니다.</p>
           </details>
 
           <!-- 1. 자필증서 유언 -->
@@ -4850,7 +4862,7 @@ body{line-height:1.65}
         <div class="compare" aria-label="기록과 법적 수단 비교">
           <article class="cmp is-main">
             <p class="cmp-kicker">지금 쓰는 기록</p>
-            <h4 class="cmp-title">다온노트 기록</h4>
+            <h4 class="cmp-title">헬로키퍼 기록</h4>
             <dl class="cmp-list">
               <div><dt>법적 효력</dt><dd>정리 메모 (법적 효력 없음)</dd></div>
               <div><dt>비용</dt><dd>무료</dd></div>
@@ -4953,7 +4965,7 @@ body{line-height:1.65}
         <p class="section-desc">모든 기록·안부 체크인·지정인 등록은 물론, <b>앱 시스템으로 지정인에게 전달되는 것까지 100% 무료</b>예요.</p>
         <details class="more">
           <summary>자세히 보기</summary>
-          <p class="section-desc">실제 유고 시 <b>다온노트 도깨비 팀이 직접 움직여</b> 사망 사실을 확인하고 지정인에게 먼저 연락해 1차 전달·상황 정리를 대행하는 <b>도깨비 팀 전담 멤버십(월 10,000원)</b>만 유료예요.</p>
+          <p class="section-desc">실제 유고 시 <b>헬로키퍼 도깨비 팀이 직접 움직여</b> 사망 사실을 확인하고 지정인에게 먼저 연락해 1차 전달·상황 정리를 대행하는 <b>도깨비 팀 전담 멤버십(월 10,000원)</b>만 유료예요.</p>
         </details>
 
         <div class="plans" id="plans">
@@ -4977,7 +4989,7 @@ body{line-height:1.65}
             <div class="plan-main">
               <p class="plan-name">도깨비 팀 전담 멤버십</p>
               <p class="plan-price"><b>10,000</b><span>원 / 월</span></p>
-              <p class="plan-for">실제 유고 시 다온노트 도깨비 팀이 직접 움직여 확인·연락·전달·정리를 대행</p>
+              <p class="plan-for">실제 유고 시 헬로키퍼 도깨비 팀이 직접 움직여 확인·연락·전달·정리를 대행</p>
             </div>
             <ul class="plan-feats">
               <li>기본 무료의 모든 기능 포함</li>
@@ -5013,7 +5025,7 @@ body{line-height:1.65}
           <div class="sector-tag"><span class="sector-mascot" aria-hidden="true"><img src="img/dokkaebi-mascot.png" alt="" width="40" height="40" decoding="async"></span><span class="sector-pill"><span class="sector-no">10</span><span class="sector-dot">·</span> 전문가 연결</span></div>
           <div class="sector-body sector-surface sector-panel">
         <h4 class="section-title">전문가 연결</h4>
-        <p class="section-desc">제휴 전문가에게 바로 연결해 드려요. 다온노트는 업무를 직접 대행하지 않고 연결만 담당합니다.</p>
+        <p class="section-desc">제휴 전문가에게 바로 연결해 드려요. 헬로키퍼는 업무를 직접 대행하지 않고 연결만 담당합니다.</p>
 
         <div class="expert-box">
           <p class="expert-title">어떤 도움이 필요하신가요?</p>
@@ -5067,7 +5079,7 @@ body{line-height:1.65}
               </div>
             </li>
           </ul>
-          <p class="partners-note">※ 위 연결처는 제휴 안내용 추천 파트너이며, 실제 이용 조건·요금은 해당 기관에 확인해 주세요. 다온노트는 법률·금융 업무를 직접 대행하지 않으며, 자격을 갖춘 전문가에게 연결만 담당합니다.</p>
+          <p class="partners-note">※ 위 연결처는 제휴 안내용 추천 파트너이며, 실제 이용 조건·요금은 해당 기관에 확인해 주세요. 헬로키퍼는 법률·금융 업무를 직접 대행하지 않으며, 자격을 갖춘 전문가에게 연결만 담당합니다.</p>
         </section>
           </div>
         </div>
@@ -5076,7 +5088,7 @@ body{line-height:1.65}
     </div>
 
     <footer class="foot">
-      <p><strong>다온노트</strong>는 1인 가구의 안부와 기록을 돕는 서비스 시안입니다.</p>
+      <p><strong>헬로키퍼</strong>는 1인 가구의 안부와 기록을 돕는 서비스 시안입니다.</p>
       <p>법률·금융·장례 업무를 직접 대행하지 않으며, 자격을 갖춘 제휴 전문가에게 연결합니다.</p>
     </footer>
   </main>
@@ -7989,7 +8001,7 @@ body{line-height:1.65}
     var u = getUser();
     var now = new Date();
     return [
-      '[다온노트 유고 시 전달 리포트 · 시연]',
+      '[헬로키퍼 유고 시 전달 리포트 · 시연]',
       '발급 시각: ' + now.getFullYear() + '.' + pad2(now.getMonth() + 1) + '.' + pad2(now.getDate()) + ' ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes()),
       '이용자: ' + (u ? u.name : '미가입(체험)'),
       '플랜: ' + (sc.membership ? '도깨비 팀 전담 멤버십 (월 10,000원)' : '기본 무료 (앱 자체 시스템 전달)'),
@@ -8058,7 +8070,7 @@ body{line-height:1.65}
     } else if (kind.indexOf('area:') === 0) {
       lines = lines.concat(rpAreaBlocks(kind.slice(5), data, recs));
     }
-    lines.push('※ 본 리포트는 다온노트 시연 화면에서 로컬 저장 내용으로 생성한 미리보기입니다.');
+    lines.push('※ 본 리포트는 헬로키퍼 시연 화면에서 로컬 저장 내용으로 생성한 미리보기입니다.');
     return lines.join('\n');
   }
   function rpOpenTextBox(text){
@@ -8691,7 +8703,7 @@ body{line-height:1.65}
 </script>
 <script>
 /* ============================================================
-   다온노트 소리 — 밤하늘 배경음(bgm.mp3)과 버튼·도장 효과음(chime/stamp.mp3)
+   헬로키퍼 소리 — 밤하늘 배경음(bgm.mp3)과 버튼·도장 효과음(chime/stamp.mp3)
    · 버튼·탭·도장 효과음은 Web Audio API(AudioContext)로 미리 디코딩해 둔 소리를
      버튼을 누르는 그 순간(0ms 지연) 바로 울린다.
        - HTMLAudioElement.play()는 모바일 크롬·앱 웹뷰에서 자동재생 제한, 인트로 <video>와의
